@@ -1,23 +1,24 @@
 /**
- * Scroll-driven motion for the whole page, run once the site is shown (App.tsx).
- * Reveal style follows the portfolio at https://sijomonps.github.io/ (framer-motion
- * whileInView, once: false), rebuilt here with IntersectionObserver + CSS:
+ * Scroll- and pointer-driven motion for the home page, run once the site is shown
+ * (App.tsx). Reveal style follows the portfolio at https://sijomonps.github.io/
+ * (framer-motion whileInView, once: false), rebuilt with IntersectionObserver + CSS:
  *
- * - [data-anim] elements get .in while on screen and lose it when they leave, so
- *   the reveal replays on every pass. Variants are styled in styles.css: head, sub,
- *   block, item, rail (staggered cards).
- * - List items (values, checklist, timeline, panels, contact lines) are tagged
- *   data-anim="item" with --i for a stagger.
- * - Card grids (.card-grid): cards slide sideways with scroll; --shift (-1..1) and
- *   --gdir (±1) per grid, --i per card.
- * - Paragraphs: .scroll-text gets --p (0..1) as it moves up the screen (words light
- *   up in turn); paragraphs (.prose > p, .scroll-text, .lead-text) also get the
- *   "text" rise-in reveal.
- * - Hero: --hero (0..1) as the first screen scrolls away, for a parallax fade.
- * - Root: --scroll (0..1) for the progress bar.
+ * - [data-anim] elements get .in while on screen and lose it when they leave, so the
+ *   reveal replays on every pass. Variants are styled in styles.css: head, sub,
+ *   block, item, text, rail.
+ * - List items (values, checklist, timeline, panels, contact lines) become
+ *   data-anim="item" with --i for a stagger; paragraphs become data-anim="text".
+ * - Card grids (.card-grid): cards slide sideways with scroll (--shift, eased here).
+ * - .scroll-text paragraphs: --p (0..1) lights the words in turn.
+ * - Hero: --hero (0..1) parallax fade, plus --sx/--sy (-1..1) spatial tilt that follows
+ *   the cursor (idle sway on touch screens).
+ * - .scroll-bar: --scroll (0..1).
  *
- * Adds .motion to <html> while active: hidden start states only apply under it, so
- * content is never stuck hidden. Off under reduced motion.
+ * Smoothness: one rAF loop that runs only while something is moving; all layout reads
+ * happen before any style writes (no layout thrashing); variables are written on the
+ * few elements that use them, never on <html>, so a frame never restyles the page.
+ * Adds .motion to <html> once: hidden start states only apply under it, so content is
+ * never stuck hidden. Off under reduced motion.
  */
 import { useEffect } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -31,12 +32,15 @@ export function useScrollMotion(enabled: boolean): void {
   useEffect(() => {
     if (!enabled || reduced) return;
     const root = document.documentElement;
-    const grids = Array.from(document.querySelectorAll<HTMLElement>(".card-grid"));
+    const grids = Array.from(document.querySelectorAll<HTMLElement>(".card-grid")).map((el) => ({ el, cur: 0, target: 0 }));
     const hero = document.querySelector<HTMLElement>(".hero");
+    const heroInner = document.querySelector<HTMLElement>(".hero-inner");
+    const bar = document.querySelector<HTMLElement>(".scroll-bar");
+    const scrollTexts = Array.from(document.querySelectorAll<HTMLElement>(".scroll-text"));
 
     grids.forEach((g, n) => {
-      g.style.setProperty("--gdir", n % 2 === 0 ? "1" : "-1");
-      Array.from(g.children).forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(i)));
+      g.el.style.setProperty("--gdir", n % 2 === 0 ? "1" : "-1");
+      Array.from(g.el.children).forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(i)));
     });
 
     const items = Array.from(document.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
@@ -45,10 +49,8 @@ export function useScrollMotion(enabled: boolean): void {
       el.style.setProperty("--i", String(siblings.indexOf(el)));
       el.dataset.anim = "item";
     });
-
     const texts = Array.from(document.querySelectorAll<HTMLElement>(TEXT_SELECTOR)).filter((el) => !el.closest("[data-anim]"));
     texts.forEach((el) => (el.dataset.anim = "text"));
-    const scrollTexts = Array.from(document.querySelectorAll<HTMLElement>(".scroll-text"));
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -60,38 +62,85 @@ export function useScrollMotion(enabled: boolean): void {
     targets.forEach((el) => io.observe(el));
     root.classList.add("motion");
 
+    // Spatial hero: pointer target and eased value (-1..1).
+    const look = { tx: 0, ty: 0, x: 0, y: 0, last: -1e9 };
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
     let raf = 0;
-    function update() {
+    let scrollDirty = true;
+    function frame(now: number) {
       raf = 0;
       const vh = window.innerHeight;
-      for (const g of grids) {
-        const r = g.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) continue;
-        // 0 when the grid's centre is at the middle of the screen, ±1 a screen away.
-        const shift = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-        g.style.setProperty("--shift", shift.toFixed(3));
-        g.style.setProperty("--shift-abs", Math.abs(shift).toFixed(3));
-      }
-      for (const t of scrollTexts) {
-        const r = t.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) continue;
-        // 0 as the paragraph enters at the bottom, 1 once its top reaches ~35% of the screen.
-        const p = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.6)));
-        t.style.setProperty("--p", p.toFixed(3));
-      }
-      if (hero) hero.style.setProperty("--hero", Math.min(1, window.scrollY / (vh * 0.9)).toFixed(3));
+      let moving = false;
+
+      // ---- reads ----
+      const sy = window.scrollY;
       const max = root.scrollHeight - vh;
-      root.style.setProperty("--scroll", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
+      if (scrollDirty) {
+        for (const g of grids) {
+          const r = g.el.getBoundingClientRect();
+          if (r.bottom < -vh || r.top > vh * 2) continue;
+          g.target = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+        }
+      }
+      const textRects = scrollDirty ? scrollTexts.map((t) => t.getBoundingClientRect()) : [];
+      const heroVisible = sy < vh * 1.2;
+
+      // ---- writes ----
+      if (scrollDirty) {
+        scrollTexts.forEach((t, i) => {
+          const r = textRects[i];
+          if (r.bottom < 0 || r.top > vh) return;
+          t.style.setProperty("--p", Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.6))).toFixed(3));
+        });
+        if (hero && heroVisible) hero.style.setProperty("--hero", Math.min(1, sy / (vh * 0.9)).toFixed(3));
+        bar?.style.setProperty("--scroll", max > 0 ? (sy / max).toFixed(4) : "0");
+        scrollDirty = false;
+      }
+      // Ease each grid toward its target (smooth even when scrolling in jumps).
+      for (const g of grids) {
+        const d = g.target - g.cur;
+        if (Math.abs(d) < 0.001) continue;
+        g.cur += d * 0.18;
+        g.el.style.setProperty("--shift", g.cur.toFixed(4));
+        g.el.style.setProperty("--shift-abs", Math.abs(g.cur).toFixed(4));
+        moving = true;
+      }
+      // Spatial hero tilt: follow the pointer, or sway slowly when idle.
+      if (heroInner && heroVisible) {
+        const idle = now - look.last > 3500;
+        const tx = idle ? Math.sin(now / 4000) * 0.5 : look.tx;
+        const ty = idle ? Math.sin(now / 5200) * 0.35 : look.ty;
+        look.x += (tx - look.x) * 0.08;
+        look.y += (ty - look.y) * 0.08;
+        heroInner.style.setProperty("--sx", look.x.toFixed(4));
+        heroInner.style.setProperty("--sy", look.y.toFixed(4));
+        moving = true; // keeps the idle sway going while the hero is on screen
+      }
+      if (moving) raf = requestAnimationFrame(frame);
+    }
+    function kick() {
+      if (!raf) raf = requestAnimationFrame(frame);
     }
     function onScroll() {
-      if (!raf) raf = requestAnimationFrame(update);
+      scrollDirty = true;
+      kick();
     }
-    update();
+    function onPointer(e: PointerEvent) {
+      if (!fine && e.pointerType === "mouse") return;
+      look.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      look.ty = (e.clientY / window.innerHeight) * 2 - 1;
+      look.last = performance.now();
+      kick();
+    }
+    kick();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    window.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("pointermove", onPointer);
       cancelAnimationFrame(raf);
       io.disconnect();
       root.classList.remove("motion");

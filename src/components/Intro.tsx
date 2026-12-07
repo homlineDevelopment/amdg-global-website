@@ -1,46 +1,93 @@
 /**
- * Get-started screen shown on load: only the liquid animation, the logo, and a
- * "Get Started" button, plus the dark/light toggle in the corner. Everything else
- * (nav included) stays hidden until the button is pressed; then this screen
- * zooms/fades away and App reveals the site.
+ * Get-started screen shown on load: only the water, the floating logo, and a
+ * "Get Started →" button, plus the dark/light toggle in the corner. Everything else
+ * (nav included) stays hidden until the button is pressed.
+ *
+ * Transition ("drop into a still lake"): the logo and button lift away, the lake goes
+ * still (waterBus "calm"), a water drop falls from the button and hits the surface,
+ * real ripples spread through the water simulation (waterBus "drop") with a splash
+ * ring, and the site rises in as the swell slowly returns.
  * Logo path from "@/data/site". Mounted by src/App.tsx.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { company } from "@/data/site";
 import type { Theme } from "@/hooks/useTheme";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { waterBus } from "@/three/waterBus";
 
-/** Length of the exit animation; keep in step with .intro.is-leaving in styles.css. */
-const EXIT_MS = 900;
+/** Timings (ms); keep in step with the .intro.is-leaving animations in styles.css. */
+const FALL_START = 380;
+const FALL_MS = 520;
+const ENTER_MS = 1350;
+/** The overlay (splash rings) stays a little longer, over the arriving site. */
+const DONE_MS = 2300;
 
-export default function Intro({ onEnter, theme, onToggleTheme }: { onEnter: () => void; theme: Theme; onToggleTheme: () => void }) {
-  const [leaving, setLeaving] = useState(false);
+export default function Intro({ onEnter, onDone, theme, onToggleTheme }: { onEnter: () => void; onDone: () => void; theme: Theme; onToggleTheme: () => void }) {
+  const [drop, setDrop] = useState<{ x: number; y: number; fall: number } | null>(null);
   const reduced = usePrefersReducedMotion();
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const timers = useRef<number[]>([]);
+  const prevOverflow = useRef("");
 
   useEffect(() => {
     buttonRef.current?.focus();
     // No page scrolling behind the intro.
-    const prev = document.body.style.overflow;
+    prevOverflow.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
+    const pending = timers.current;
+    return () => {
+      document.body.style.overflow = prevOverflow.current;
+      pending.forEach(clearTimeout);
+    };
   }, []);
 
-  function start() {
-    if (leaving) return;
-    if (reduced) { onEnter(); return; }
-    setLeaving(true);
-    window.setTimeout(onEnter, EXIT_MS);
+  function reveal() {
+    document.body.style.overflow = prevOverflow.current;
+    onEnter();
   }
 
+  function start() {
+    if (drop) return;
+    if (reduced) { reveal(); onDone(); return; }
+    const r = buttonRef.current!.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.bottom;
+    // Land in the water about three quarters of the way down the screen.
+    const impact = Math.max(y + 80, window.innerHeight * 0.76);
+    setDrop({ x, y, fall: impact - y });
+    waterBus.emit({ type: "calm", amount: 0.06, seconds: 3.2 });
+    timers.current.push(
+      window.setTimeout(() => {
+        waterBus.emit({ type: "drop", x, y: impact, strength: 0.75, radius: 0.045 });
+        window.setTimeout(() => waterBus.emit({ type: "drop", x, y: impact, strength: -0.25, radius: 0.02 }), 140);
+      }, FALL_START + FALL_MS),
+      window.setTimeout(reveal, ENTER_MS),
+      window.setTimeout(onDone, DONE_MS),
+    );
+  }
+
+  const style = drop ? ({ "--dx": `${drop.x}px`, "--dy": `${drop.y}px`, "--fall": `${drop.fall}px` } as CSSProperties) : undefined;
+
   return (
-    <div className={`intro ${leaving ? "is-leaving" : ""}`} role="dialog" aria-label={`Welcome to ${company.name}`}>
+    <div className={`intro ${drop ? "is-leaving" : ""}`} role="dialog" aria-label={`Welcome to ${company.name}`} style={style}>
       <ThemeToggle theme={theme} onToggle={onToggleTheme} className="intro-theme" />
-      <img src={company.logo} alt={company.name} className="intro-logo" />
-      <button ref={buttonRef} type="button" className="btn btn-primary intro-btn" onClick={start}>
-        Get Started
-      </button>
+      <div className="intro-stage">
+        <img src={company.logo} alt={company.name} className="intro-logo" />
+        <button ref={buttonRef} type="button" className="btn btn-primary intro-btn" onClick={start}>
+          <span>Get Started</span>
+          <svg className="btn-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+      {drop && (
+        <>
+          <span className="intro-drop" aria-hidden="true" />
+          <span className="intro-splash" aria-hidden="true" />
+          <span className="intro-splash late" aria-hidden="true" />
+        </>
+      )}
     </div>
   );
 }

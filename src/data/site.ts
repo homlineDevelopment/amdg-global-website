@@ -20,8 +20,8 @@ export const company = {
 
 export const nav = [
   { label: "Services", href: "#ventures" },
-  { label: "Media", href: "#media" },
-  { label: "Tech", href: "#tech" },
+  { label: "Media", href: "#/media" },
+  { label: "Tech", href: "#/tech" },
   { label: "About", href: "#about" },
   { label: "Story", href: "#story" },
   { label: "Founder", href: "#founder" },
@@ -81,6 +81,8 @@ export interface Venture {
   details: string[];
   tags: string[];
   url?: string;
+  /** Opens this division's portfolio page (#/media or #/tech). */
+  portfolio?: "media" | "tech";
   service: Service;
   rating: number | null;
   verified: boolean;
@@ -96,6 +98,7 @@ export const ventures: Venture[] = [
     details: ["Art creation and illustration", "Graphic design and branding", "Media production", "Digital marketing"],
     tags: ["Art", "Design", "Branding", "Media"],
     url: "https://www.media.amdggroup.in",
+    portfolio: "media",
     service: "Services & ventures",
     rating: null,
     verified: false,
@@ -107,6 +110,7 @@ export const ventures: Venture[] = [
     summary: "Technical solutions for the web and mobile.",
     details: ["Web design and development", "App development", "Custom software", "Hosting and support"],
     tags: ["Web", "Apps", "Software"],
+    portfolio: "tech",
     service: "Services & ventures",
     rating: null,
     verified: false,
@@ -166,6 +170,40 @@ export const techWorks: Work[] = [
   { id: "farewell", title: "Farewell", label: "Web application", summary: "Interactive farewell voting application with real-time poll results and live data synchronization using Firebase.", tags: ["JavaScript", "Firebase", "HTML5", "CSS3"], accent: "#a855f7", image: asset("works/tech/farewell.webp"), liveUrl: "https://sijomonps.github.io/FareWell-Seniors/", githubUrl: "https://github.com/sijomonps/FareWell-Seniors", sample: false },
   { id: "flappy-aljo", title: "Flappy Aljo", label: "Web game", summary: "Competitive browser arcade game engineered with custom audio, smooth physics, and real-time cloud leaderboards.", tags: ["HTML5", "CSS3", "JavaScript", "Firebase"], accent: "#22c55e", image: asset("works/tech/flappy-aljo.webp"), liveUrl: "https://sijomonps.github.io/My-Flappy-Aljo/", githubUrl: "https://github.com/sijomonps/My-Flappy-Aljo", sample: false },
 ];
+
+/** Instagram-style portfolio pages (#/media, #/tech). Posts are the work lists above. */
+export interface Portfolio {
+  id: "media" | "tech";
+  handle: string;
+  name: string;
+  category: string;
+  bio: string[];
+  url?: string;
+  posts: Work[];
+  services: string[];
+}
+
+export const portfolios: Record<"media" | "tech", Portfolio> = {
+  media: {
+    id: "media",
+    handle: "amdg.media",
+    name: "AMDG Media",
+    category: "Creative studio",
+    bio: ["Art · Design · Branding · Media production", "Creative, digital, and business solutions.", "Part of AMDG Group · Kerala, India"],
+    url: "https://www.media.amdggroup.in",
+    posts: mediaWorks,
+    services: ["Art creation and illustration", "Graphic design and branding", "Media production", "Digital marketing"],
+  },
+  tech: {
+    id: "tech",
+    handle: "amdg.tech",
+    name: "AMDG Tech",
+    category: "Web & software studio",
+    bio: ["Web · Apps · Custom software · Hosting", "Websites and web apps for colleges, non-profits, and businesses.", "Part of AMDG Group · Kerala, India"],
+    posts: techWorks,
+    services: ["Web design and development", "App development", "Custom software", "Hosting and support"],
+  },
+};
 
 export const founder = {
   name: "Ajin Shibu",

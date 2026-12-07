@@ -1,7 +1,10 @@
 /**
  * Sticky glass header: logo, section navigation, and the dark/light toggle.
- * - Scrollspy: the nav link for the section on screen is marked active, and a yellow
- *   bar slides under it (desktop) or sits beside it (mobile menu).
+ * - Scrollspy (IntersectionObserver on a line at 35% of the screen, so nothing is
+ *   measured per scroll frame): the nav link for the section on screen is marked
+ *   active, and a yellow bar slides under it (desktop) or beside it (mobile menu).
+ * - Links starting with "#/" open separate pages (Media and Tech portfolios); on
+ *   those pages `page` marks the matching link active instead.
  * - Mobile (≤ 900px): links fold into a menu opened by the hamburger button.
  * Nav items and the logo path come from "@/data/site".
  */
@@ -10,45 +13,41 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { company, nav } from "@/data/site";
 import type { Theme } from "@/hooks/useTheme";
 
-/** Section ids the scrollspy tracks (nav links that point at a page section). */
-const SPY = nav.map((n) => n.href.slice(1)).filter((id) => id !== "founder");
+/** Section ids the scrollspy tracks (nav links that point at a home-page section). */
+const SPY = nav.map((n) => n.href.slice(1)).filter((id) => id !== "founder" && !id.startsWith("/"));
 
-export default function Header({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
-  const [active, setActive] = useState<string | null>(null);
+export default function Header({ theme, onToggleTheme, page = "home" }: { theme: Theme; onToggleTheme: () => void; page?: string }) {
+  const [spy, setSpy] = useState<string | null>(null);
+  const active = page === "home" ? spy : `/${page}`;
   const [open, setOpen] = useState(false);
   const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
-  // Scrollspy: the active section is the last one whose top has passed 35% of the screen.
+  // Scrollspy: whichever tracked section crosses the line at 35% of the screen.
   useEffect(() => {
-    let raf = 0;
-    function update() {
-      raf = 0;
-      const line = window.innerHeight * 0.35;
-      let current: string | null = null;
-      for (const id of SPY) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = id;
-      }
-      setActive(current);
-    }
-    function onScroll() {
-      if (!raf) raf = requestAnimationFrame(update);
-    }
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
+    if (page !== "home") return;
+    const crossing = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) crossing.add(e.target.id);
+          else crossing.delete(e.target.id);
+        }
+        setSpy(SPY.find((id) => crossing.has(id)) ?? null);
+      },
+      { rootMargin: "-35% 0px -64% 0px" },
+    );
+    SPY.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [page]);
 
   // Position the sliding bar under the active link.
   useLayoutEffect(() => {
     function place() {
-      const link = navRef.current?.querySelector<HTMLAnchorElement>(`a[href="#${active}"]`);
+      const link = active ? navRef.current?.querySelector<HTMLAnchorElement>(`a[href="#${active}"]`) : null;
       setBar(link ? { x: link.offsetLeft, w: link.offsetWidth } : null);
     }
     place();
@@ -68,7 +67,7 @@ export default function Header({ theme, onToggleTheme }: { theme: Theme; onToggl
 
   return (
     <header className={`site-header glass ${open ? "menu-open" : ""}`}>
-      <a href="#top" className="brand" aria-label={`${company.name} home`} onClick={() => setOpen(false)}>
+      <a href={page === "home" ? "#top" : "#/"} className="brand" aria-label={`${company.name} home`} onClick={() => setOpen(false)}>
         <img src={company.logo} alt="AMDG Group logo" className="logo" />
       </a>
       <nav id="main-nav" aria-label="Main" className="nav" ref={navRef} style={barStyle}>

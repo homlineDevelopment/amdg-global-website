@@ -25,6 +25,7 @@ export default function VentureCard({ venture, onInquire }: { venture: Venture; 
           <p className="card-category">{venture.category}</p>
           <h3 className="card-title">{venture.title}</h3>
           <p className="card-summary">{venture.summary}</p>
+          {venture.portfolio && <a className="card-link" href={`#/${venture.portfolio}`}>See our work →</a>}
           <button type="button" className="btn btn-ghost" aria-expanded={flipped} onClick={() => setFlipped(true)}>
             View details
           </button>
@@ -42,6 +43,9 @@ export default function VentureCard({ venture, onInquire }: { venture: Venture; 
             <button type="button" className="btn btn-primary" tabIndex={flipped ? 0 : -1} onClick={() => onInquire(venture)}>
               Inquire about {venture.title}
             </button>
+            {venture.portfolio && (
+              <a className="btn btn-ghost" tabIndex={flipped ? 0 : -1} href={`#/${venture.portfolio}`}>Portfolio</a>
+            )}
             {venture.url && (
               <a className="btn btn-ghost" tabIndex={flipped ? 0 : -1} href={venture.url} target="_blank" rel="noopener noreferrer">
                 Visit site

@@ -17,9 +17,11 @@ import { company, ctaBand, ethics, founder, hero, internships, internshipsIntro,
 export function Hero() {
   return (
     <section id="top" className="hero">
+      {/* Spatial layers: useScrollMotion writes --sx/--sy (cursor) on .hero-inner. */}
       <div className="hero-inner">
-        <img src={company.logo} alt={company.name} className="hero-logo" />
-        <SplitCaption text={hero.headline} />
+        <span className="hero-glow" aria-hidden="true" />
+        <div className="hero-layer hero-layer-logo"><img src={company.logo} alt={company.name} className="hero-logo" /></div>
+        <div className="hero-layer hero-layer-caption"><SplitCaption text={hero.headline} /></div>
       </div>
     </section>
   );
@@ -123,7 +125,7 @@ export function Ventures({ onInquire }: { onInquire: (v: Venture) => void }) {
 }
 
 /** Horizontal rail of work cards with previous/next buttons; swipe or scroll sideways too. */
-function WorkSection({ id, eyebrow, title, intro, works }: { id: string; eyebrow: string; title: string; intro: string; works: Work[] }) {
+function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech"; eyebrow: string; title: string; intro: string; works: Work[] }) {
   const rail = useRef<HTMLUListElement>(null);
 
   function step(dir: 1 | -1) {
@@ -148,6 +150,7 @@ function WorkSection({ id, eyebrow, title, intro, works }: { id: string; eyebrow
           <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} index={i} /></li>
         ))}
       </ul>
+      <a className="btn btn-ghost portfolio-link" href={`#/${id}`}>View all {works.length} posts on {eyebrow} →</a>
     </Section>
   );
 }
