@@ -15,7 +15,7 @@ export const company = {
   email: "info@amdggroup.in",
   phone: "", // TODO: add the client's phone number (digits, with country code). Hidden when empty.
   address: "Kerala, India",
-  logo: asset("logo-amdg.webp"), // transparent, trimmed, 560px WebP (~30 KB)
+  logo: asset("logo-amdg.avif"), // transparent, trimmed, 560px AVIF (~18 KB)
 };
 
 export const nav = [
@@ -158,9 +158,9 @@ export const mediaWorks: Work[] = [
 // AMDG Tech work (from the portfolio at https://sijomonps.github.io/, Works section):
 // only these three are shown. Screenshots are in public/works/tech/.
 export const techWorks: Work[] = [
-  { id: "pope-john-paul", title: "Pope John Paul II Institute", label: "Freelance", summary: "A modern institutional website built to showcase academic programmes, counselling services and institutional information.", tags: ["Next.js", "Tailwind CSS"], accent: "#3b82f6", image: asset("works/tech/pope-john-paul-institute.webp"), liveUrl: "https://www.popejohnpaulinstitute.com/", sample: false },
-  { id: "gsrt-kerala", title: "GSRT Kerala", label: "Freelance", summary: "A freelance website developed for a non-profit organization.", tags: ["Next.js", "Tailwind CSS", "Google Drive API"], accent: "#10b981", image: asset("works/tech/gsrt-kerala.webp"), liveUrl: "https://www.gsrtckerala.org/", sample: false },
-  { id: "zelenz", title: "Zelenz", label: "Freelance", summary: "Modern corporate business website engineered with responsive architecture and clean interface design for a client.", tags: ["Next.js", "Tailwind CSS"], accent: "#FAA41A", image: asset("works/tech/zelenz.webp"), liveUrl: "https://www.zelenz.in/", sample: false },
+  { id: "pope-john-paul", title: "Pope John Paul II Institute", label: "Freelance", summary: "A modern institutional website built to showcase academic programmes, counselling services and institutional information.", tags: ["Next.js", "Tailwind CSS"], accent: "#3b82f6", image: asset("works/tech/pope-john-paul-institute.avif"), liveUrl: "https://www.popejohnpaulinstitute.com/", sample: false },
+  { id: "gsrt-kerala", title: "GSRT Kerala", label: "Freelance", summary: "A freelance website developed for a non-profit organization.", tags: ["Next.js", "Tailwind CSS", "Google Drive API"], accent: "#10b981", image: asset("works/tech/gsrt-kerala.avif"), liveUrl: "https://www.gsrtckerala.org/", sample: false },
+  { id: "zelenz", title: "Zelenz", label: "Freelance", summary: "Modern corporate business website engineered with responsive architecture and clean interface design for a client.", tags: ["Next.js", "Tailwind CSS"], accent: "#FAA41A", image: asset("works/tech/zelenz.avif"), liveUrl: "https://www.zelenz.in/", sample: false },
 ];
 
 export const founder = {
