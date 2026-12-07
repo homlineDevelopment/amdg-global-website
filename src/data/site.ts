@@ -15,7 +15,7 @@ export const company = {
   email: "info@amdggroup.in",
   phone: "", // TODO: add the client's phone number (digits, with country code). Hidden when empty.
   address: "Kerala, India",
-  logo: asset("logo-amdg-trim.png"), // transparent, trimmed copy of logo-amdg.png
+  logo: asset("logo-amdg.webp"), // transparent, trimmed, 560px WebP (~30 KB)
 };
 
 export const nav = [

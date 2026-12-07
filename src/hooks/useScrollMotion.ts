@@ -8,7 +8,6 @@
  *   block, item, text, rail.
  * - List items (values, checklist, timeline, panels, contact lines) become
  *   data-anim="item" with --i for a stagger; paragraphs become data-anim="text".
- * - Card grids (.card-grid): cards slide sideways with scroll (--shift, eased here).
  * - .scroll-text paragraphs: --p (0..1) lights the words in turn.
  * - Hero: --hero (0..1) parallax fade, plus --sx/--sy (-1..1) spatial tilt that follows
  *   the cursor (idle sway on touch screens).
@@ -24,7 +23,7 @@ import { useEffect } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const TEXT_SELECTOR = ".prose > p, .scroll-text, .lead-text, .join > .section-intro, .founder .prose > p";
-const ITEM_SELECTOR = ".values > li, .checklist > li, .timeline > li, .grid-2 > .panel, .contact-details > p, .section .empty";
+const ITEM_SELECTOR = ".values > li, .checklist > li, .timeline > li, .grid-2 > .panel, .contact-details > p, .section .empty, .card-grid > li";
 
 export function useScrollMotion(enabled: boolean): void {
   const reduced = usePrefersReducedMotion();
@@ -32,16 +31,10 @@ export function useScrollMotion(enabled: boolean): void {
   useEffect(() => {
     if (!enabled || reduced) return;
     const root = document.documentElement;
-    const grids = Array.from(document.querySelectorAll<HTMLElement>(".card-grid")).map((el) => ({ el, cur: 0, target: 0 }));
     const hero = document.querySelector<HTMLElement>(".hero");
     const heroInner = document.querySelector<HTMLElement>(".hero-inner");
     const bar = document.querySelector<HTMLElement>(".scroll-bar");
     const scrollTexts = Array.from(document.querySelectorAll<HTMLElement>(".scroll-text"));
-
-    grids.forEach((g, n) => {
-      g.el.style.setProperty("--gdir", n % 2 === 0 ? "1" : "-1");
-      Array.from(g.el.children).forEach((c, i) => (c as HTMLElement).style.setProperty("--i", String(i)));
-    });
 
     const items = Array.from(document.querySelectorAll<HTMLElement>(ITEM_SELECTOR));
     items.forEach((el) => {
@@ -76,13 +69,6 @@ export function useScrollMotion(enabled: boolean): void {
       // ---- reads ----
       const sy = window.scrollY;
       const max = root.scrollHeight - vh;
-      if (scrollDirty) {
-        for (const g of grids) {
-          const r = g.el.getBoundingClientRect();
-          if (r.bottom < -vh || r.top > vh * 2) continue;
-          g.target = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-        }
-      }
       const textRects = scrollDirty ? scrollTexts.map((t) => t.getBoundingClientRect()) : [];
       const heroVisible = sy < vh * 1.2;
 
@@ -96,15 +82,6 @@ export function useScrollMotion(enabled: boolean): void {
         if (hero && heroVisible) hero.style.setProperty("--hero", Math.min(1, sy / (vh * 0.9)).toFixed(3));
         bar?.style.setProperty("--scroll", max > 0 ? (sy / max).toFixed(4) : "0");
         scrollDirty = false;
-      }
-      // Ease each grid toward its target (smooth even when scrolling in jumps).
-      for (const g of grids) {
-        const d = g.target - g.cur;
-        if (Math.abs(d) < 0.001) continue;
-        g.cur += d * 0.18;
-        g.el.style.setProperty("--shift", g.cur.toFixed(4));
-        g.el.style.setProperty("--shift-abs", Math.abs(g.cur).toFixed(4));
-        moving = true;
       }
       // Spatial hero tilt: follow the pointer, or sway slowly when idle.
       if (heroInner && heroVisible) {

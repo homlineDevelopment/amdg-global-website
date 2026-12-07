@@ -319,12 +319,6 @@ main { overflow-x: clip; }
   70% { opacity: 1; transform: translateY(-4px) scale(1.04); filter: blur(0); animation-timing-function: ease-in-out; }
   100% { opacity: 1; transform: none; filter: none; }
 }
-/* Flashcards slide sideways with scroll, as one row (no overlap); direction alternates per section. */
-.card-grid > li {
-  transform: translateX(calc(var(--shift, 0) * var(--gdir, 1) * min(260px, 45vw))) rotate(calc(var(--shift, 0) * var(--gdir, 1) * 3deg));
-  opacity: calc(1 - var(--shift-abs, 0) * 0.8);
-  will-change: transform;
-}
 
 /* Scroll reveals (useScrollMotion toggles .in; they replay on every pass). Start states
    only apply under html.motion, so content is visible if the script or motion is off. */
@@ -551,7 +545,6 @@ main { position: relative; z-index: 1; }
   .hero { min-height: 82svh; padding: 1.5rem 1rem; }
   .hero-layer-logo { margin-bottom: 1.5rem; }
   .card-grid { gap: 1.1rem; }
-  .card-grid > li { transform: translateX(calc(var(--shift, 0) * var(--gdir, 1) * 28vw)) rotate(calc(var(--shift, 0) * var(--gdir, 1) * 2deg)); }
   .tilt-wrap, .card-flip { min-height: 300px; }
   .work-rail { gap: 0.9rem; padding-bottom: 1.25rem; }
   .work-rail > li { flex-basis: 84vw; }
