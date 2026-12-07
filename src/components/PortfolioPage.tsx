@@ -10,6 +10,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import Logo3D from "@/components/Logo3D";
+import Picture from "@/components/Picture";
 import type { Portfolio, Work } from "@/data/site";
 import { fitGrid, type GridLayout } from "@/lib/fitGrid";
 
@@ -49,7 +50,7 @@ export default function PortfolioPage({ portfolio, onAction }: { portfolio: Port
           <li key={p.id} style={{ "--i": i } as CSSProperties}>
             <button type="button" className="ig-tile" onClick={() => setOpen(i)} aria-label={`Open ${p.title}`}>
               {p.image ? (
-                <img src={p.image} alt="" loading="lazy" />
+                <Picture src={p.image} alt="" loading="lazy" />
               ) : (
                 <span className="ig-tile-art" style={{ "--accent": p.accent } as CSSProperties}>
                   <span className="ig-tile-kicker">{p.label}</span>
@@ -124,7 +125,7 @@ function PostViewer({ portfolio, posts, index, onIndex, onClose, onAction }: {
     >
       <article className="ig-post glass" key={post.id} onTouchStart={(e) => (touch.current = e.touches[0].clientX)} onTouchEnd={onTouchEnd}>
         <div className="ig-post-media">
-          {post.image ? <img src={post.image} alt={post.title} /> : (
+          {post.image ? <Picture src={post.image} alt={post.title} /> : (
             <span className="ig-tile-art" style={{ "--accent": post.accent } as CSSProperties}>
               <span className="ig-tile-kicker">{post.label}</span>
               <span>{post.title}</span>

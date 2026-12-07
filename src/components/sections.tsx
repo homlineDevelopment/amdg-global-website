@@ -6,6 +6,7 @@
  */
 import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
 import Logo3D from "@/components/Logo3D";
+import Picture from "@/components/Picture";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
 import VentureCard from "@/components/VentureCard";
@@ -198,7 +199,7 @@ export function Founder() {
       <h2 id="founder-title">{founder.name}</h2>
       <div className="founder">
         <div className="glass avatar" aria-label={`${founder.name} initials`}>
-          {founder.imagePath ? <img src={founder.imagePath} alt={founder.name} /> : <span>{initials}</span>}
+          {founder.imagePath ? <Picture src={founder.imagePath} alt={founder.name} /> : <span>{initials}</span>}
         </div>
         <div className="prose">
           <p className="founder-role">{founder.designation}</p>

@@ -4,6 +4,7 @@
  * Data type from "@/data/site". Sample items carry a "Sample" badge.
  */
 import { useState, type CSSProperties } from "react";
+import Picture from "@/components/Picture";
 import { usePointerTilt } from "@/hooks/usePointerTilt";
 import type { Work } from "@/data/site";
 
@@ -20,7 +21,7 @@ export default function WorkCard({ work, index }: { work: Work; index: number })
         <article className="glass card-face card-front">
           <span className="card-glare" aria-hidden="true" />
           <div className="work-thumb" aria-hidden="true">
-            {work.image ? <img src={work.image} alt="" loading="lazy" /> : <span>{work.title.slice(0, 1)}</span>}
+            {work.image ? <Picture src={work.image} alt="" loading="lazy" /> : <span>{work.title.slice(0, 1)}</span>}
           </div>
           <div className="card-top">
             <p className="card-category">{num} · {work.label}</p>

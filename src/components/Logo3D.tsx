@@ -5,6 +5,7 @@
  * Float/bob animations go on the outer wrapper (`motion`), so both layers move together.
  * Used for every logo: header, footer, hero, intro, and post viewer avatars.
  */
+import Picture from "@/components/Picture";
 import { company } from "@/data/site";
 
 interface Logo3DProps {
@@ -23,8 +24,8 @@ export default function Logo3D({ className = "", imgClassName = "", alt = `${com
   return (
     <span className={`logo-3d ${motion !== "none" ? `is-${motion}` : ""} ${className}`}>
       <span className="logo-3d-inner">
-        {depth && <img src={company.logo} alt="" aria-hidden="true" className={`${imgClassName} logo-3d-back`} />}
-        <img src={company.logo} alt={alt} className={`${imgClassName} logo-3d-front`} />
+        {depth && <Picture src={company.logo} alt="" aria-hidden="true" className={`${imgClassName} logo-3d-back`} />}
+        <Picture src={company.logo} alt={alt} className={`${imgClassName} logo-3d-front`} />
       </span>
     </span>
   );

@@ -121,7 +121,9 @@ main, .site-footer { position: relative; z-index: 1; }
 .logo-3d.is-float { animation: logo-float 6s ease-in-out infinite; }
 .logo-3d.is-bob { animation: logo-bob 5s ease-in-out infinite; }
 .logo-3d-inner { display: grid; transform-style: preserve-3d; transform: rotateX(var(--lrx, 0deg)) rotateY(var(--lry, 0deg)); will-change: transform; }
-.logo-3d-inner > img { grid-area: 1 / 1; }
+.logo-3d-inner img { grid-area: 1 / 1; }
+/* <picture> (AVIF with WebP fallback, see Picture.tsx) adds no box: the <img> lays out as before. */
+.pic { display: contents; }
 .logo-3d-front { transform: translateZ(10px); }
 /* Darkened copy behind the logo: shows as thickness and shadow when it turns. */
 .logo-3d-back { transform: translateZ(-14px) scale(0.98); filter: brightness(0.35) sepia(1) saturate(3) hue-rotate(-12deg) opacity(0.7) !important; }
