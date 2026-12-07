@@ -678,3 +678,26 @@ html[data-theme="light"] { --glass-solid: rgba(255, 252, 247, 0.88); }
 .job-rail > li { flex-basis: min(300px, 80vw); }
 .job-rail .job { height: 100%; min-height: 300px; }
 .ig-avatar-ring .logo-3d, .ig-avatar-ring .logo-3d-inner { width: 100%; height: 100%; }
+
+/* ---- Entry animation: fluid veil (EntryVeil.tsx) over everything on arrival ---- */
+.entry-veil {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 100; display: block;
+  cursor: pointer; touch-action: none; transition: opacity 0.45s ease;
+}
+.entry-veil.is-done { opacity: 0; pointer-events: none; }
+/* The intro's logo and button wait under the veil, then play their entrance. */
+.intro.is-waiting .intro-logo, .intro.is-waiting .intro-btn, .intro.is-waiting .btn-arrow { animation-play-state: paused; }
+
+/* ---- One button colour: every button uses the Get Started orange ---- */
+.btn-ghost, .btn-cta, .rail-btn, .ig-nav, .menu-btn {
+  background: var(--orange); color: var(--ink); border-color: var(--orange);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.btn-ghost:hover, .btn-cta:hover, .rail-btn:hover, .ig-nav:hover, .menu-btn:hover { background: var(--orange-soft); color: var(--ink); border-color: var(--orange-soft); }
+.menu-btn span { background: var(--ink); }
+.btn { box-shadow: 0 6px 18px -8px rgba(250, 164, 26, 0.7); }
+/* The call-to-action band was orange; make it dark glass so its orange button stands out. */
+.cta-band { background: linear-gradient(180deg, rgba(10, 10, 10, 0.85), rgba(30, 18, 8, 0.9)); color: var(--text); border-top: 1px solid rgba(250, 164, 26, 0.35); border-bottom: 1px solid rgba(250, 164, 26, 0.35); }
+.cta-band h2 { color: var(--orange-soft); }
+html[data-theme="light"] .cta-band { background: linear-gradient(180deg, rgba(255, 251, 245, 0.92), rgba(250, 232, 205, 0.95)); }
+html[data-theme="light"] .cta-band h2 { color: var(--accent-text); }

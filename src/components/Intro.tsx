@@ -1,7 +1,8 @@
 /**
  * Get-started screen shown on load: only the water, the floating logo, and a
  * "Get Started →" button, plus the dark/light toggle in the corner. Everything else
- * (nav included) stays hidden until the button is pressed.
+ * (nav included) stays hidden until the button is pressed. While the entry veil is
+ * still covering the screen (`ready` false), its entrance animations wait.
  *
  * Transition ("drop into a still lake"): the logo and button lift away, the lake goes
  * still (waterBus "calm"), a water drop falls from the button and hits the surface,
@@ -24,7 +25,7 @@ const ENTER_MS = 1350;
 /** The overlay (splash rings) stays a little longer, over the arriving site. */
 const DONE_MS = 2300;
 
-export default function Intro({ onEnter, onDone, theme, onToggleTheme }: { onEnter: () => void; onDone: () => void; theme: Theme; onToggleTheme: () => void }) {
+export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTheme }: { ready?: boolean; onEnter: () => void; onDone: () => void; theme: Theme; onToggleTheme: () => void }) {
   const [drop, setDrop] = useState<{ x: number; y: number; fall: number } | null>(null);
   const reduced = usePrefersReducedMotion();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -71,7 +72,7 @@ export default function Intro({ onEnter, onDone, theme, onToggleTheme }: { onEnt
   const style = drop ? ({ "--dx": `${drop.x}px`, "--dy": `${drop.y}px`, "--fall": `${drop.fall}px` } as CSSProperties) : undefined;
 
   return (
-    <div className={`intro ${drop ? "is-leaving" : ""}`} role="dialog" aria-label={`Welcome to ${company.name}`} style={style}>
+    <div className={`intro ${drop ? "is-leaving" : ""} ${ready ? "" : "is-waiting"}`} role="dialog" aria-label={`Welcome to ${company.name}`} style={style}>
       <ThemeToggle theme={theme} onToggle={onToggleTheme} className="intro-theme" />
       <div className="intro-stage">
         <Logo3D className="intro-logo" imgClassName="intro-logo-img" alt={company.name} />

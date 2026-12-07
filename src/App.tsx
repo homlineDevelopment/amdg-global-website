@@ -1,5 +1,6 @@
 /**
- * AMDG Group website. On load only the Intro (water, logo, Get Started →) shows;
+ * AMDG Group website. On arrival a fluid veil (EntryVeil) swirls open once per
+ * session; then only the Intro (water, logo, Get Started →) shows;
  * pressing Get Started drops water into a still lake and reveals the site. A deep
  * link with a hash (e.g. /#contact, /#/tech) skips the intro.
  *
@@ -16,6 +17,7 @@ import { useEffect, useState } from "react";
 import RiverBackground from "@/components/RiverBackground";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import EntryVeil, { shouldPlayEntry } from "@/components/EntryVeil";
 import Intro from "@/components/Intro";
 import PortfolioPage from "@/components/PortfolioPage";
 import { useLogoTilt } from "@/hooks/useLogoTilt";
@@ -43,6 +45,9 @@ export default function App() {
   const [prefill, setPrefill] = useState<Prefill | null>(null);
   const [entered, setEntered] = useState(() => window.location.hash.length > 1);
   const [introDone, setIntroDone] = useState(entered);
+  // Entry animation (fluid veil) once per session; the intro waits until it is half open.
+  const [veilOn, setVeilOn] = useState(shouldPlayEntry);
+  const [introReady, setIntroReady] = useState(() => !veilOn);
   const [theme, toggleTheme] = useTheme();
   const page = useRoute();
   useScrollMotion(entered && page === "home");
@@ -91,7 +96,7 @@ export default function App() {
   return (
     <>
       <RiverBackground theme={theme} />
-      {!introDone && <Intro onEnter={enter} onDone={() => setIntroDone(true)} theme={theme} onToggleTheme={toggleTheme} />}
+      {!introDone && <Intro ready={introReady} onEnter={enter} onDone={() => setIntroDone(true)} theme={theme} onToggleTheme={toggleTheme} />}
       {entered && (
         <>
           <a href="#main" className="skip-link">Skip to content</a>
@@ -121,6 +126,7 @@ export default function App() {
           <Founder />
         </>
       )}
+      {veilOn && <EntryVeil theme={theme} onReveal={() => setIntroReady(true)} onDone={() => setVeilOn(false)} />}
     </>
   );
 }
