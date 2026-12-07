@@ -163,7 +163,7 @@ export function MediaWorks() {
 }
 
 export function TechWorks() {
-  return <WorkSection id="tech" eyebrow="AMDG Tech" title="Selected Tech Work" intro="Websites, web apps, extensions, and games built for colleges, non-profits, and businesses. Tap a card to flip it." works={techWorks} />;
+  return <WorkSection id="tech" eyebrow="AMDG Tech" title="Selected Tech Work" intro="Websites built for an institute, a non-profit, and a business. Tap a card to flip it." works={techWorks} />;
 }
 
 /** Founder overlay. Hidden from the scroll; opens only when the nav selects #founder. */
