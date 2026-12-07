@@ -1,0 +1,13 @@
+/*
+ * Pangram Sans Rounded (Pangram Pangram Foundry). Licensed fonts only: the free
+ * download is for personal use; a business website needs a commercial (web) licence
+ * from https://pangrampangram.com/products/pangram-sans-rounded
+ *
+ * Put the licensed .woff2 files in this folder with these names. Until they exist the
+ * site falls back to Nunito (Google Fonts, OFL), then the system rounded font.
+ */
+@font-face { font-family: "Pangram Sans Rounded"; src: url("PangramSansRounded-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pangram Sans Rounded"; src: url("PangramSansRounded-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pangram Sans Rounded"; src: url("PangramSansRounded-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pangram Sans Rounded"; src: url("PangramSansRounded-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pangram Sans Rounded"; src: url("PangramSansRounded-Extrabold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
