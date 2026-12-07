@@ -4,7 +4,8 @@
  * Team, Call to action, Contact. Founder is an overlay opened only from the nav (#founder).
  * Text comes from "@/data/site". Card and form components live in src/components.
  */
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
+import Logo3D from "@/components/Logo3D";
 import Reveal from "@/components/Reveal";
 import Section from "@/components/Section";
 import VentureCard from "@/components/VentureCard";
@@ -20,7 +21,7 @@ export function Hero() {
       {/* Spatial layers: useScrollMotion writes --sx/--sy (cursor) on .hero-inner. */}
       <div className="hero-inner">
         <span className="hero-glow" aria-hidden="true" />
-        <div className="hero-layer hero-layer-logo"><img src={company.logo} alt={company.name} className="hero-logo" /></div>
+        <div className="hero-layer hero-layer-logo"><Logo3D imgClassName="hero-logo" alt={company.name} motion="float" /></div>
         <div className="hero-layer hero-layer-caption"><SplitCaption text={hero.headline} /></div>
       </div>
     </section>
@@ -125,9 +126,8 @@ export function Ventures({ onInquire }: { onInquire: (v: Venture) => void }) {
 }
 
 /** Horizontal rail of work cards with previous/next buttons; swipe or scroll sideways too. */
-function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech"; eyebrow: string; title: string; intro: string; works: Work[] }) {
-  const rail = useRef<HTMLUListElement>(null);
-
+/** Previous/next buttons for a sideways rail; scrolls by one card. */
+function RailControls({ railId, label, rail }: { railId: string; label: string; rail: RefObject<HTMLUListElement | null> }) {
   function step(dir: 1 | -1) {
     const ul = rail.current;
     if (!ul) return;
@@ -135,16 +135,19 @@ function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech
     const amount = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 340;
     ul.scrollBy({ left: dir * amount, behavior: "smooth" });
   }
-
-  const controls = (
+  return (
     <div className="rail-controls">
-      <button type="button" className="rail-btn" aria-label={`Previous ${eyebrow} work`} aria-controls={`${id}-rail`} onClick={() => step(-1)}>←</button>
-      <button type="button" className="rail-btn" aria-label={`Next ${eyebrow} work`} aria-controls={`${id}-rail`} onClick={() => step(1)}>→</button>
+      <button type="button" className="rail-btn" aria-label={`Previous ${label}`} aria-controls={railId} onClick={() => step(-1)}>←</button>
+      <button type="button" className="rail-btn" aria-label={`Next ${label}`} aria-controls={railId} onClick={() => step(1)}>→</button>
     </div>
   );
+}
 
+/** Horizontal rail of work cards with previous/next buttons; swipe or scroll sideways too. */
+function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech"; eyebrow: string; title: string; intro: string; works: Work[] }) {
+  const rail = useRef<HTMLUListElement>(null);
   return (
-    <Section id={id} eyebrow={eyebrow} title={title} intro={intro} aside={controls}>
+    <Section id={id} eyebrow={eyebrow} title={title} intro={intro} aside={<RailControls railId={`${id}-rail`} label={`${eyebrow} work`} rail={rail} />}>
       <ul id={`${id}-rail`} ref={rail} className="work-rail" data-anim="rail">
         {works.map((w, i) => (
           <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} index={i} /></li>
@@ -229,21 +232,30 @@ export function Ethics() {
   );
 }
 
+/** Internship roles as a sideways rail (like Media/Tech), linking to the #/internships post page. */
 export function Internships() {
+  const rail = useRef<HTMLUListElement>(null);
   return (
-    <Section id="internships" eyebrow="Internships & Opportunities" title={internshipsIntro.headline} intro={internshipsIntro.body}>
-      <ul className="card-grid">
-        {internships.map((r) => (
-          <li key={r.title} className="glass job">
-            <p className="card-category">{r.division}</p>
-            <h3 className="card-title">{r.title}</h3>
-            <p className="card-summary">{r.description}</p>
-            <p className="meta">{r.duration} · {r.mode}</p>
-            <ul className="chips">{r.skills.map((s) => <li key={s} className="chip">{s}</li>)}</ul>
-            <a className="btn btn-ghost" href="#join">Apply now</a>
-          </li>
-        ))}
+    <Section id="internships" eyebrow="Internships & Opportunities" title={internshipsIntro.headline} intro={internshipsIntro.body}
+      aside={<RailControls railId="internships-rail" label="internship" rail={rail} />}>
+      <ul id="internships-rail" ref={rail} className="work-rail job-rail" data-anim="rail">
+        {internships.map((r, i) => {
+          const meta = [r.duration, r.mode].filter((v) => !v.startsWith("TODO")).join(" · ");
+          return (
+            <li key={r.title} style={{ "--i": i } as CSSProperties}>
+              <article className="glass job">
+                <p className="card-category">{r.division}</p>
+                <h3 className="card-title">{r.title}</h3>
+                <p className="card-summary">{r.description}</p>
+                {meta && <p className="meta">{meta}</p>}
+                <ul className="chips">{r.skills.map((s) => <li key={s} className="chip">{s}</li>)}</ul>
+                <a className="btn btn-ghost" href="#join">Apply now</a>
+              </article>
+            </li>
+          );
+        })}
       </ul>
+      <a className="btn btn-ghost portfolio-link" href="#/internships">View all {internships.length} internships as posts →</a>
       <div id="join" className="join">
         <h3 className="sub-heading">Join Our Team</h3>
         <p className="section-intro">Share your details and skills. We will reach out when a suitable opportunity opens.</p>

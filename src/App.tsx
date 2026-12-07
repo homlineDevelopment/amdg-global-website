@@ -5,7 +5,9 @@
  *
  * Pages (useRoute, hash based so GitHub Pages needs no rewrites):
  *   home   — hero, Services (Ventures), AMDG Media + AMDG Tech previews, About, Story, …
- *   #/media, #/tech — portfolio pages: only the nav and the post grid (PortfolioPage).
+ *   #/media, #/tech, #/internships — post pages: only the nav and a post grid that
+ *   fills the screen (PortfolioPage).
+ * Every logo turns toward the cursor in 3D (Logo3D + useLogoTilt).
  * Founder is an overlay opened from the nav. The dark/light theme (useTheme) is shared
  * by the toggles and the water. Venture and portfolio "Enquire" buttons pre-fill the
  * enquiry form. Components live in "@/components"; text in "@/data/site".
@@ -16,6 +18,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Intro from "@/components/Intro";
 import PortfolioPage from "@/components/PortfolioPage";
+import { useLogoTilt } from "@/hooks/useLogoTilt";
 import { useRoute } from "@/hooks/useRoute";
 import { useScrollMotion } from "@/hooks/useScrollMotion";
 import { useTheme } from "@/hooks/useTheme";
@@ -43,6 +46,7 @@ export default function App() {
   const [theme, toggleTheme] = useTheme();
   const page = useRoute();
   useScrollMotion(entered && page === "home");
+  useLogoTilt();
 
   // Page changes: portfolio pages start at the top; coming home to "#section" scrolls
   // there once the home page has rendered (the browser's own jump fired too early).
@@ -73,7 +77,12 @@ export default function App() {
     setPrefill({ service: v.service, message: `I would like to know more about ${v.title}.`, nonce: Date.now() });
     toContact();
   }
-  function enquirePortfolio(p: Portfolio, w?: Work) {
+  /** Main button in a post viewer: Apply (internships) jumps to the application form. */
+  function postAction(p: Portfolio, w?: Work) {
+    if (p.action === "apply") {
+      window.location.hash = "#join";
+      return;
+    }
     const message = w ? `I saw "${w.title}" in the ${p.name} portfolio and would like something similar.` : `I would like to work with ${p.name}.`;
     setPrefill({ service: "Services & ventures", message, nonce: Date.now() });
     toContact();
@@ -106,7 +115,7 @@ export default function App() {
               <Contact prefill={prefill} />
             </main>
           ) : (
-            <PortfolioPage key={page} portfolio={portfolios[page]} onEnquire={enquirePortfolio} />
+            <PortfolioPage key={page} portfolio={portfolios[page]} onAction={postAction} />
           )}
           {page === "home" && <Footer />}
           <Founder />

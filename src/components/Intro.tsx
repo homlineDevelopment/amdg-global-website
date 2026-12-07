@@ -10,6 +10,7 @@
  * Logo path from "@/data/site". Mounted by src/App.tsx.
  */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Logo3D from "@/components/Logo3D";
 import ThemeToggle from "@/components/ThemeToggle";
 import { company } from "@/data/site";
 import type { Theme } from "@/hooks/useTheme";
@@ -73,7 +74,7 @@ export default function Intro({ onEnter, onDone, theme, onToggleTheme }: { onEnt
     <div className={`intro ${drop ? "is-leaving" : ""}`} role="dialog" aria-label={`Welcome to ${company.name}`} style={style}>
       <ThemeToggle theme={theme} onToggle={onToggleTheme} className="intro-theme" />
       <div className="intro-stage">
-        <img src={company.logo} alt={company.name} className="intro-logo" />
+        <Logo3D className="intro-logo" imgClassName="intro-logo-img" alt={company.name} />
         <button ref={buttonRef} type="button" className="btn btn-primary intro-btn" onClick={start}>
           <span>Get Started</span>
           <svg className="btn-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

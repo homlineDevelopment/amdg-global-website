@@ -25,7 +25,7 @@ export const nav = [
   { label: "About", href: "#about" },
   { label: "Story", href: "#story" },
   { label: "Founder", href: "#founder" },
-  { label: "Internships", href: "#internships" },
+  { label: "Internships", href: "#/internships" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -171,40 +171,6 @@ export const techWorks: Work[] = [
   { id: "flappy-aljo", title: "Flappy Aljo", label: "Web game", summary: "Competitive browser arcade game engineered with custom audio, smooth physics, and real-time cloud leaderboards.", tags: ["HTML5", "CSS3", "JavaScript", "Firebase"], accent: "#22c55e", image: asset("works/tech/flappy-aljo.webp"), liveUrl: "https://sijomonps.github.io/My-Flappy-Aljo/", githubUrl: "https://github.com/sijomonps/My-Flappy-Aljo", sample: false },
 ];
 
-/** Instagram-style portfolio pages (#/media, #/tech). Posts are the work lists above. */
-export interface Portfolio {
-  id: "media" | "tech";
-  handle: string;
-  name: string;
-  category: string;
-  bio: string[];
-  url?: string;
-  posts: Work[];
-  services: string[];
-}
-
-export const portfolios: Record<"media" | "tech", Portfolio> = {
-  media: {
-    id: "media",
-    handle: "amdg.media",
-    name: "AMDG Media",
-    category: "Creative studio",
-    bio: ["Art · Design · Branding · Media production", "Creative, digital, and business solutions.", "Part of AMDG Group · Kerala, India"],
-    url: "https://www.media.amdggroup.in",
-    posts: mediaWorks,
-    services: ["Art creation and illustration", "Graphic design and branding", "Media production", "Digital marketing"],
-  },
-  tech: {
-    id: "tech",
-    handle: "amdg.tech",
-    name: "AMDG Tech",
-    category: "Web & software studio",
-    bio: ["Web · Apps · Custom software · Hosting", "Websites and web apps for colleges, non-profits, and businesses.", "Part of AMDG Group · Kerala, India"],
-    posts: techWorks,
-    services: ["Web design and development", "App development", "Custom software", "Hosting and support"],
-  },
-};
-
 export const founder = {
   name: "Ajin Shibu",
   designation: "Founder & Chairman",
@@ -267,3 +233,36 @@ export const ctaBand = {
 };
 
 export const enquiryTypes: readonly Service[] = ENQUIRY_TYPES;
+
+// Internship roles as posts for the #/internships page (placeholder "TODO" values hidden).
+const divisionAccent: Record<string, string> = { "AMDG Media": "#e85d75", "AMDG Tech": "#3b82f6" };
+const known = (v: string) => !v.startsWith("TODO");
+export const internshipPosts: Work[] = internships.map((r, i) => ({
+  id: `intern-${i}`,
+  title: r.title,
+  label: r.division,
+  summary: r.description,
+  details: [r.duration, r.mode].filter(known).concat(r.skills.map((k) => `Skill: ${k}`)),
+  tags: r.skills,
+  accent: divisionAccent[r.division] ?? "#FAA41A",
+  sample: true,
+}));
+
+/**
+ * Post pages (#/media, #/tech, #/internships): only a grid of posts that fills the
+ * screen, plus a post viewer. `action` is the viewer's main button.
+ */
+export type PortfolioId = "media" | "tech" | "internships";
+export interface Portfolio {
+  id: PortfolioId;
+  handle: string;
+  name: string;
+  posts: Work[];
+  action: "enquire" | "apply";
+}
+
+export const portfolios: Record<PortfolioId, Portfolio> = {
+  media: { id: "media", handle: "amdg.media", name: "AMDG Media", posts: mediaWorks, action: "enquire" },
+  tech: { id: "tech", handle: "amdg.tech", name: "AMDG Tech", posts: techWorks, action: "enquire" },
+  internships: { id: "internships", handle: "amdg.careers", name: "Internships", posts: internshipPosts, action: "apply" },
+};

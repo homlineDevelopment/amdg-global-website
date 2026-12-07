@@ -3,6 +3,7 @@
  * Text from "@/data/site"; the form is in src/components/forms/IssueForm.tsx.
  */
 import IssueForm from "@/components/forms/IssueForm";
+import Logo3D from "@/components/Logo3D";
 import { company, nav } from "@/data/site";
 
 export default function Footer() {
@@ -10,7 +11,7 @@ export default function Footer() {
     <footer className="site-footer glass">
       <div className="footer-grid">
         <div>
-          <img src={company.logo} alt="AMDG Group logo" className="logo logo-footer" />
+          <Logo3D imgClassName="logo logo-footer" motion="bob" />
           <p className="muted">Ideas That Inspire. Innovation That Creates Impact.</p>
           <p className="muted">Est. {company.founded} (formerly {company.formerName})</p>
         </div>
