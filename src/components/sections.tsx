@@ -25,6 +25,24 @@ export function Hero() {
   );
 }
 
+/**
+ * Paragraph whose words brighten from faint to full as it scrolls into view
+ * (useScrollMotion writes --p 0..1 on .scroll-text; styles.css maps it per word).
+ */
+function ScrollText({ text, className = "" }: { text: string; className?: string }) {
+  const words = text.split(" ");
+  return (
+    <p className={`scroll-text ${className}`} style={{ "--n": words.length } as CSSProperties}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {words.map((w, i) => (
+          <span key={i} className="sw" style={{ "--wi": i } as CSSProperties}>{w} </span>
+        ))}
+      </span>
+    </p>
+  );
+}
+
 /** Caption that rises in letter by letter out of a blur (styles.css .char). */
 function SplitCaption({ text }: { text: string }) {
   let n = 0;
@@ -45,7 +63,7 @@ function SplitCaption({ text }: { text: string }) {
 export function About() {
   return (
     <Section id="about" eyebrow={hero.eyebrow} title={company.name}>
-      <p className="lead-text about-text">{hero.body}</p>
+      <ScrollText text={hero.body} className="lead-text about-text" />
     </Section>
   );
 }
@@ -54,7 +72,7 @@ export function Story() {
   return (
     <Section id="story" eyebrow="Our Story" title={story.headline}>
       <div className="prose">
-        {story.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        {story.paragraphs.map((p) => <ScrollText key={p} text={p} />)}
       </div>
       <ol className="timeline">
         {story.timeline.map((t) => (
@@ -69,8 +87,8 @@ export function MissionValues() {
   return (
     <Section id="mission" eyebrow="Who We Are" title="Our Mission, Vision & Values">
       <div className="grid-2">
-        <article className="glass panel"><h3>Our Mission</h3><p>{mission.mission}</p></article>
-        <article className="glass panel"><h3>Our Vision</h3><p>{mission.vision}</p></article>
+        <article className="glass panel"><h3>Our Mission</h3><ScrollText text={mission.mission} /></article>
+        <article className="glass panel"><h3>Our Vision</h3><ScrollText text={mission.vision} /></article>
       </div>
       <h3 className="sub-heading">Our Values</h3>
       <ul className="values">

@@ -53,6 +53,7 @@ export const riverFragment = /* glsl */ `
   uniform vec3 uBase;
   uniform float uTime;
   uniform float uBounce;
+  uniform float uLight; // 1 in light theme: softer orange, lighter liquid
   varying vec2 vUv;
   varying float vWave;
   varying float vRipple;
@@ -67,6 +68,8 @@ export const riverFragment = /* glsl */ `
     col += uOrange * smoothstep(0.02, 0.4, abs(vRipple)) * 0.55;
     // Depth fog: fade the river toward the far edge and the near edge.
     float fade = smoothstep(0.0, 0.25, vUv.y) * (1.0 - smoothstep(0.7, 1.0, vUv.y));
-    gl_FragColor = vec4(col, (0.6 + clamp(abs(vRipple), 0.0, 0.3)) * fade);
+    // Light theme: lift toward the cream base so the page stays readable.
+    col = mix(col, mix(uBase, col, 0.55), uLight);
+    gl_FragColor = vec4(col, (0.6 + clamp(abs(vRipple), 0.0, 0.3)) * fade * (1.0 - 0.25 * uLight));
   }
 `;

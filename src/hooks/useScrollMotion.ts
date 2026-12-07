@@ -10,6 +10,9 @@
  *   data-anim="item" with --i for a stagger.
  * - Card grids (.card-grid): cards slide sideways with scroll; --shift (-1..1) and
  *   --gdir (±1) per grid, --i per card.
+ * - Paragraphs: .scroll-text gets --p (0..1) as it moves up the screen (words light
+ *   up in turn); paragraphs (.prose > p, .scroll-text, .lead-text) also get the
+ *   "text" rise-in reveal.
  * - Hero: --hero (0..1) as the first screen scrolls away, for a parallax fade.
  * - Root: --scroll (0..1) for the progress bar.
  *
@@ -19,6 +22,7 @@
 import { useEffect } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
+const TEXT_SELECTOR = ".prose > p, .scroll-text, .lead-text, .join > .section-intro, .founder .prose > p";
 const ITEM_SELECTOR = ".values > li, .checklist > li, .timeline > li, .grid-2 > .panel, .contact-details > p, .section .empty";
 
 export function useScrollMotion(enabled: boolean): void {
@@ -42,6 +46,10 @@ export function useScrollMotion(enabled: boolean): void {
       el.dataset.anim = "item";
     });
 
+    const texts = Array.from(document.querySelectorAll<HTMLElement>(TEXT_SELECTOR)).filter((el) => !el.closest("[data-anim]"));
+    texts.forEach((el) => (el.dataset.anim = "text"));
+    const scrollTexts = Array.from(document.querySelectorAll<HTMLElement>(".scroll-text"));
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) e.target.classList.toggle("in", e.isIntersecting);
@@ -64,6 +72,13 @@ export function useScrollMotion(enabled: boolean): void {
         g.style.setProperty("--shift", shift.toFixed(3));
         g.style.setProperty("--shift-abs", Math.abs(shift).toFixed(3));
       }
+      for (const t of scrollTexts) {
+        const r = t.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        // 0 as the paragraph enters at the bottom, 1 once its top reaches ~35% of the screen.
+        const p = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.6)));
+        t.style.setProperty("--p", p.toFixed(3));
+      }
       if (hero) hero.style.setProperty("--hero", Math.min(1, window.scrollY / (vh * 0.9)).toFixed(3));
       const max = root.scrollHeight - vh;
       root.style.setProperty("--scroll", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
@@ -82,6 +97,7 @@ export function useScrollMotion(enabled: boolean): void {
       root.classList.remove("motion");
       targets.forEach((el) => el.classList.remove("in"));
       items.forEach((el) => delete el.dataset.anim);
+      texts.forEach((el) => delete el.dataset.anim);
     };
   }, [enabled, reduced]);
 }

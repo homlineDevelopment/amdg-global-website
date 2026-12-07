@@ -67,7 +67,8 @@ export class RiverScene {
   constructor(canvas: HTMLCanvasElement, opts: RiverOptions) {
     this.opts = opts;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // Phones: cap at 1.5x to keep the frame rate up; desktops at 2x.
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 760 ? 1.5 : 2));
     this.renderer.setClearColor(0x000000, 0);
 
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
@@ -85,6 +86,7 @@ export class RiverScene {
         uOrange: { value: new THREE.Color("#FAA41A") },
         uGray: { value: new THREE.Color("#A6A8AB") },
         uBase: { value: new THREE.Color("#0a0a0a") },
+        uLight: { value: 0 },
       },
       vertexShader: riverVertex,
       fragmentShader: riverFragment,
@@ -189,6 +191,16 @@ export class RiverScene {
     this.renderer.render(this.scene, this.camera);
     this.opts.onFrame?.(lag, vel);
   };
+
+  /** Recolours the liquid for the page theme: dark base at night, warm cream by day. */
+  setTheme(theme: "dark" | "light"): void {
+    const u = this.material.uniforms;
+    const light = theme === "light";
+    (u.uBase.value as THREE.Color).set(light ? "#f3e6d2" : "#0a0a0a");
+    (u.uGray.value as THREE.Color).set(light ? "#c9b9a6" : "#A6A8AB");
+    u.uLight.value = light ? 1 : 0;
+    (this.particles.material as THREE.PointsMaterial).color.set(light ? "#e08a00" : "#FAA41A");
+  }
 
   /** Maps a screen point onto the river and drops a ripple there. */
   private handlePointer(x: number, y: number, tap: boolean): void {

@@ -19,11 +19,11 @@ export const company = {
 };
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Story", href: "#story" },
-  { label: "Ventures", href: "#ventures" },
+  { label: "Services", href: "#ventures" },
   { label: "Media", href: "#media" },
   { label: "Tech", href: "#tech" },
+  { label: "About", href: "#about" },
+  { label: "Story", href: "#story" },
   { label: "Founder", href: "#founder" },
   { label: "Internships", href: "#internships" },
   { label: "Contact", href: "#contact" },
