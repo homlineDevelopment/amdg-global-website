@@ -1,68 +1,19 @@
 /**
- * Instagram-style portfolio page for one division (#/media or #/tech): profile header
- * (logo in a gradient ring, handle, stats, bio, actions), highlight circles that filter
- * the posts, a 3-column square post grid, and a post viewer (dialog) with previous/next,
- * arrow keys, and swipe. Data from `portfolios` in "@/data/site". Mounted by App.tsx
- * with key={page}, so switching portfolios starts fresh.
+ * Portfolio page for one division (#/media or #/tech): only the posts, in an
+ * Instagram-style 3-column square grid. Tapping a post opens the post viewer (dialog)
+ * with previous/next, arrow keys, and swipe. Data from `portfolios` in "@/data/site".
+ * Mounted by App.tsx with key={page}, so switching portfolios starts fresh.
  */
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import { company, type Portfolio, type Work } from "@/data/site";
 
-const ALL = "All";
-
 export default function PortfolioPage({ portfolio, onEnquire }: { portfolio: Portfolio; onEnquire: (p: Portfolio, w?: Work) => void }) {
-  const [filter, setFilter] = useState(ALL);
   const [open, setOpen] = useState<number | null>(null);
-
-  // Highlights: the most used tags, plus "All".
-  const highlights = useMemo(() => {
-    const count = new Map<string, number>();
-    portfolio.posts.forEach((p) => p.tags.forEach((t) => count.set(t, (count.get(t) ?? 0) + 1)));
-    return [ALL, ...[...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, 7).map(([t]) => t)];
-  }, [portfolio]);
-  const posts = filter === ALL ? portfolio.posts : portfolio.posts.filter((p) => p.tags.includes(filter));
-
-  const other = portfolio.id === "media" ? "tech" : "media";
+  const posts = portfolio.posts;
 
   return (
     <main id="main" className="portfolio">
-      <section className="ig-profile glass" aria-labelledby="ig-name">
-        <div className="ig-avatar-ring"><img src={company.logo} alt="" className="ig-avatar" /></div>
-        <div className="ig-info">
-          <div className="ig-top">
-            <h1 id="ig-name" className="ig-handle">{portfolio.handle}</h1>
-            <div className="ig-actions">
-              <button type="button" className="btn btn-primary btn-sm" onClick={() => onEnquire(portfolio)}>Enquire</button>
-              {portfolio.url && <a className="btn btn-ghost btn-sm" href={portfolio.url} target="_blank" rel="noopener noreferrer">Website</a>}
-              <a className="btn btn-ghost btn-sm" href={`#/${other}`}>AMDG {other === "tech" ? "Tech" : "Media"} →</a>
-            </div>
-          </div>
-          <ul className="ig-stats">
-            <li><strong>{portfolio.posts.length}</strong> posts</li>
-            <li><strong>{portfolio.services.length}</strong> services</li>
-            <li>since <strong>2013</strong></li>
-          </ul>
-          <div className="ig-bio">
-            <p className="ig-name">{portfolio.name}</p>
-            <p className="ig-category">{portfolio.category}</p>
-            {portfolio.bio.map((b) => <p key={b}>{b}</p>)}
-          </div>
-        </div>
-      </section>
-
-      <ul className="ig-highlights" aria-label="Filter posts">
-        {highlights.map((h) => (
-          <li key={h}>
-            <button type="button" className={`ig-highlight ${filter === h ? "is-on" : ""}`} aria-pressed={filter === h} onClick={() => setFilter(h)}>
-              <span className="ig-highlight-ring"><span>{h === ALL ? "★" : h.slice(0, 2)}</span></span>
-              <span className="ig-highlight-label">{h}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      <div className="ig-tabs" role="presentation"><span className="is-on">▦ Posts</span></div>
-
+      <h1 className="sr-only">{portfolio.name} posts</h1>
       <ul className="ig-grid">
         {posts.map((p, i) => (
           <li key={p.id} style={{ "--i": i } as CSSProperties}>
@@ -78,7 +29,6 @@ export default function PortfolioPage({ portfolio, onEnquire }: { portfolio: Por
           </li>
         ))}
       </ul>
-      {posts.length === 0 && <p className="ig-empty">No posts with this tag yet.</p>}
 
       {open !== null && posts[open] && (
         <PostViewer

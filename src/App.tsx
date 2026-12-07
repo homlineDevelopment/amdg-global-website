@@ -5,7 +5,7 @@
  *
  * Pages (useRoute, hash based so GitHub Pages needs no rewrites):
  *   home   — hero, Services (Ventures), AMDG Media + AMDG Tech previews, About, Story, …
- *   #/media, #/tech — Instagram-style portfolio pages (PortfolioPage).
+ *   #/media, #/tech — portfolio pages: only the nav and the post grid (PortfolioPage).
  * Founder is an overlay opened from the nav. The dark/light theme (useTheme) is shared
  * by the toggles and the water. Venture and portfolio "Enquire" buttons pre-fill the
  * enquiry form. Components live in "@/components"; text in "@/data/site".
@@ -108,7 +108,7 @@ export default function App() {
           ) : (
             <PortfolioPage key={page} portfolio={portfolios[page]} onEnquire={enquirePortfolio} />
           )}
-          <Footer />
+          {page === "home" && <Footer />}
           <Founder />
         </>
       )}
