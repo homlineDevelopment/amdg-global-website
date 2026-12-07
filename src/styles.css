@@ -143,7 +143,8 @@ main, .site-footer { position: relative; z-index: 1; }
 .btn:focus-visible, .input:focus-visible, .pill:focus-within, .site-header a:focus-visible { outline: 3px solid var(--orange-soft); outline-offset: 3px; }
 .btn-primary { background: var(--orange); color: var(--ink); }
 .btn-primary:hover { background: var(--orange-soft); }
-.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+/* Disabled buttons keep the solid orange (no washed-out fade); only the cursor and lift change. */
+.btn-primary:disabled { cursor: not-allowed; transform: none; filter: saturate(0.85); }
 .btn-ghost { background: var(--soft-bg); color: var(--text); border-color: var(--rim); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
 
@@ -205,10 +206,12 @@ main, .site-footer { position: relative; z-index: 1; }
 .input[aria-invalid="true"] { border-color: #ff6b6b; }
 .error { color: var(--error); font-size: 0.85rem; margin: 0; }
 .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* Choice pills: orange outline and text (no white wash); the chosen one is solid orange. */
 .pill {
-  position: relative; cursor: pointer; padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem;
-  border: 1px solid var(--rim); background: var(--soft-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  position: relative; cursor: pointer; padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+  border: 1.5px solid var(--orange); background: transparent; color: var(--accent-text); transition: background 0.2s ease, color 0.2s ease;
 }
+.pill:hover { background: rgba(250, 164, 26, 0.14); }
 .pill input { position: absolute; opacity: 0; pointer-events: none; }
 .pill.is-on { background: var(--orange); color: var(--ink); border-color: var(--orange); font-weight: 700; }
 .form-footer { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }

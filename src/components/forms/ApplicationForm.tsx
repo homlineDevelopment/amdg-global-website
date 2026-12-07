@@ -39,7 +39,7 @@ export default function ApplicationForm() {
       <TextField id="app-address" label="Address" multiline value={v.address} onChange={set("address")} required error={errors.address} />
       <TextField id="app-skills" label="Skills you have" multiline value={v.skills} onChange={set("skills")} required error={errors.skills} />
       <div className="form-footer">
-        <button type="submit" className="btn btn-primary" disabled={!WHATSAPP_CONFIGURED}>Submit application on WhatsApp</button>
+        <button type="submit" className="btn btn-primary">Submit application on WhatsApp</button>
         <p className="note" role="status" aria-live="polite">{note}</p>
       </div>
     </form>

@@ -20,7 +20,7 @@ export default function IssueForm() {
     const r = validateIssue(v);
     setErrors(r.errors);
     if (!r.valid) return setNote("Please fix the highlighted fields.");
-    if (!WHATSAPP_CONFIGURED) return setNote("Contact number is not configured yet.");
+    if (!WHATSAPP_CONFIGURED) return setNote("Contact number is not configured yet. Please email us instead.");
     window.open(buildWhatsAppUrl(WHATSAPP_NUMBER, buildIssueMessage(v)), "_blank", "noopener,noreferrer");
     setNote("Opening WhatsApp with your report...");
   }
@@ -31,7 +31,7 @@ export default function IssueForm() {
       <TextField id="issue-mobile" label="Mobile" type="tel" value={v.mobile} onChange={set("mobile")} required error={errors.mobile} autoComplete="tel" />
       <TextField id="issue-text" label="Your issue / complaint" multiline value={v.issue} onChange={set("issue")} required error={errors.issue} />
       <div className="form-footer">
-        <button type="submit" className="btn btn-primary" disabled={!WHATSAPP_CONFIGURED}>Submit report</button>
+        <button type="submit" className="btn btn-primary">Submit report</button>
         <p className="note" role="status" aria-live="polite">{note}</p>
       </div>
     </form>

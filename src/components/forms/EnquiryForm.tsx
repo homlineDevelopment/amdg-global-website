@@ -54,7 +54,7 @@ export default function EnquiryForm({ prefill }: { prefill: Prefill | null }) {
       </fieldset>
       <TextField id="enq-message" label="Message" multiline value={v.message} onChange={set("message")} required error={errors.message} />
       <div className="form-footer">
-        <button type="submit" className="btn btn-primary" disabled={!WHATSAPP_CONFIGURED}>Send enquiry on WhatsApp</button>
+        <button type="submit" className="btn btn-primary">Send enquiry on WhatsApp</button>
         <p className="note" role="status" aria-live="polite">{note}</p>
       </div>
     </form>
