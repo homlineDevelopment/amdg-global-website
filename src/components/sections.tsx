@@ -159,11 +159,11 @@ function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech
 }
 
 export function MediaWorks() {
-  return <WorkSection id="media" eyebrow="AMDG Media" title="Selected Media Work" intro="Art, design, branding, and media production. Sample work shown until projects are added." works={mediaWorks} />;
+  return <WorkSection id="media" eyebrow="AMDG Media" title="Media Work" intro="Art, design, branding, and media production. Sample work shown until projects are added." works={mediaWorks} />;
 }
 
 export function TechWorks() {
-  return <WorkSection id="tech" eyebrow="AMDG Tech" title="Selected Tech Work" intro="Websites built for an institute, a non-profit, and a business. Tap a card to flip it." works={techWorks} />;
+  return <WorkSection id="tech" eyebrow="AMDG Tech" title="Tech Work" intro="Websites built for an institute, a non-profit, and a business. Tap a card to flip it." works={techWorks} />;
 }
 
 /** Founder overlay. Hidden from the scroll; opens only when the nav selects #founder. */
