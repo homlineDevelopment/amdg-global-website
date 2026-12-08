@@ -491,7 +491,7 @@ export const programmes: Programme[] = [
   },
 ];
 
-export const applicationSteps = ["Submit", "Confirmation", "Admin review", "Shortlisted / Not Selected", "Interview or next step", "Final decision"];
+export const applicationSteps = ["Submit", "Confirmation", "Team review", "Shortlisted / Not Selected", "Interview or next step", "Final decision"];
 
 export const internshipTerms = [
   "Submitting an application does not guarantee selection.",
@@ -550,7 +550,7 @@ export const policies = {
     title: "Privacy Policy",
     updated: "December 2026",
     sections: [
-      { h: "What we collect", p: "This website does not have user accounts and does not store your form entries. When you submit a form, your details are put into a WhatsApp message or an email that you review and send yourself." },
+      { h: "What we collect", p: "This website does not store your form entries. When you submit a form, your details are put into a WhatsApp message or an email that you review and send yourself." },
       { h: "How we use it", p: "We use the details you send only to reply to your enquiry, review your application, or fix the issue you reported." },
       { h: "Sharing", p: "We do not sell or share your details with third parties, except where needed to deliver a service you asked for, or where the law requires it." },
       { h: "Your choices", p: "You can ask us to delete the messages and details you sent by contacting us at the email or phone number on the Contact page." },
