@@ -2,8 +2,10 @@
  * Liquid glass lens that follows the mouse across the whole site, with the same look
  * as the nav's glass pill. It trails the pointer on a spring, stretches along the
  * direction of travel and squashes across it (faster = more liquid), wobbles back to
- * round when the mouse stops, and swells over links and buttons. Over the nav links
- * it fades out and the nav's own glass lens takes over.
+ * round when the mouse stops, and swells over links and buttons. It replaces the mouse
+ * pointer (html.liquid-cursor-on hides the system cursor, see styles.css), so it follows
+ * closely. Over the nav links it shrinks, as the nav's own glass lens is there. While a
+ * dialog is open the system cursor comes back (dialogs sit above the bubble).
  *
  * Mouse only: off on touch screens and under reduced motion. One rAF loop that writes
  * a single transform (and a class on hover changes), and sleeps once the lens settles.
@@ -13,8 +15,8 @@ import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const SIZE = 46; // px, matches .liquid-cursor in styles.css
-const STIFF = 0.2; // how fast the lens catches up (0..1 per frame)
-const DAMP = 0.62; // velocity kept each frame: lower = less wobble
+const STIFF = 0.38; // how fast the lens catches up (0..1 per frame): close, as it is the pointer
+const DAMP = 0.55; // velocity kept each frame: lower = less wobble
 const STRETCH = 0.012; // stretch per px/frame of speed
 const MAX_STRETCH = 0.75;
 const INTERACTIVE = "a, button, [role='button'], input, select, textarea, label.pill, summary";
@@ -71,13 +73,14 @@ export default function LiquidCursor() {
         pos.y = target.y;
         shown = true;
         el!.classList.add("is-on");
+        document.documentElement.classList.add("liquid-cursor-on");
       }
       const t = e.target as Element | null;
-      // Over the nav links the nav's own glass lens takes over, so this one fades out.
+      // Over the nav links the nav's own glass lens is there, so this one shrinks.
       const inNav = !!t?.closest?.(".site-header .nav");
       if (inNav !== hidden) {
         hidden = inNav;
-        el!.classList.toggle("is-hidden", hidden);
+        el!.classList.toggle("is-small", hidden);
       }
       const over = !!t?.closest?.(INTERACTIVE);
       if (over !== big) {
@@ -103,6 +106,7 @@ export default function LiquidCursor() {
     window.addEventListener("blur", onLeave);
     return () => {
       cancelAnimationFrame(raf);
+      document.documentElement.classList.remove("liquid-cursor-on");
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);

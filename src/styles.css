@@ -805,7 +805,12 @@ html[data-theme="light"] .cta-band h2 { color: var(--accent-text); }
   opacity: 0; transition: opacity 0.3s ease;
 }
 .liquid-cursor.is-on { opacity: 1; }
-.liquid-cursor.is-on.is-hidden { opacity: 0; }
+.liquid-cursor.is-small .liquid-cursor-glass, .liquid-cursor.is-small.is-big .liquid-cursor-glass { transform: scale(0.55); }
+/* The bubble is the pointer: hide the system cursor once it is showing (mouse only),
+   except while a dialog is open, as dialogs sit above the bubble. */
+html.liquid-cursor-on:not(:has(dialog[open])),
+html.liquid-cursor-on:not(:has(dialog[open])) * { cursor: none !important; }
+html:has(dialog[open]) .liquid-cursor { opacity: 0; }
 .liquid-cursor-glass {
   position: absolute; inset: 0; border-radius: 50%;
   /* Clear in the middle so text under it stays sharp: the glass shows only at the rim. */
