@@ -24,6 +24,13 @@ export function useLogoTilt(): void {
     const state = new WeakMap<Element, { x: number; y: number }>();
     const pointer = { x: 0, y: 0, last: -1e9 };
     let raf = 0;
+    // Logo list and positions are cached: re-read only after a scroll or resize, or every
+    // 400 ms (logos come and go with pages), not on every frame.
+    let logos: HTMLElement[] = [];
+    let rects: DOMRect[] = [];
+    let readAt = -1e9;
+    let stale = true;
+    const markStale = () => (stale = true);
 
     function frame(now: number) {
       raf = requestAnimationFrame(frame);
@@ -31,9 +38,13 @@ export function useLogoTilt(): void {
       const vh = window.innerHeight;
       const tilted = gyroActive(now);
       const idle = !tilted && now - pointer.last > IDLE_MS;
-      const logos = Array.from(document.querySelectorAll<HTMLElement>(".logo-3d-inner"));
-      // Reads first.
-      const rects = logos.map((el) => el.getBoundingClientRect());
+      // Reads first (only when needed).
+      if (stale || now - readAt > 400) {
+        logos = Array.from(document.querySelectorAll<HTMLElement>(".logo-3d-inner"));
+        rects = logos.map((el) => el.getBoundingClientRect());
+        readAt = now;
+        stale = false;
+      }
       // Then writes.
       logos.forEach((el, i) => {
         const r = rects[i];
@@ -54,6 +65,8 @@ export function useLogoTilt(): void {
           tx = -Math.max(-1, Math.min(1, (pointer.y - cy) / (vh * 0.45))) * MAX_X;
         }
         const s = state.get(el) ?? { x: 0, y: 0 };
+        // Already there: skip the style write (no restyle for a still logo).
+        if (Math.abs(tx - s.x) < 0.02 && Math.abs(ty - s.y) < 0.02) return;
         s.x += (tx - s.x) * 0.1;
         s.y += (ty - s.y) * 0.1;
         state.set(el, s);
@@ -75,11 +88,15 @@ export function useLogoTilt(): void {
       pointer.last = performance.now();
     }
     raf = requestAnimationFrame(frame);
+    window.addEventListener("scroll", markStale, { passive: true });
+    window.addEventListener("resize", markStale);
     window.addEventListener("pointermove", onPointer, { passive: true });
     window.addEventListener("touchstart", onTouch, { passive: true });
     window.addEventListener("touchmove", onTouch, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", markStale);
+      window.removeEventListener("resize", markStale);
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("touchstart", onTouch);
       window.removeEventListener("touchmove", onTouch);

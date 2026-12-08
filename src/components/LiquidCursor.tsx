@@ -4,16 +4,17 @@
  * Mouse: it replaces the pointer (html.liquid-cursor-on hides the system cursor, see
  * styles.css). It trails the mouse on a spring, stretches along the direction of travel
  * and squashes across it (faster = more liquid), wobbles back to round when the mouse
- * stops, swells over links and buttons, and presses in on click. Over a nav link it
- * flows into the nav's glass pill: it snaps to the link and morphs into a pill the
- * link's size (the nav's own pill stands down), drifting a little with the mouse. Over
+ * stops, and presses in on click. Over anything clickable (buttons, links, choice pills,
+ * icon buttons) it flows into that element's shape: it snaps to it and morphs to its
+ * size and corner radius, drifting a little with the mouse. Over a nav link it becomes
+ * the nav's glass pill (the nav's own pill stands down). Over
  * text boxes it fades out and the normal text cursor shows. While a dialog is open the
  * system cursor comes back (dialogs sit above the bubble).
  *
  * Touch: a larger bubble appears under the finger while it is on the screen, follows it
  * with the same stretch (also while the page scrolls, as touch events keep firing), and
- * melts away when the finger lifts. Dragging over the open mobile menu, it merges into
- * a glass pill on the link under the finger.
+ * melts away when the finger lifts. Pressing a button it takes the button's shape, and
+ * dragging over the open mobile menu it merges into a glass pill on the link under it.
  *
  * Off under reduced motion. One rAF loop that writes a single transform (and a class on
  * changes), and sleeps once the lens settles. pointer-events: none, so it never blocks
@@ -27,7 +28,12 @@ const STIFF = 0.38; // how fast the lens catches up (0..1 per frame): close, as 
 const DAMP = 0.55; // velocity kept each frame: lower = less wobble
 const STRETCH = 0.012; // stretch per px/frame of speed
 const MAX_STRETCH = 0.75;
-const INTERACTIVE = "a, button, [role='button'], input, select, textarea, label.pill, summary";
+/** Clickable things the bubble takes the shape of. */
+const CLICKABLE = "a, button, [role='button'], label.pill, summary, select, input[type='checkbox'], input[type='radio'], input[type='submit'], input[type='button']";
+const SHAPE_MAX_W = 460; // px: bigger clickables (whole-card links) keep the bubble instead
+const SHAPE_MAX_H = 150;
+const SHAPE_PAD = 8; // px of glass around the element
+const SHAPE_PULL = 0.1; // how far the shaped glass drifts toward the pointer
 /** Typing fields: the normal text cursor shows there instead of the bubble. */
 const TEXT_FIELD = "textarea, [contenteditable=''], [contenteditable='true'], input:not([type='radio']):not([type='checkbox']):not([type='button']):not([type='submit']):not([type='reset']):not([type='range']):not([type='color']):not([type='file'])";
 const NAV_PILL_H = 37.6; // px, the desktop nav pill's height (2.35rem)
@@ -47,8 +53,9 @@ export default function LiquidCursor() {
     let shown = false;
     let raf = 0;
     let angle = 0;
-    let mode = ""; // "", "big", "text" or "nav"
+    let mode = ""; // "", "shape", "text" or "nav"
     let navLink: Element | null = null;
+    const last = { x: -200, y: -200, touch: false };
     let touchTimer = 0;
     const wideNav = window.matchMedia("(min-width: 961px)");
 
@@ -60,8 +67,8 @@ export default function LiquidCursor() {
       pos.y += pos.vy;
       const speed = Math.hypot(pos.vx, pos.vy);
       if (speed > 0.4) angle = Math.atan2(pos.vy, pos.vx);
-      // Merged into the nav pill: stretch less, so the pill keeps its shape.
-      const s = Math.min(MAX_STRETCH, speed * STRETCH) * (mode === "nav" ? 0.35 : 1);
+      // Shaped to a button or the nav pill: stretch less, so the shape holds.
+      const s = Math.min(MAX_STRETCH, speed * STRETCH) * (mode === "nav" || mode === "shape" ? 0.35 : 1);
       // Stretch along travel, squash across it (area stays roughly the same). Built as
       // one matrix (rotate, scale, rotate back) so the highlights stay upright.
       const sx = 1 + s;
@@ -86,16 +93,25 @@ export default function LiquidCursor() {
       mode = next;
       el!.classList.add(`is-${mode || "plain"}`);
     }
-    function setNavLink(link: Element | null, w = 0, h = 0) {
-      if (link === navLink) return;
-      navLink = link;
-      if (link) {
+    /** Glass size and corner radius while it has taken an element's shape. */
+    function setShape(owner: Element | null, w = 0, h = 0, radius = "999px") {
+      if (owner === navLink) return;
+      navLink = owner;
+      if (owner) {
         el!.style.setProperty("--gw", `${w.toFixed(1)}px`);
         el!.style.setProperty("--gh", `${h.toFixed(1)}px`);
+        el!.style.setProperty("--gr", radius);
       } else {
         el!.style.removeProperty("--gw");
         el!.style.removeProperty("--gh");
+        el!.style.removeProperty("--gr");
       }
+    }
+    /** The element's corner radius, grown by the padding so the glass hugs it evenly. */
+    function radiusOf(node: Element, r: DOMRect): string {
+      const px = parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0;
+      const full = px >= Math.min(r.width, r.height) / 2 - 1;
+      return full ? "999px" : `${(px + SHAPE_PAD / 2).toFixed(1)}px`;
     }
     function show(x: number, y: number) {
       if (shown) return;
@@ -109,27 +125,56 @@ export default function LiquidCursor() {
 
     /** Moves the lens toward (x, y); `t` is the element under the pointer. */
     function moveTo(x: number, y: number, t: Element | null, touch: boolean) {
-      // Desktop nav, or the open mobile menu under a finger.
-      const link = touch || wideNav.matches ? t?.closest?.(".site-header .nav a") ?? null : null;
-      const usable = link && (wideNav.matches || !!link.closest(".menu-open")) ? link : null;
-      if (usable) {
-        const r = usable.getBoundingClientRect();
+      last.x = x;
+      last.y = y;
+      last.touch = touch;
+      const typing = !!t?.closest?.(TEXT_FIELD);
+      // Nav: the desktop nav, or the open mobile menu.
+      const navA = t?.closest?.(".site-header .nav a") ?? null;
+      const nav = navA && (wideNav.matches || !!navA.closest(".menu-open")) ? navA : null;
+      // Any other clickable element of a sensible size.
+      let shape: Element | null = null;
+      let r: DOMRect | null = null;
+      if (nav) {
+        r = nav.getBoundingClientRect();
+      } else if (!typing) {
+        const c = t?.closest?.(CLICKABLE) ?? null;
+        // A wrapped checkbox/radio: take the shape of its visible label instead.
+        const owner = c?.matches("input") ? c.closest("label") ?? c : c;
+        if (owner) {
+          const b = owner.getBoundingClientRect();
+          if (b.width > 0 && b.width <= SHAPE_MAX_W && b.height <= SHAPE_MAX_H) {
+            shape = owner;
+            r = b;
+          }
+        }
+      }
+      if (r && (nav || shape)) {
         const cx = r.left + r.width / 2;
         const cy = r.top + r.height / 2;
-        target.x = cx + (x - cx) * NAV_PULL;
-        target.y = cy + (y - cy) * NAV_PULL;
-        // Desktop: a pill a little wider than the word. Mobile menu: the whole row.
-        if (wideNav.matches) setNavLink(usable, r.width + NAV_PILL_PAD, NAV_PILL_H);
-        else setNavLink(usable, r.width, r.height);
+        const pull = nav ? NAV_PULL : SHAPE_PULL;
+        target.x = cx + (x - cx) * pull;
+        target.y = cy + (y - cy) * pull;
+        const owner = nav ?? shape!;
+        if (owner !== navLink) {
+          // New element (sizes are read once per element, not per mouse move).
+          if (nav && wideNav.matches) setShape(nav, r.width + NAV_PILL_PAD, NAV_PILL_H); // pill a bit wider than the word
+          else if (nav) setShape(nav, r.width, r.height, radiusOf(nav, r)); // mobile menu: the whole row
+          else setShape(owner, r.width + SHAPE_PAD, r.height + SHAPE_PAD, radiusOf(owner, r));
+        }
       } else {
         target.x = x;
         target.y = y;
-        setNavLink(null);
+        setShape(null);
       }
-      const typing = !!t?.closest?.(TEXT_FIELD);
-      setMode(usable ? "nav" : typing ? "text" : !touch && t?.closest?.(INTERACTIVE) ? "big" : "");
+      setMode(nav ? "nav" : shape ? "shape" : typing ? "text" : "");
       show(x, y);
       kick();
+    }
+    /** Scrolling moves things under a still mouse: re-check what is under it. */
+    function onScroll() {
+      if (!shown || last.touch) return;
+      moveTo(last.x, last.y, document.elementFromPoint(last.x, last.y), false);
     }
 
     // ---- Mouse ----
@@ -167,12 +212,13 @@ export default function LiquidCursor() {
       clearTimeout(touchTimer);
       touchTimer = window.setTimeout(() => {
         onLeave();
-        setNavLink(null);
+        setShape(null);
         setMode("");
       }, TOUCH_HIDE_MS);
     }
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
@@ -186,6 +232,7 @@ export default function LiquidCursor() {
       clearTimeout(touchTimer);
       document.documentElement.classList.remove("liquid-cursor-on");
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       document.documentElement.removeEventListener("pointerleave", onLeave);

@@ -88,6 +88,13 @@ export class RiverScene {
   private readonly hitUv = new THREE.Vector2();
 
   private readonly opts: RiverOptions;
+
+  // Adaptive quality: the render resolution drops while frames run slow and creeps back
+  // up when they are fast again. If it is already at the floor and still slow, the page
+  // gets html.low-power (styles.css turns off the frosted-glass blur, the other big cost).
+  private ratio = 1;
+  private maxRatio = 1;
+  private perf = { acc: 0, frames: 0, good: 0, slowAtFloor: 0, warm: 0 };
   private readonly onVisibility = () => (document.hidden ? this.stop() : this.start());
   private readonly onResize = () => this.resize();
   private readonly onPointerMove = (e: PointerEvent) => {
@@ -111,8 +118,11 @@ export class RiverScene {
     this.opts = opts;
     this.canvas = canvas;
     const phone = window.innerWidth < 760;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !phone, alpha: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.5 : 2));
+    // No MSAA: the water is soft-edged, and antialiasing a full-screen canvas is costly.
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+    this.maxRatio = Math.min(window.devicePixelRatio, phone ? 1 : 1.5);
+    this.ratio = this.maxRatio;
+    this.renderer.setPixelRatio(this.ratio);
     this.renderer.setClearColor(0x000000, 0);
 
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
@@ -122,7 +132,7 @@ export class RiverScene {
 
     this.sim = opts.reduced ? null : this.createSim(phone ? 160 : 256, phone ? 120 : 192);
 
-    this.geometry = new THREE.PlaneGeometry(PLANE_W, PLANE_H, phone ? 140 : 200, phone ? 105 : 150);
+    this.geometry = new THREE.PlaneGeometry(PLANE_W, PLANE_H, phone ? 110 : 170, phone ? 82 : 128);
     this.material = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
@@ -344,6 +354,7 @@ export class RiverScene {
   private tick = (now: number): void => {
     if (!this.running) return;
     this.raf = requestAnimationFrame(this.tick);
+    this.adapt((now - this.last) / 1000);
     const dt = Math.min((now - this.last) / 1000, 0.1);
     this.last = now;
     this.time += dt;
@@ -370,6 +381,43 @@ export class RiverScene {
 
     this.renderer.render(this.scene, this.camera);
   };
+
+  /** Once a second: lower the resolution when slow (< ~45 fps), raise it after 4 s fast. */
+  private adapt(frameSeconds: number): void {
+    const p = this.perf;
+    if (frameSeconds > 0.25) return; // tab switch or a one-off stall: not a speed signal
+    p.acc += frameSeconds;
+    p.frames++;
+    if (p.acc < 1) return;
+    const avg = p.acc / p.frames;
+    p.acc = 0;
+    p.frames = 0;
+    if (p.warm < 2) {
+      p.warm++; // ignore the first seconds (loading, shader compile)
+      return;
+    }
+    const MIN_RATIO = 0.55;
+    if (avg > 1 / 45) {
+      p.good = 0;
+      if (this.ratio > MIN_RATIO) {
+        this.setRatio(Math.max(MIN_RATIO, this.ratio * 0.8));
+      } else if (++p.slowAtFloor >= 2) {
+        document.documentElement.classList.add("low-power");
+      }
+    } else if (avg < 1 / 56) {
+      p.slowAtFloor = 0;
+      if (++p.good >= 4 && this.ratio < this.maxRatio) {
+        p.good = 0;
+        this.setRatio(Math.min(this.maxRatio, this.ratio + 0.1));
+      }
+    }
+  }
+
+  private setRatio(r: number): void {
+    this.ratio = r;
+    this.renderer.setPixelRatio(r);
+    this.resize(true);
+  }
 
   private stepSim(dt: number): void {
     const s = this.sim!;
