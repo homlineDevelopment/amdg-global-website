@@ -10,6 +10,12 @@ import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/leadForm";
 
 export type Via = "whatsapp" | "email";
 
+/** True when the hidden spam-trap field (Honeypot) was filled in: a bot, not a person. */
+export function isSpam(e: FormEvent<HTMLFormElement>): boolean {
+  const trap = e.currentTarget.elements.namedItem("website_url") as HTMLInputElement | null;
+  return Boolean(trap?.value);
+}
+
 /** Which submit button was pressed. */
 export function viaOf(e: FormEvent<HTMLFormElement>): Via {
   const btn = (e.nativeEvent as SubmitEvent).submitter as HTMLElement | null;

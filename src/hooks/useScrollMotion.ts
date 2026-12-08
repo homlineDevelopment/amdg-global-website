@@ -1,6 +1,6 @@
 /**
- * Scroll- and pointer-driven motion for the home page, run once the site is shown
- * (App.tsx). Reveal style follows the portfolio at https://sijomonps.github.io/
+ * Scroll- and pointer-driven motion for every content page, run once the site is shown
+ * (App.tsx); `routeKey` re-runs it when the page changes so new content is observed. Reveal style follows the portfolio at https://sijomonps.github.io/
  * (framer-motion whileInView, once: false), rebuilt with IntersectionObserver + CSS:
  *
  * - [data-anim] elements get .in while on screen and lose it when they leave, so the
@@ -25,9 +25,9 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { gyro, gyroActive } from "@/motion/gyro";
 
 const TEXT_SELECTOR = ".prose > p, .scroll-text, .lead-text, .join > .section-intro, .founder .prose > p";
-const ITEM_SELECTOR = ".values > li, .checklist > li, .timeline > li, .grid-2 > .panel, .contact-details > p, .section .empty, .card-grid > li";
+const ITEM_SELECTOR = ".values > li, .checklist > li, .timeline > li, .grid-2 > .panel, .contact-details > p, .section .empty, .card-grid > li, .faq-list > li, .steps > li, .info-list > li, .contact-cards > li, .policy > section";
 
-export function useScrollMotion(enabled: boolean): void {
+export function useScrollMotion(enabled: boolean, routeKey = ""): void {
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -129,5 +129,5 @@ export function useScrollMotion(enabled: boolean): void {
       items.forEach((el) => delete el.dataset.anim);
       texts.forEach((el) => delete el.dataset.anim);
     };
-  }, [enabled, reduced]);
+  }, [enabled, reduced, routeKey]);
 }

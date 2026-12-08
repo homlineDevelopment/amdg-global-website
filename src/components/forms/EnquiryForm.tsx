@@ -4,10 +4,10 @@
  * Accepts a pre-filled enquiry type and message from a venture card.
  */
 import { useEffect, useState, type FormEvent } from "react";
-import TextField, { Row } from "@/components/forms/TextField";
+import TextField, { Honeypot, Row } from "@/components/forms/TextField";
 import { buildEnquiryMessage, validateEnquiry, type EnquiryInput } from "@/lib/leadForm";
 import { enquiryTypes } from "@/data/site";
-import { sendLead, viaOf } from "@/components/forms/sendLead";
+import { isSpam, sendLead, viaOf } from "@/components/forms/sendLead";
 
 export interface Prefill { service: string; message: string; nonce: number }
 const empty: EnquiryInput = { name: "", email: "", phone: "", service: "", message: "" };
@@ -25,6 +25,7 @@ export default function EnquiryForm({ prefill }: { prefill: Prefill | null }) {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (isSpam(e)) return setNote("Thank you.");
     const r = validateEnquiry(v);
     setErrors(r.errors);
     if (!r.valid) return setNote("Please fix the highlighted fields.");
@@ -51,6 +52,7 @@ export default function EnquiryForm({ prefill }: { prefill: Prefill | null }) {
         {errors.service && <p className="error">{errors.service}</p>}
       </fieldset>
       <TextField id="enq-message" label="Message" multiline value={v.message} onChange={set("message")} required error={errors.message} />
+      <Honeypot />
       <div className="form-footer">
         <button type="submit" className="btn btn-primary">Send enquiry on WhatsApp</button>
         <button type="submit" className="btn btn-ghost" data-via="email">Send by email</button>

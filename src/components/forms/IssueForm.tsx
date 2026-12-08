@@ -3,9 +3,9 @@
  * (sendLead). Validation in "@/lib/leadForm".
  */
 import { useState, type FormEvent } from "react";
-import TextField from "@/components/forms/TextField";
+import TextField, { Honeypot } from "@/components/forms/TextField";
 import { buildIssueMessage, validateIssue, type IssueInput } from "@/lib/leadForm";
-import { sendLead, viaOf } from "@/components/forms/sendLead";
+import { isSpam, sendLead, viaOf } from "@/components/forms/sendLead";
 
 const empty: IssueInput = { name: "", mobile: "", issue: "" };
 
@@ -17,6 +17,7 @@ export default function IssueForm() {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (isSpam(e)) return setNote("Thank you.");
     const r = validateIssue(v);
     setErrors(r.errors);
     if (!r.valid) return setNote("Please fix the highlighted fields.");
@@ -28,6 +29,7 @@ export default function IssueForm() {
       <TextField id="issue-name" label="Name" value={v.name} onChange={set("name")} required error={errors.name} autoComplete="name" />
       <TextField id="issue-mobile" label="Mobile" type="tel" value={v.mobile} onChange={set("mobile")} required error={errors.mobile} autoComplete="tel" />
       <TextField id="issue-text" label="Your issue / complaint" multiline value={v.issue} onChange={set("issue")} required error={errors.issue} />
+      <Honeypot />
       <div className="form-footer">
         <button type="submit" className="btn btn-primary">Submit on WhatsApp</button>
         <button type="submit" className="btn btn-ghost" data-via="email">Send by email</button>

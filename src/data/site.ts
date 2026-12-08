@@ -14,24 +14,46 @@ export const company = {
   founded: "April 13, 2013",
   email: "info@amdggroup.in",
   phone: "+91 85905 27277", // also the WhatsApp number that receives the forms (src/config.ts)
-  address: "Kerala, India",
+  address: "Kozhikode, Kerala, India",
   logo: asset("logo-amdg.avif"), // transparent, trimmed, 560px AVIF (~18 KB)
 };
 
+/** AMDG MEDIA Centre: contact details from the AMDG MEDIA website format (Dec 2026). */
+export const mediaCentre = {
+  name: "AMDG MEDIA",
+  tagline: "Creating Creativity",
+  division: "A Division of AMDG Group",
+  addressLines: ["AMDG MEDIA Centre", "Pazhumattathil Buildings", "Head Office: Kozhikode, Kerala, India"],
+  phones: ["+91 62822 68453", "+91 85905 27277"],
+  email: "amdg.hub@gmail.com",
+  website: "https://www.amdgmedia.co.in",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Pazhumattathil+Buildings+Kozhikode+Kerala",
+};
+
+/** Sister brands, shown in the strip above the header and in the footer. */
+export const ecosystem = [
+  { label: "AMDG Technologies", href: "#/tech" },
+  { label: "AMDG Group", href: "#/" },
+  { label: "HOMline DiGi Connect", href: "#/homline" },
+];
+
+/** Main navigation. "#/..." opens a page; "#founder" opens the founder overlay. */
 export const nav = [
-  { label: "Services", href: "#ventures" },
-  { label: "Media", href: "#/media" },
-  { label: "Tech", href: "#/tech" },
-  { label: "About", href: "#about" },
-  { label: "Story", href: "#story" },
+  { label: "Services", href: "#/services" },
+  { label: "Portfolio", href: "#/portfolio" },
+  { label: "About", href: "#/about" },
   { label: "Founder", href: "#founder" },
   { label: "Internships", href: "#/internships" },
-  { label: "Contact", href: "#contact" },
+  { label: "HOMline", href: "#/homline" },
+  { label: "FAQs", href: "#/faqs" },
+  { label: "Contact", href: "#/contact" },
 ];
 
 export const hero = {
   eyebrow: "About AMDG Group",
   headline: "Ideas That Inspire. Innovation That Creates Impact.",
+  intro: "Design, media, web and app solutions from AMDG Media and AMDG Technologies, with internships for the next generation of creators.",
+  aboutPreview: "Since 2013 AMDG Group has grown from a small initiative into a family of creative, technology and community ventures.",
   body: "AMDG Group is a growing organisation dedicated to fostering innovation, encouraging creativity, and delivering meaningful solutions. Since 2013, our journey has been shaped by a commitment to excellence, collaboration, and creating opportunities for individuals, businesses, and communities.",
 };
 
@@ -195,56 +217,23 @@ export const ethics = {
   ],
 };
 
-export interface InternshipRole {
-  title: string;
-  division: string;
-  description: string;
-  duration: string;
-  mode: string;
-  skills: string[];
-}
-
-// SAMPLE roles. Replace with real openings before launch.
-export const internships: InternshipRole[] = [
-  { title: "Graphic Design Intern", division: "AMDG Media", description: "Support live client projects: layouts, social graphics, and print files.", duration: "TODO: duration", mode: "TODO: mode", skills: ["Figma or Photoshop", "Typography"] },
-  { title: "Art & Illustration Intern", division: "AMDG Media", description: "Create illustrations and concept art for brands and campaigns.", duration: "TODO: duration", mode: "TODO: mode", skills: ["Digital painting", "Portfolio"] },
-  { title: "Video & Motion Intern", division: "AMDG Media", description: "Assist with editing, short-form video, and motion graphics.", duration: "TODO: duration", mode: "TODO: mode", skills: ["Premiere or DaVinci", "After Effects"] },
-  { title: "Web Development Intern", division: "AMDG Tech", description: "Build and maintain client websites with modern front-end tools.", duration: "TODO: duration", mode: "TODO: mode", skills: ["HTML, CSS, JavaScript", "React"] },
-  { title: "App Development Intern", division: "AMDG Tech", description: "Help prototype and build mobile and cross-platform app features.", duration: "TODO: duration", mode: "TODO: mode", skills: ["Flutter or React Native", "APIs"] },
-  { title: "Digital Operations Intern", division: "AMDG Group", description: "Work across both divisions on planning, coordination, and client communication.", duration: "TODO: duration", mode: "TODO: mode", skills: ["Communication", "Spreadsheets"] },
-];
-
 export const internshipsIntro = {
   headline: "Learn. Create. Grow With AMDG Group.",
   body: "Join a growing organisation where students and emerging professionals can develop practical skills, contribute to real projects, and explore their potential.",
 };
 
 export const ctaBand = {
-  headline: "Have an Idea? Connect With Us Now.",
-  button: "Connect With Us Now",
+  headline: "Have a project in mind? Let's discuss it.",
+  button: "Start an Enquiry",
 };
 
 export const enquiryTypes: readonly Service[] = ENQUIRY_TYPES;
 
-// Internship roles as posts for the #/internships page (placeholder "TODO" values hidden).
-const divisionAccent: Record<string, string> = { "AMDG Media": "#e85d75", "AMDG Tech": "#3b82f6" };
-const known = (v: string) => !v.startsWith("TODO");
-export const internshipPosts: Work[] = internships.map((r, i) => ({
-  id: `intern-${i}`,
-  title: r.title,
-  label: r.division,
-  summary: r.description,
-  details: [r.duration, r.mode].filter(known).concat(r.skills.map((k) => `Skill: ${k}`)),
-  tags: r.skills,
-  accent: divisionAccent[r.division] ?? "#FAA41A",
-  sample: true,
-}));
-
 /**
- * Post pages (#/media, #/tech, #/internships): only a grid of posts that fills the
- * screen, plus a post viewer. `action` is the viewer's main button.
+ * Post pages (#/media, #/tech): only a grid of posts that fills the screen, plus a
+ * post viewer. `action` is the viewer's main button.
  */
-export type PortfolioId = "media" | "tech" | "internships";
+export type PortfolioId = "media" | "tech";
 export interface Portfolio {
   id: PortfolioId;
   handle: string;
@@ -256,5 +245,327 @@ export interface Portfolio {
 export const portfolios: Record<PortfolioId, Portfolio> = {
   media: { id: "media", handle: "amdg.media", name: "AMDG Media", posts: mediaWorks, action: "enquire" },
   tech: { id: "tech", handle: "amdg.tech", name: "AMDG Tech", posts: techWorks, action: "enquire" },
-  internships: { id: "internships", handle: "amdg.careers", name: "Internships", posts: internshipPosts, action: "apply" },
+};
+
+/* ---------------------------------------------------------------------------
+ * AMDG MEDIA website format (Dec 2026): services, internship programmes, HOMline,
+ * FAQs and policies. Prices are "Request a Quote" until AMDG confirms them; timelines
+ * are typical ranges, confirmed in each quote.
+ * ------------------------------------------------------------------------- */
+
+export interface Faq { q: string; a: string }
+
+export interface ServiceItem {
+  id: string;
+  title: string;
+  category: "Design" | "Media" | "Marketing" | "Technology";
+  /** Which division delivers it. */
+  division: "AMDG Media" | "AMDG Technologies";
+  short: string;
+  description: string[];
+  /** Banner tint (no image yet). */
+  accent: string;
+  /** Large glyph on the banner. */
+  glyph: string;
+  inclusions: string[];
+  deliverables: string[];
+  timeline: string;
+  /** Starting price once confirmed; null shows "Request a Quote". */
+  price: string | null;
+  faqs: Faq[];
+  featured: boolean;
+}
+
+export const services: ServiceItem[] = [
+  {
+    id: "graphic-design-branding",
+    title: "Graphic Design & Branding",
+    category: "Design",
+    division: "AMDG Media",
+    short: "Logos, brand identity and print-ready graphics that make your business easy to recognise.",
+    description: [
+      "We shape how your business looks and feels: from a first logo to a complete identity with colours, type and templates your team can keep using.",
+      "Every project starts with a short discussion about your audience and goals, then moves through concepts and revisions until the design is right.",
+    ],
+    accent: "#FAA41A",
+    glyph: "Aa",
+    inclusions: ["Discovery call about your brand", "Logo concepts and revisions", "Colour palette and typography", "Business cards, letterheads and social templates"],
+    deliverables: ["Logo files (PNG, SVG, PDF)", "Brand guide (PDF)", "Editable templates"],
+    timeline: "Usually 1 to 3 weeks",
+    price: null,
+    faqs: [
+      { q: "How many logo concepts will I see?", a: "The number of concepts and revision rounds is agreed in your quotation before work starts." },
+      { q: "Will I own the final logo?", a: "Yes. Once the project is complete and paid, the final files are yours to use." },
+    ],
+    featured: true,
+  },
+  {
+    id: "art-illustration",
+    title: "Art & Illustration",
+    category: "Design",
+    division: "AMDG Media",
+    short: "Hand-drawn and digital illustrations for campaigns, books, packaging and walls.",
+    description: [
+      "Original artwork made for your story: characters, scenes, posters, packaging art and murals.",
+      "You see sketches first, so the direction is agreed before the detailed work begins.",
+    ],
+    accent: "#e85d75",
+    glyph: "✎",
+    inclusions: ["Concept sketches", "Final digital or hand-drawn artwork", "Colour and detailing", "Print or web preparation"],
+    deliverables: ["High-resolution artwork files", "Web-ready versions", "Print-ready files on request"],
+    timeline: "Usually 1 to 4 weeks, depending on the number of pieces",
+    price: null,
+    faqs: [{ q: "Can you match an existing style?", a: "Share references with your enquiry and we will tell you honestly whether it is a good fit." }],
+    featured: false,
+  },
+  {
+    id: "media-production",
+    title: "Media & Video Production",
+    category: "Media",
+    division: "AMDG Media",
+    short: "Promo videos, reels, motion graphics and photo shoots for brands and events.",
+    description: [
+      "From script to final cut: short promotional videos, social reels, event coverage and motion graphics.",
+      "We plan each shoot with you, then handle editing, colour and sound so the result is ready to publish.",
+    ],
+    accent: "#7b6cf6",
+    glyph: "▶",
+    inclusions: ["Script and storyboard", "Shooting (where needed)", "Editing, colour and sound", "Motion graphics and captions"],
+    deliverables: ["Final video in the formats you need", "Short cut-downs for social media", "Thumbnail or cover image"],
+    timeline: "Usually 1 to 3 weeks after the shoot",
+    price: null,
+    faqs: [{ q: "Do you travel for shoots?", a: "Shoots outside Kozhikode are possible; travel is included in the quotation when needed." }],
+    featured: true,
+  },
+  {
+    id: "digital-marketing",
+    title: "Digital Marketing",
+    category: "Marketing",
+    division: "AMDG Media",
+    short: "Social media content, campaigns and simple reports that help you reach the right people.",
+    description: [
+      "We plan, design and post content for your social channels and run campaigns around launches and events.",
+      "Monthly reports show what worked, so each month's plan gets better.",
+    ],
+    accent: "#2bb3a3",
+    glyph: "↗",
+    inclusions: ["Content calendar", "Post and story graphics", "Captions and hashtags", "Campaign setup and monitoring"],
+    deliverables: ["Monthly content plan", "Designed posts", "Performance report"],
+    timeline: "Monthly plans; first content within 1 to 2 weeks",
+    price: null,
+    faqs: [{ q: "Do you manage ad budgets?", a: "Ad spend is paid to the platform directly; our fee for planning and managing it is quoted separately." }],
+    featured: false,
+  },
+  {
+    id: "web-development",
+    title: "Website Design & Development",
+    category: "Technology",
+    division: "AMDG Technologies",
+    short: "Fast, responsive websites for businesses, institutions and non-profits.",
+    description: [
+      "Modern websites that work on every phone, tablet and computer, built for an institute, a non-profit and businesses so far.",
+      "We design, build, launch and support your site, and can add forms, galleries and content you can update.",
+    ],
+    accent: "#3b82f6",
+    glyph: "</>",
+    inclusions: ["Design and page structure", "Responsive build", "Contact and enquiry forms", "Launch, domain and hosting help"],
+    deliverables: ["Live website", "Source files", "Short handover guide"],
+    timeline: "Usually 2 to 6 weeks",
+    price: null,
+    faqs: [
+      { q: "Can I update the website myself?", a: "Yes, if you need to. Tell us in your enquiry and we will plan an editable setup." },
+      { q: "Do you provide hosting?", a: "We help you choose and set up hosting and a domain; any third-party costs are listed in the quote." },
+    ],
+    featured: true,
+  },
+  {
+    id: "app-development",
+    title: "App Development",
+    category: "Technology",
+    division: "AMDG Technologies",
+    short: "Mobile and cross-platform apps, from first prototype to store release.",
+    description: [
+      "We turn an idea into a working app: screens, features, testing and release on Android and iOS where needed.",
+      "Small first versions help you test the idea quickly before growing it.",
+    ],
+    accent: "#10b981",
+    glyph: "▢",
+    inclusions: ["Requirement discussion", "Screen design and prototype", "App build and testing", "Store release support"],
+    deliverables: ["Working app", "Source code", "Release builds"],
+    timeline: "Usually 4 to 12 weeks, depending on features",
+    price: null,
+    faqs: [{ q: "Android, iOS or both?", a: "Either or both. A cross-platform build often covers both with one codebase." }],
+    featured: false,
+  },
+];
+
+export const serviceCategories = ["All", ...Array.from(new Set(services.map((s) => s.category)))] as const;
+
+/** Booking workflow statuses (shown on service pages so visitors know what happens next). */
+export const bookingSteps = ["New", "Contacted", "Quotation Sent", "Confirmed", "In Progress", "Completed / Closed"];
+
+export interface Programme {
+  id: string;
+  title: string;
+  department: string;
+  accent: string;
+  glyph: string;
+  /** Shown on the MCA/BCA banner on the home page. */
+  forMcaBca: boolean;
+  description: string;
+  outcomes: string[];
+  eligibility: string;
+  skills: string[];
+  mode: string;
+  duration: string;
+  /** Only shown when set (confirmed for the programme). */
+  deadline?: string;
+  seats?: string;
+  certificate: string;
+}
+
+const MODE_NOTE = "Remote, On-site or Hybrid, subject to availability";
+const DURATION_NOTE = "Shared when the programme opens; tell us your availability";
+const CERT_NOTE = "Certificate and completion requirements are shared when confirmed for this programme.";
+
+export const programmes: Programme[] = [
+  {
+    id: "web-development",
+    title: "Web Development Internship",
+    department: "Web Development",
+    accent: "#3b82f6",
+    glyph: "</>",
+    forMcaBca: true,
+    description: "Work on real websites with the AMDG Technologies team: layouts, components, forms and deployment.",
+    outcomes: ["Build responsive pages with HTML, CSS and JavaScript", "Work with a modern framework such as React or Next.js", "Use Git and deploy a live site", "Follow a real client brief"],
+    eligibility: "MCA and BCA students; other computer science students are welcome to apply.",
+    skills: ["HTML, CSS, JavaScript", "Basics of React (helpful)", "Git (helpful)"],
+    mode: MODE_NOTE,
+    duration: DURATION_NOTE,
+    certificate: CERT_NOTE,
+  },
+  {
+    id: "app-development",
+    title: "App Development Internship",
+    department: "App Development",
+    accent: "#10b981",
+    glyph: "▢",
+    forMcaBca: true,
+    description: "Help prototype and build mobile and cross-platform app features, from screens to APIs.",
+    outcomes: ["Design and build app screens", "Connect an app to APIs and data", "Test on real devices", "Prepare a release build"],
+    eligibility: "MCA and BCA students; other computer science students are welcome to apply.",
+    skills: ["Flutter or React Native (either)", "Programming basics", "APIs (helpful)"],
+    mode: MODE_NOTE,
+    duration: DURATION_NOTE,
+    certificate: CERT_NOTE,
+  },
+  {
+    id: "digital-marketing",
+    title: "Digital Marketing Internship",
+    department: "Digital Marketing",
+    accent: "#2bb3a3",
+    glyph: "↗",
+    forMcaBca: false,
+    description: "Plan content, run social media campaigns and learn to read the numbers behind them.",
+    outcomes: ["Plan a content calendar", "Write captions and run a campaign", "Read insights and write a short report", "Basics of SEO"],
+    eligibility: "Students of any stream with an interest in marketing and social media.",
+    skills: ["Good written communication", "Familiarity with Instagram, Facebook or LinkedIn", "Canva or similar (helpful)"],
+    mode: MODE_NOTE,
+    duration: DURATION_NOTE,
+    certificate: CERT_NOTE,
+  },
+  {
+    id: "graphic-designing",
+    title: "Graphic Designing Internship",
+    department: "Graphic Designing",
+    accent: "#FAA41A",
+    glyph: "Aa",
+    forMcaBca: false,
+    description: "Support live AMDG Media projects: social graphics, branding, layouts and print files.",
+    outcomes: ["Design for social media and print", "Apply brand guidelines", "Prepare print-ready files", "Present and revise work with feedback"],
+    eligibility: "Students of any stream with a design portfolio (school or personal work is fine).",
+    skills: ["Photoshop, Illustrator, Figma or Canva", "A sense of layout and typography", "A few samples of your work"],
+    mode: MODE_NOTE,
+    duration: DURATION_NOTE,
+    certificate: CERT_NOTE,
+  },
+];
+
+export const applicationSteps = ["Submit", "Confirmation", "Admin review", "Shortlisted / Not Selected", "Interview or next step", "Final decision"];
+
+export const internshipTerms = [
+  "Submitting an application does not guarantee selection.",
+  "Any stipend, fees, certificate or placement terms are shown only once they are confirmed for that programme.",
+  "We use your details only to review your application and contact you about it.",
+];
+
+export const homline = {
+  name: "HOMline DiGi Connect",
+  kicker: "HOMline e-Service Hub",
+  url: "https://www.homline.in",
+  intro: "HOMline DiGi Connect is AMDG Group's digital service and inclusion platform: one place to get everyday online services done, with people who help you through them.",
+  points: [
+    { title: "Accessible online assistance", description: "Help with online applications, forms and services for people who are new to doing them online." },
+    { title: "Digital services", description: "Everyday e-services in one hub, so you do not need to visit many offices or websites." },
+    { title: "Community-focused opportunities", description: "Work and learning opportunities that bring digital skills into local communities." },
+  ],
+};
+
+export const faqGroups: { title: string; items: Faq[] }[] = [
+  {
+    title: "Services",
+    items: [
+      { q: "How do I book a service?", a: "Open the service, select Book This Service and fill in the short form. It opens WhatsApp (or your email app) with your details filled in; send it and we will contact you." },
+      { q: "Can I ask for something that is not listed?", a: "Yes. Use the Contact page to describe what you need and we will tell you whether we can help." },
+      { q: "Do you work with clients outside Kerala?", a: "Yes. Most design, web and marketing work can be done fully online." },
+    ],
+  },
+  {
+    title: "Internships",
+    items: [
+      { q: "Who can apply?", a: "Each programme lists its eligibility. Web and App Development are aimed at MCA and BCA students; Digital Marketing and Graphic Designing are open to students of any stream." },
+      { q: "Does applying guarantee a place?", a: "No. Submitting an application does not guarantee selection. Shortlisted applicants are contacted for the next step." },
+      { q: "Is there a stipend or a fee?", a: "Stipend, fees and certificate terms are shown on a programme only once they are confirmed for it." },
+    ],
+  },
+  {
+    title: "Payments",
+    items: [
+      { q: "How much does a service cost?", a: "Prices depend on the scope, so most services show Request a Quote. You receive a written quotation before any work starts." },
+      { q: "When do I pay?", a: "Payment terms, such as an advance and the balance on delivery, are set out in your quotation and agreed before work begins." },
+    ],
+  },
+  {
+    title: "Delivery",
+    items: [
+      { q: "How long will my project take?", a: "Each service shows a typical timeline. Your exact timeline is confirmed in the quotation." },
+      { q: "How will I receive the files?", a: "Files are shared online (for example by a download link), and websites are delivered live on your domain." },
+      { q: "What if I need changes?", a: "Revision rounds are agreed in the quotation. Further changes after delivery can be quoted separately." },
+    ],
+  },
+];
+
+export const policies = {
+  privacy: {
+    title: "Privacy Policy",
+    updated: "December 2026",
+    sections: [
+      { h: "What we collect", p: "This website does not have user accounts and does not store your form entries. When you submit a form, your details are put into a WhatsApp message or an email that you review and send yourself." },
+      { h: "How we use it", p: "We use the details you send only to reply to your enquiry, review your application, or fix the issue you reported." },
+      { h: "Sharing", p: "We do not sell or share your details with third parties, except where needed to deliver a service you asked for, or where the law requires it." },
+      { h: "Your choices", p: "You can ask us to delete the messages and details you sent by contacting us at the email or phone number on the Contact page." },
+      { h: "Preferences", p: "The site remembers your light or dark theme choice in your browser. No tracking cookies are set by this site." },
+    ],
+  },
+  terms: {
+    title: "Terms & Conditions",
+    updated: "December 2026",
+    sections: [
+      { h: "Using this website", p: "The content on this website is for general information about AMDG Group and its ventures. We try to keep it accurate, but it may change without notice." },
+      { h: "Services", p: "Prices, timelines and deliverables for any service are confirmed in a written quotation. A booking enquiry is a request, not a confirmed order." },
+      { h: "Internship applications", p: "Submitting an application does not guarantee selection. Stipend, fees, certificate or placement terms apply only when confirmed for a programme." },
+      { h: "Our work", p: "Portfolio items belong to AMDG Group or its clients and may not be copied without permission." },
+      { h: "Contact", p: "Questions about these terms can be sent through the Contact page." },
+    ],
+  },
 };

@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import {
   buildApplicationMessage, buildEnquiryMessage, buildIssueMessage, buildMailtoUrl, buildWhatsAppUrl,
   isValidWhatsAppNumber, validateApplication, validateEnquiry, validateIssue,
+  buildServiceEnquiryMessage, validateServiceEnquiry,
 } from "./leadForm";
 
 const enquiry = {
@@ -40,21 +41,45 @@ test("enquiry message follows the agreed format", () => {
   );
 });
 
+const departments = ["Web Development", "App Development"];
 const application = {
-  name: "Anu Mary", address: "Kottayam, Kerala", mobile: "9876501234", email: "anu@example.com",
-  qualification: "MCA", dateOfBirth: "2002-05-14", district: "Kottayam", skills: "Python, React",
+  name: "Anu Mary", email: "anu@example.com", phone: "9876501234", college: "St. Joseph's College",
+  course: "MCA, 3rd semester", department: "Web Development", mode: "Hybrid", availability: "3 months from January",
+  resumeUrl: "https://example.com/anu.pdf", message: "", consent: true,
 };
 
 test("valid application passes and builds its message", () => {
-  assert.equal(validateApplication(application).valid, true);
-  assert.match(buildApplicationMessage(application), /^Internship Application/);
-  assert.match(buildApplicationMessage(application), /Date of birth: 2002-05-14/);
+  assert.equal(validateApplication(application, departments).valid, true);
+  const m = buildApplicationMessage(application);
+  assert.match(m, /^Internship Application/);
+  assert.match(m, /Preferred department: Web Development/);
+  assert.doesNotMatch(m, /Message:/);
 });
 
-test("application rejects missing date and bad email", () => {
-  const r = validateApplication({ ...application, dateOfBirth: "", email: "x" });
+test("application needs consent, a known department and a full resume link", () => {
+  const r = validateApplication({ ...application, consent: false, department: "Cooking", resumeUrl: "my cv", email: "x" }, departments);
   assert.equal(r.valid, false);
-  assert.ok(r.errors.dateOfBirth && r.errors.email);
+  assert.ok(r.errors.consent && r.errors.department && r.errors.resumeUrl && r.errors.email);
+});
+
+const booking = {
+  name: "Ravi K", phone: "9876543210", email: "", service: "Graphic Design & Branding",
+  requirements: "A logo and visiting card for my bakery.", budget: "", contactMethod: "WhatsApp",
+};
+
+test("service booking validates and builds its message", () => {
+  assert.equal(validateServiceEnquiry(booking).valid, true);
+  const m = buildServiceEnquiryMessage(booking);
+  assert.match(m, /^Service Booking Enquiry/);
+  assert.match(m, /Service: Graphic Design & Branding/);
+  assert.doesNotMatch(m, /Budget range/);
+});
+
+test("service booking checks the chosen contact method has details", () => {
+  const r = validateServiceEnquiry({ ...booking, contactMethod: "Email" });
+  assert.equal(r.valid, false);
+  assert.ok(r.errors.email);
+  assert.equal(validateServiceEnquiry({ ...booking, requirements: "short" }).valid, false);
 });
 
 test("issue report validates and builds its message", () => {

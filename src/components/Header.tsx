@@ -3,8 +3,9 @@
  * - Scrollspy (IntersectionObserver on a line at 35% of the screen, so nothing is
  *   measured per scroll frame): the nav link for the section on screen is marked
  *   active, and a yellow bar slides under it (desktop) or beside it (mobile menu).
- * - Links starting with "#/" open separate pages (Media and Tech portfolios); on
- *   those pages `page` marks the matching link active instead.
+ * - Links starting with "#/" open separate pages (Services, Portfolio, About, ...); on
+ *   those pages `page` marks the matching link active instead. Contact is styled as
+ *   the header's Contact button (AMDG MEDIA website format).
  * - Desktop hover: a 3D glass lens (pill-shaped) slides over whichever link the mouse is
  *   over, squashing and stretching like liquid glass while it moves, and the link under
  *   it is magnified as if seen through the lens.
@@ -100,7 +101,7 @@ export default function Header({ theme, onToggleTheme, page = "home" }: { theme:
         {nav.map((n) => {
           const isActive = n.href === `#${active}`;
           return (
-            <a key={n.href} href={n.href} className={isActive ? "is-active" : undefined} aria-current={isActive ? "location" : undefined} onPointerEnter={hover} onClick={() => setOpen(false)}>
+            <a key={n.href} href={n.href} className={`${isActive ? "is-active" : ""} ${n.href === "#/contact" ? "nav-cta" : ""}`.trim() || undefined} aria-current={isActive ? "location" : undefined} onPointerEnter={hover} onClick={() => setOpen(false)}>
               {n.label}
             </a>
           );

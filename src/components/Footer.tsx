@@ -1,30 +1,71 @@
 /**
- * Footer: logo, company line, quick links, and the "Report an Issue" form.
+ * Footer, laid out as in the AMDG MEDIA website format: brand and division line, quick
+ * links, services and opportunities, parent organisation and ventures, contact details,
+ * the "Report an Issue" form, then copyright and policy links.
  * Text from "@/data/site"; the form is in src/components/forms/IssueForm.tsx.
  */
 import IssueForm from "@/components/forms/IssueForm";
 import Logo3D from "@/components/Logo3D";
-import { company, nav } from "@/data/site";
+import { company, mediaCentre } from "@/data/site";
+
+const quick = [
+  { label: "Home", href: "#/" },
+  { label: "About Us", href: "#/about" },
+  { label: "Our Services", href: "#/services" },
+  { label: "Our Works", href: "#/portfolio" },
+];
+const opportunities = [
+  { label: "Book a Service", href: "#/services" },
+  { label: "Internships", href: "#/internships" },
+  { label: "FAQs", href: "#/faqs" },
+  { label: "Contact Us", href: "#/contact" },
+];
 
 export default function Footer() {
   return (
     <footer className="site-footer glass">
-      <div className="footer-grid">
+      <div className="footer-brand">
+        <Logo3D imgClassName="logo logo-footer" motion="bob" />
         <div>
-          <Logo3D imgClassName="logo logo-footer" motion="bob" />
-          <p className="muted">Ideas That Inspire. Innovation That Creates Impact.</p>
-          <p className="muted">Est. {company.founded} (formerly {company.formerName})</p>
+          <p className="footer-name">{mediaCentre.name}</p>
+          <p className="footer-tagline">{mediaCentre.tagline}</p>
+          <p className="muted">{mediaCentre.division} · Est. {company.founded}</p>
         </div>
-        <nav aria-label="Footer" className="footer-links">
-          <p className="label">Quick links</p>
-          {nav.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+      </div>
+      <hr className="footer-rule" />
+      <div className="footer-grid">
+        <nav aria-label="Quick links" className="footer-links">
+          <p className="footer-head">Quick Links</p>
+          {quick.map((n) => <a key={n.label} href={n.href}>{n.label}</a>)}
         </nav>
-        <div>
-          <p className="label">Report an Issue</p>
+        <nav aria-label="Services and opportunities" className="footer-links">
+          <p className="footer-head">Services & Opportunities</p>
+          {opportunities.map((n) => <a key={n.label} href={n.href}>{n.label}</a>)}
+        </nav>
+        <div className="footer-links">
+          <p className="footer-head">Parent Organisation</p>
+          <span>AMDG Group</span>
+          <a className="accent" href="#/">www.amdggroup.in</a>
+          <p className="footer-head footer-head-gap">Our Ventures</p>
+          <span>HOMline DiGi Connect</span>
+          <a className="accent" href="https://www.homline.in" target="_blank" rel="noopener noreferrer">www.homline.in</a>
+        </div>
+        <div className="footer-links">
+          <p className="footer-head">Contact</p>
+          <address className="footer-address">{mediaCentre.addressLines.map((l) => <span key={l}>{l}</span>)}</address>
+          {mediaCentre.phones.map((p) => <a key={p} href={`tel:${p.replace(/[^\d+]/g, "")}`}>{p}</a>)}
+          <a className="accent" href={`mailto:${mediaCentre.email}`}>{mediaCentre.email}</a>
+        </div>
+        <div className="footer-issue">
+          <p className="footer-head">Report an Issue</p>
           <IssueForm />
         </div>
       </div>
-      <p className="copyright">© 2013 to present {company.name}. All rights reserved.</p>
+      <hr className="footer-rule" />
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} {mediaCentre.name}, {company.name}. All rights reserved.</p>
+        <p><a href="#/privacy">Privacy Policy</a> · <a href="#/terms">Terms & Conditions</a></p>
+      </div>
     </footer>
   );
 }

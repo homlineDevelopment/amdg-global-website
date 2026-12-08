@@ -1,7 +1,8 @@
 /**
- * Content sections in brief order: Hero (logo + caption), About, Story, Mission & Values,
- * Why Us, Ventures, AMDG Media work, AMDG Tech work, Objectives, Ethics, Internships,
- * Team, Call to action, Contact. Founder is an overlay opened only from the nav (#founder).
+ * Content sections: Hero (logo, caption, intro, Explore Services / Contact Us), About
+ * (preview on home), Services preview, Ventures, AMDG Media and Tech work, Story,
+ * Mission & Values, Why Us, Objectives, Ethics, Internships banner, HOMline feature,
+ * Team, Call to action, Contact. Also reused by the About page (src/components/pages). Founder is an overlay opened only from the nav (#founder).
  * Text comes from "@/data/site". Card and form components live in src/components.
  */
 import { useEffect, useRef, type CSSProperties, type RefObject } from "react";
@@ -12,9 +13,9 @@ import Section from "@/components/Section";
 import VentureCard from "@/components/VentureCard";
 import WorkCard from "@/components/WorkCard";
 import { useHash } from "@/hooks/useHash";
-import ApplicationForm from "@/components/forms/ApplicationForm";
 import EnquiryForm, { type Prefill } from "@/components/forms/EnquiryForm";
-import { company, ctaBand, ethics, founder, hero, internships, internshipPosts, internshipsIntro, mediaWorks, mission, objectives, story, techWorks, ventures, whyUs, type Venture, type Work } from "@/data/site";
+import { ProgrammeCard, ServiceCard } from "@/components/ui";
+import { company, ctaBand, ethics, founder, hero, homline, internshipsIntro, mediaWorks, mission, objectives, programmes, services, story, techWorks, ventures, whyUs, type Venture, type Work } from "@/data/site";
 
 export function Hero() {
   return (
@@ -23,7 +24,14 @@ export function Hero() {
       <div className="hero-inner">
         <span className="hero-glow" aria-hidden="true" />
         <div className="hero-layer hero-layer-logo"><Logo3D imgClassName="hero-logo" alt={company.name} motion="float" /></div>
-        <div className="hero-layer hero-layer-caption"><SplitCaption text={hero.headline} /></div>
+        <div className="hero-layer hero-layer-caption">
+          <SplitCaption text={hero.headline} />
+          <p className="hero-intro">{hero.intro}</p>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#/services">Explore Services</a>
+            <a className="btn btn-outline" href="#/contact">Contact Us</a>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -64,10 +72,39 @@ function SplitCaption({ text }: { text: string }) {
   );
 }
 
-export function About() {
+/** About. On the home page (`preview`) it is the short version with a Learn More link. */
+export function About({ preview = false }: { preview?: boolean }) {
   return (
     <Section id="about" eyebrow={hero.eyebrow} title={company.name}>
-      <ScrollText text={hero.body} className="lead-text about-text" />
+      <ScrollText text={preview ? hero.aboutPreview : hero.body} className="lead-text about-text" />
+      {preview && <a className="btn btn-outline learn-more" href="#/about">Learn More →</a>}
+    </Section>
+  );
+}
+
+/** Home: selected services with View Details and Book This Service. */
+export function ServicesPreview() {
+  return (
+    <Section id="services" eyebrow="Our Services" title="Featured Services" intro="A few of the things we create. Open one for details, or book it straight away.">
+      <ul className="card-grid service-grid">
+        {services.filter((s) => s.featured).map((s, i) => <li key={s.id} style={{ "--i": i } as CSSProperties}><ServiceCard service={s} /></li>)}
+      </ul>
+      <a className="btn btn-outline portfolio-link" href="#/services">View all {services.length} services →</a>
+    </Section>
+  );
+}
+
+/** Home: HOMline DiGi Connect feature with a link to the platform. */
+export function HomlineFeature() {
+  return (
+    <Section id="homline" eyebrow={homline.kicker} title={homline.name} intro={homline.intro}>
+      <ul className="checklist grid-3">
+        {homline.points.map((p) => <li key={p.title} className="glass check strong">{p.title}</li>)}
+      </ul>
+      <div className="link-row">
+        <a className="btn btn-primary" href={homline.url} target="_blank" rel="noopener noreferrer">Visit HOMline ↗</a>
+        <a className="btn btn-outline" href="#/homline">Learn more</a>
+      </div>
     </Section>
   );
 }
@@ -154,7 +191,10 @@ function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech
           <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} index={i} /></li>
         ))}
       </ul>
-      <a className="btn btn-ghost portfolio-link" href={`#/${id}`}>View all {works.length} posts on {eyebrow} →</a>
+      <div className="link-row">
+        <a className="btn btn-ghost" href={`#/${id}`}>View all {works.length} posts on {eyebrow} →</a>
+        <a className="btn btn-outline" href="#/portfolio">Full portfolio</a>
+      </div>
     </Section>
   );
 }
@@ -233,26 +273,34 @@ export function Ethics() {
   );
 }
 
-/** Internship roles as a sideways rail (like Media/Tech), linking to the #/internships post page. */
+/**
+ * Home: internship banner (MCA/BCA Web and App Development) on a charcoal band, then
+ * the programme cards. Apply Now opens #/internships/<id> at the application form.
+ */
 export function Internships() {
-  const rail = useRef<HTMLUListElement>(null);
+  const mcaBca = programmes.filter((p) => p.forMcaBca);
   return (
-    <Section id="internships" eyebrow="Internships & Opportunities" title={internshipsIntro.headline} intro={internshipsIntro.body}
-      aside={<RailControls railId="internships-rail" label="internship" rail={rail} />}>
-      <ul id="internships-rail" ref={rail} className="work-rail job-rail" data-anim="rail">
-        {internshipPosts.map((w, i) => (
-          <li key={w.id} style={{ "--i": i } as CSSProperties}>
-            <WorkCard work={w} index={i} viewLabel="View role" applyHref="#join" />
-          </li>
-        ))}
-      </ul>
-      <a className="btn btn-ghost portfolio-link" href="#/internships">View all {internships.length} internships as posts →</a>
-      <div id="join" className="join">
-        <h3 className="sub-heading">Join Our Team</h3>
-        <p className="section-intro">Share your details and skills. We will reach out when a suitable opportunity opens.</p>
-        <ApplicationForm />
+    <section id="internships" className="intern-band">
+      <div className="section">
+        <div className="section-head">
+          <div>
+            <Reveal variant="head">
+              <p className="eyebrow">Internships for MCA / BCA</p>
+              <h2>{mcaBca.map((p) => p.department).join(" & ")} Internships</h2>
+            </Reveal>
+            <Reveal variant="sub"><p className="section-intro">{internshipsIntro.body} Digital Marketing and Graphic Designing are open to every stream.</p></Reveal>
+          </div>
+          <Reveal variant="sub" className="section-aside"><a className="btn btn-primary" href="#/internships">Apply for Internship</a></Reveal>
+        </div>
+        <ul className="card-grid programme-grid">
+          {programmes.map((p, i) => (
+            <li key={p.id} style={{ "--i": i } as CSSProperties}>
+              <ProgrammeCard programme={p} onApply={(x) => (window.location.hash = `#/internships/${x.id}`)} />
+            </li>
+          ))}
+        </ul>
       </div>
-    </Section>
+    </section>
   );
 }
 
