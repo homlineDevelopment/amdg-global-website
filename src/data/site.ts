@@ -13,7 +13,7 @@ export const company = {
   formerName: "IJ Group",
   founded: "April 13, 2013",
   email: "info@amdggroup.in",
-  phone: "", // TODO: add the client's phone number (digits, with country code). Hidden when empty.
+  phone: "+91 85905 27277", // also the WhatsApp number that receives the forms (src/config.ts)
   address: "Kerala, India",
   logo: asset("logo-amdg.avif"), // transparent, trimmed, 560px AVIF (~18 KB)
 };

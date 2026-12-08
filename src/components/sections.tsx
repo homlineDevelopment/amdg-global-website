@@ -292,7 +292,12 @@ export function Contact({ prefill }: { prefill: Prefill | null }) {
       <div className="contact">
         <div className="contact-details">
           <p><span className="label">Email</span><a href={`mailto:${company.email}`}>{company.email}</a></p>
-          {company.phone && <p><span className="label">Phone</span>{company.phone}</p>}
+          {company.phone && (
+            <p>
+              <span className="label">Phone / WhatsApp</span>
+              <a href={`https://wa.me/${company.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">{company.phone}</a>
+            </p>
+          )}
           <p><span className="label">Location</span>{company.address}</p>
         </div>
         <EnquiryForm prefill={prefill} />

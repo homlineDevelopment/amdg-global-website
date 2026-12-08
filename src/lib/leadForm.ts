@@ -90,10 +90,10 @@ export function validateIssue(input: IssueInput): ValidationResult {
 
 /** Structured text, in the format the skill specifies for enquiries. */
 export function buildEnquiryMessage(input: EnquiryInput): string {
-  const lines = ["New Website Inquiry", "-------------------", `Name: ${input.name.trim()}`];
+  const lines = ["New Website Enquiry", "-------------------", `Full name: ${input.name.trim()}`];
   if (input.email.trim()) lines.push(`Email: ${input.email.trim()}`);
   if (input.phone.trim()) lines.push(`Phone: ${input.phone.trim()}`);
-  lines.push(`Service: ${input.service}`, `Details: ${input.message.trim()}`);
+  lines.push(`Enquiry type: ${input.service}`, `Message: ${input.message.trim()}`);
   return lines.join("\n");
 }
 

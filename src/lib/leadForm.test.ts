@@ -33,9 +33,9 @@ test("enquiry message follows the agreed format", () => {
   assert.equal(
     buildEnquiryMessage(enquiry),
     [
-      "New Website Inquiry", "-------------------", "Name: Alex Rivera", "Email: alex@example.com",
-      "Service: Services & ventures",
-      "Details: Looking for a static 3D product showcase with custom scroll animations.",
+      "New Website Enquiry", "-------------------", "Full name: Alex Rivera", "Email: alex@example.com",
+      "Enquiry type: Services & ventures",
+      "Message: Looking for a static 3D product showcase with custom scroll animations.",
     ].join("\n"),
   );
 });
