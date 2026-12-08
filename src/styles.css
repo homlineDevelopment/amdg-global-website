@@ -853,6 +853,14 @@ html[data-theme="light"] .liquid-cursor-glass {
     inset 0 -7px 10px -6px rgba(120, 80, 20, 0.25),
     0 8px 20px rgba(120, 80, 20, 0.2);
 }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+/* Touch: a bigger bubble, so its glass rim shows around the finger. */
+.liquid-cursor.is-touch .liquid-cursor-glass { transform: scale(1.6); }
+.liquid-cursor.is-touch.is-nav .liquid-cursor-glass { transform: scale(1); }
+.liquid-cursor.is-touch.is-text .liquid-cursor-glass { transform: scale(0.4); }
+/* Touch screens skip the backdrop filter (it re-renders the water every frame). */
+@media (hover: none) {
+  .liquid-cursor-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
   .liquid-cursor { display: none; }
 }
