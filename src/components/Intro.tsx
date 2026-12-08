@@ -17,6 +17,7 @@ import { company } from "@/data/site";
 import type { Theme } from "@/hooks/useTheme";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { waterBus } from "@/three/waterBus";
+import { requestGyro } from "@/motion/gyro";
 
 /** Timings (ms); keep in step with the .intro.is-leaving animations in styles.css. */
 const FALL_START = 380;
@@ -51,6 +52,8 @@ export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTh
 
   function start() {
     if (drop) return;
+    requestGyro(); // iOS asks for motion access on this tap; logos then follow the phone's tilt
+
     if (reduced) { reveal(); onDone(); return; }
     const r = buttonRef.current!.getBoundingClientRect();
     const x = r.left + r.width / 2;

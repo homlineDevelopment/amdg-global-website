@@ -10,7 +10,8 @@
  *   data-anim="item" with --i for a stagger; paragraphs become data-anim="text".
  * - .scroll-text paragraphs: --p (0..1) lights the words in turn.
  * - Hero: --hero (0..1) parallax fade, plus --sx/--sy (-1..1) spatial tilt that follows
- *   the cursor (idle sway on touch screens).
+ *   the cursor, or the gyro on phones (idle sway otherwise). The tilt stops once the
+ *   hero has scrolled up under the header, so nothing moves behind the frosted glass.
  * - .scroll-bar: --scroll (0..1).
  *
  * Smoothness: one rAF loop that runs only while something is moving; all layout reads
@@ -21,6 +22,7 @@
  */
 import { useEffect } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { gyro, gyroActive } from "@/motion/gyro";
 
 const TEXT_SELECTOR = ".prose > p, .scroll-text, .lead-text, .join > .section-intro, .founder .prose > p";
 const ITEM_SELECTOR = ".values > li, .checklist > li, .timeline > li, .grid-2 > .panel, .contact-details > p, .section .empty, .card-grid > li";
@@ -71,6 +73,7 @@ export function useScrollMotion(enabled: boolean): void {
       const max = root.scrollHeight - vh;
       const textRects = scrollDirty ? scrollTexts.map((t) => t.getBoundingClientRect()) : [];
       const heroVisible = sy < vh * 1.2;
+      const heroLive = sy < vh * 0.25; // hero still clear of the header
 
       // ---- writes ----
       if (scrollDirty) {
@@ -84,10 +87,11 @@ export function useScrollMotion(enabled: boolean): void {
         scrollDirty = false;
       }
       // Spatial hero tilt: follow the pointer, or sway slowly when idle.
-      if (heroInner && heroVisible) {
-        const idle = now - look.last > 3500;
-        const tx = idle ? Math.sin(now / 4000) * 0.5 : look.tx;
-        const ty = idle ? Math.sin(now / 5200) * 0.35 : look.ty;
+      if (heroInner && heroLive) {
+        const tilted = gyroActive(now);
+        const idle = !tilted && now - look.last > 3500;
+        const tx = tilted ? gyro.x : idle ? Math.sin(now / 4000) * 0.5 : look.tx;
+        const ty = tilted ? gyro.y : idle ? Math.sin(now / 5200) * 0.35 : look.ty;
         look.x += (tx - look.x) * 0.08;
         look.y += (ty - look.y) * 0.08;
         heroInner.style.setProperty("--sx", look.x.toFixed(4));

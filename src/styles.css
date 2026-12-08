@@ -282,7 +282,9 @@ main, .site-footer { position: relative; z-index: 1; }
 .site-header { animation: site-header-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
 main { animation: site-main-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .site-footer { animation: site-fade-in 1s ease 0.4s both; }
-@keyframes site-header-in { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: none; } }
+/* Ends on translateZ(0), not none: the header keeps its own GPU layer, so the hero moving
+   underneath never flickers through or makes the frosted glass stutter. */
+@keyframes site-header-in { from { opacity: 0; transform: translate3d(0, -40px, 0); } to { opacity: 1; transform: translateZ(0); } }
 @keyframes site-main-in { from { opacity: 0; transform: translateY(60px) scale(0.97); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes site-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -299,30 +301,32 @@ main { overflow-x: clip; }
   transform-origin: 0 50%; transform: scaleX(var(--scroll, 0));
   box-shadow: 0 0 12px rgba(250, 164, 26, 0.7);
 }
-/* Hero parallax: logo and caption drift up and fade as the first screen scrolls away. */
+/* Hero parallax: logo and caption drift up and fade as the first screen scrolls away.
+   They are gone by the time they reach the header, so the heading never sits under the
+   glass. No preserve-3d here: opacity below 1 would flatten it mid-scroll and make the
+   layers jump. .hero isolates its 3D layers from the sticky header above. */
+.hero { isolation: isolate; }
 .hero-inner {
-  position: relative; perspective: 900px; transform-style: preserve-3d;
+  position: relative; perspective: 900px;
   transform: translateY(calc(var(--hero, 0) * -120px)) scale(calc(1 - var(--hero, 0) * 0.12));
-  opacity: calc(1 - var(--hero, 0) * 1.1);
+  opacity: clamp(0, calc(1 - var(--hero, 0) * 1.8), 1);
 }
-/* Spatial depth: layers move with the cursor (--sx/--sy from useScrollMotion), nearer ones more. */
-.hero-layer { will-change: transform; }
-.hero-layer-logo { transform: translate3d(calc(var(--sx, 0) * 26px), calc(var(--sy, 0) * 18px), 60px); }
-.hero-layer-caption { transform: translate3d(calc(var(--sx, 0) * -12px), calc(var(--sy, 0) * -8px), 0) rotateY(calc(var(--sx, 0) * 5deg)) rotateX(calc(var(--sy, 0) * -5deg)); }
+/* Spatial depth: the logo moves with the cursor or gyro (--sx/--sy from useScrollMotion).
+   The heading stays flat and still: tilting text in 3D re-rasterizes it every frame and looks choppy. */
+.hero-layer-logo { will-change: transform; transform: translate3d(calc(var(--sx, 0) * 26px), calc(var(--sy, 0) * 18px), 60px); }
 .hero-glow {
   position: absolute; left: 50%; top: 35%; width: min(520px, 90vw); aspect-ratio: 1;
   border-radius: 50%; pointer-events: none; z-index: -1;
   background: radial-gradient(circle, rgba(250, 164, 26, 0.28), rgba(250, 164, 26, 0.08) 45%, transparent 70%);
   transform: translate(-50%, -50%) translate3d(calc(var(--sx, 0) * 70px), calc(var(--sy, 0) * 50px), -80px);
 }
-/* Hero caption rises in letter by letter out of a blur (after sijomonps.github.io's hero). */
-.hero-caption { perspective: 600px; }
+/* Hero caption rises in letter by letter (flat 2D: no 3D turn or blur on the text). */
 .hero-caption .word { display: inline-block; white-space: nowrap; margin: 0 0.14em; }
 .hero-caption .char { display: inline-block; animation: char-in 0.55s both; animation-delay: calc(0.35s + var(--c, 0) * 0.035s + var(--w, 0) * 0.03s); }
 @keyframes char-in {
-  0% { opacity: 0; transform: translateY(48px) scale(0.88) rotateX(10deg); filter: blur(12px); animation-timing-function: ease-out; }
-  70% { opacity: 1; transform: translateY(-4px) scale(1.04); filter: blur(0); animation-timing-function: ease-in-out; }
-  100% { opacity: 1; transform: none; filter: none; }
+  0% { opacity: 0; transform: translateY(40px); animation-timing-function: ease-out; }
+  70% { opacity: 1; transform: translateY(-3px); animation-timing-function: ease-in-out; }
+  100% { opacity: 1; transform: none; }
 }
 
 /* Scroll reveals (useScrollMotion toggles .in; they replay on every pass). Start states
@@ -337,11 +341,11 @@ main { overflow-x: clip; }
   transition-duration: 0.5s; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); transition-delay: 0.18s;
 }
 .motion [data-anim="block"] {
-  opacity: 0; transform: perspective(800px) scale(0.9) rotateX(45deg);
+  opacity: 0; transform: translateY(28px) scale(0.96);
   transition-duration: 0.8s; transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 .motion [data-anim="item"] {
-  opacity: 0; transform: perspective(800px) translateY(24px) scale(0.92) rotateX(30deg);
+  opacity: 0; transform: translateY(24px);
   transition-duration: 0.7s; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--i, 0) * 80ms);
 }
 .motion [data-anim].in { opacity: 1; transform: none; filter: none; }

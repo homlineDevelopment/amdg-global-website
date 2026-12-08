@@ -1,13 +1,15 @@
 /**
  * Turns every on-screen logo (.logo-3d-inner, see Logo3D) toward the pointer in 3D.
  * Each logo aims at the cursor from its own position, so logos in different places
- * turn differently. Touch uses the finger; with no input for a moment the logos sway
- * gently on their own. One rAF loop for all logos: reads all rects first, then writes
+ * turn differently. On phones they follow the gyro (tilting the phone turns them, see
+ * motion/gyro.ts); otherwise touch uses the finger; with no input for a moment the
+ * logos sway gently on their own. One rAF loop for all logos: reads all rects first, then writes
  * --lrx/--lry on each logo only (never on <html>), and skips logos off screen.
  * Off under reduced motion. Mounted once in App.tsx.
  */
 import { useEffect } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { gyro, gyroActive, initGyro } from "@/motion/gyro";
 
 const MAX_Y = 34; // degrees of turn left/right
 const MAX_X = 26; // degrees of tilt up/down
@@ -18,6 +20,7 @@ export function useLogoTilt(): void {
 
   useEffect(() => {
     if (reduced) return;
+    initGyro();
     const state = new WeakMap<Element, { x: number; y: number }>();
     const pointer = { x: 0, y: 0, last: -1e9 };
     let raf = 0;
@@ -26,7 +29,8 @@ export function useLogoTilt(): void {
       raf = requestAnimationFrame(frame);
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const idle = now - pointer.last > IDLE_MS;
+      const tilted = gyroActive(now);
+      const idle = !tilted && now - pointer.last > IDLE_MS;
       const logos = Array.from(document.querySelectorAll<HTMLElement>(".logo-3d-inner"));
       // Reads first.
       const rects = logos.map((el) => el.getBoundingClientRect());
@@ -36,7 +40,10 @@ export function useLogoTilt(): void {
         if (r.bottom < 0 || r.top > vh || r.width === 0) return;
         let ty: number;
         let tx: number;
-        if (idle) {
+        if (tilted) {
+          ty = gyro.x * MAX_Y;
+          tx = -gyro.y * MAX_X;
+        } else if (idle) {
           const phase = (r.left + r.top) * 0.01;
           ty = Math.sin(now / 1900 + phase) * 12;
           tx = Math.sin(now / 2600 + phase) * 7;
