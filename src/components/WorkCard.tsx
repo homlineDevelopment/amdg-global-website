@@ -1,14 +1,15 @@
 /**
- * Past-work flashcard for the AMDG Media and AMDG Tech rails. Follows the mouse or
+ * Flashcard for the AMDG Media, AMDG Tech, and Internships rails. Follows the mouse or
  * a finger (usePointerTilt) and flips on click/tap to show the summary, tags, and links.
- * Data type from "@/data/site". Sample items carry a "Sample" badge.
+ * Data type from "@/data/site". Sample items carry a "Sample" badge. Internship cards
+ * pass `viewLabel` and `applyHref` for a "View role" button and an "Apply now" link.
  */
 import { useState, type CSSProperties } from "react";
 import Picture from "@/components/Picture";
 import { usePointerTilt } from "@/hooks/usePointerTilt";
 import type { Work } from "@/data/site";
 
-export default function WorkCard({ work, index }: { work: Work; index: number }) {
+export default function WorkCard({ work, index, viewLabel = "View work", applyHref }: { work: Work; index: number; viewLabel?: string; applyHref?: string }) {
   const [flipped, setFlipped] = useState(false);
   const tilt = usePointerTilt();
   const style = { "--accent": work.accent } as CSSProperties;
@@ -33,7 +34,7 @@ export default function WorkCard({ work, index }: { work: Work; index: number })
             {work.tags.length > 3 && <li className="chip">+{work.tags.length - 3}</li>}
           </ul>
           <button type="button" className="btn btn-ghost" aria-expanded={flipped} onClick={() => setFlipped(true)}>
-            View work
+            {viewLabel}
           </button>
         </article>
 
@@ -51,6 +52,7 @@ export default function WorkCard({ work, index }: { work: Work; index: number })
             {work.tags.map((t) => <li key={t} className="chip">{t}</li>)}
           </ul>
           <div className="card-actions">
+            {applyHref && <a className="btn btn-primary btn-sm" tabIndex={tab} href={applyHref}>Apply now</a>}
             {work.liveUrl && (
               <a className="btn btn-primary btn-sm" tabIndex={tab} href={work.liveUrl} target="_blank" rel="noopener noreferrer">Live site</a>
             )}

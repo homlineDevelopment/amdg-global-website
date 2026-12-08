@@ -5,10 +5,11 @@
  *   active, and a yellow bar slides under it (desktop) or beside it (mobile menu).
  * - Links starting with "#/" open separate pages (Media and Tech portfolios); on
  *   those pages `page` marks the matching link active instead.
- * - Mobile (≤ 900px): links fold into a menu opened by the hamburger button.
+ * - Desktop hover: a glass pill slides behind whichever link the mouse is over.
+ * - Mobile (≤ 960px): links fold into a menu opened by the hamburger button.
  * Nav items and the logo path come from "@/data/site".
  */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Logo3D from "@/components/Logo3D";
 import ThemeToggle from "@/components/ThemeToggle";
 import { company, nav } from "@/data/site";
@@ -22,6 +23,9 @@ export default function Header({ theme, onToggleTheme, page = "home" }: { theme:
   const active = page === "home" ? spy : `/${page}`;
   const [open, setOpen] = useState(false);
   const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
+  // Last hovered link (kept after leaving, so the pill fades out in place) and visibility.
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  const [pillOn, setPillOn] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
   // Scrollspy: whichever tracked section crosses the line at 35% of the screen.
@@ -64,18 +68,28 @@ export default function Header({ theme, onToggleTheme, page = "home" }: { theme:
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const barStyle = bar ? ({ "--bar-x": `${bar.x}px`, "--bar-w": `${bar.w}px` } as CSSProperties) : undefined;
+  const navStyle = {
+    ...(bar ? { "--bar-x": `${bar.x}px`, "--bar-w": `${bar.w}px` } : {}),
+    ...(pill ? { "--pill-x": `${pill.x}px`, "--pill-w": `${pill.w}px` } : {}),
+  } as CSSProperties;
+  function hover(e: ReactPointerEvent<HTMLAnchorElement>) {
+    if (e.pointerType !== "mouse") return;
+    const a = e.currentTarget;
+    setPill({ x: a.offsetLeft, w: a.offsetWidth });
+    setPillOn(true);
+  }
 
   return (
     <header className={`site-header glass ${open ? "menu-open" : ""}`}>
       <a href={page === "home" ? "#top" : "#/"} className="brand" aria-label={`${company.name} home`} onClick={() => setOpen(false)}>
         <Logo3D imgClassName="logo" motion="bob" />
       </a>
-      <nav id="main-nav" aria-label="Main" className="nav" ref={navRef} style={barStyle}>
+      <nav id="main-nav" aria-label="Main" className="nav" ref={navRef} style={navStyle} onPointerLeave={() => setPillOn(false)}>
+        <span className={`nav-pill ${pillOn ? "is-on" : ""}`} aria-hidden="true" />
         {nav.map((n) => {
           const isActive = n.href === `#${active}`;
           return (
-            <a key={n.href} href={n.href} className={isActive ? "is-active" : undefined} aria-current={isActive ? "location" : undefined} onClick={() => setOpen(false)}>
+            <a key={n.href} href={n.href} className={isActive ? "is-active" : undefined} aria-current={isActive ? "location" : undefined} onPointerEnter={hover} onClick={() => setOpen(false)}>
               {n.label}
             </a>
           );

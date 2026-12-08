@@ -14,7 +14,7 @@ import WorkCard from "@/components/WorkCard";
 import { useHash } from "@/hooks/useHash";
 import ApplicationForm from "@/components/forms/ApplicationForm";
 import EnquiryForm, { type Prefill } from "@/components/forms/EnquiryForm";
-import { company, ctaBand, ethics, founder, hero, internships, internshipsIntro, mediaWorks, mission, objectives, story, techWorks, ventures, whyUs, type Venture, type Work } from "@/data/site";
+import { company, ctaBand, ethics, founder, hero, internships, internshipPosts, internshipsIntro, mediaWorks, mission, objectives, story, techWorks, ventures, whyUs, type Venture, type Work } from "@/data/site";
 
 export function Hero() {
   return (
@@ -240,21 +240,11 @@ export function Internships() {
     <Section id="internships" eyebrow="Internships & Opportunities" title={internshipsIntro.headline} intro={internshipsIntro.body}
       aside={<RailControls railId="internships-rail" label="internship" rail={rail} />}>
       <ul id="internships-rail" ref={rail} className="work-rail job-rail" data-anim="rail">
-        {internships.map((r, i) => {
-          const meta = [r.duration, r.mode].filter((v) => !v.startsWith("TODO")).join(" · ");
-          return (
-            <li key={r.title} style={{ "--i": i } as CSSProperties}>
-              <article className="glass job">
-                <p className="card-category">{r.division}</p>
-                <h3 className="card-title">{r.title}</h3>
-                <p className="card-summary">{r.description}</p>
-                {meta && <p className="meta">{meta}</p>}
-                <ul className="chips">{r.skills.map((s) => <li key={s} className="chip">{s}</li>)}</ul>
-                <a className="btn btn-ghost" href="#join">Apply now</a>
-              </article>
-            </li>
-          );
-        })}
+        {internshipPosts.map((w, i) => (
+          <li key={w.id} style={{ "--i": i } as CSSProperties}>
+            <WorkCard work={w} index={i} viewLabel="View role" applyHref="#join" />
+          </li>
+        ))}
       </ul>
       <a className="btn btn-ghost portfolio-link" href="#/internships">View all {internships.length} internships as posts →</a>
       <div id="join" className="join">
