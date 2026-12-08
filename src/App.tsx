@@ -8,7 +8,8 @@
  *   home   — hero, Services (Ventures), AMDG Media + AMDG Tech previews, About, Story, …
  *   #/media, #/tech, #/internships — post pages: only the nav and a post grid that
  *   fills the screen (PortfolioPage).
- * Every logo turns toward the cursor in 3D (Logo3D + useLogoTilt).
+ * Every logo turns toward the cursor in 3D (Logo3D + useLogoTilt); a liquid glass lens
+ * follows the mouse everywhere (LiquidCursor).
  * Founder is an overlay opened from the nav. The dark/light theme (useTheme) is shared
  * by the toggles and the water. Venture and portfolio "Enquire" buttons pre-fill the
  * enquiry form. Components live in "@/components"; text in "@/data/site".
@@ -19,6 +20,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EntryVeil, { shouldPlayEntry } from "@/components/EntryVeil";
 import Intro from "@/components/Intro";
+import LiquidCursor from "@/components/LiquidCursor";
 import PortfolioPage from "@/components/PortfolioPage";
 import { useLogoTilt } from "@/hooks/useLogoTilt";
 import { useRoute } from "@/hooks/useRoute";
@@ -96,6 +98,7 @@ export default function App() {
   return (
     <>
       <RiverBackground theme={theme} />
+      <LiquidCursor />
       {!introDone && <Intro ready={introReady} onEnter={enter} onDone={() => setIntroDone(true)} theme={theme} onToggleTheme={toggleTheme} />}
       {entered && (
         <>
