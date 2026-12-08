@@ -1,12 +1,12 @@
 /**
  * "Join Our Team" / internship application (name, address, mobile, email,
- * qualification, date of birth, district, skills) with WhatsApp handoff.
- * Validation in "@/lib/leadForm"; the number comes from "@/config".
+ * qualification, date of birth, district, skills), sent on WhatsApp or by email
+ * (sendLead). Validation in "@/lib/leadForm".
  */
 import { useState, type FormEvent } from "react";
 import TextField, { Row } from "@/components/forms/TextField";
-import { buildApplicationMessage, buildWhatsAppUrl, validateApplication, type ApplicationInput } from "@/lib/leadForm";
-import { WHATSAPP_CONFIGURED, WHATSAPP_NUMBER } from "@/config";
+import { buildApplicationMessage, validateApplication, type ApplicationInput } from "@/lib/leadForm";
+import { sendLead, viaOf } from "@/components/forms/sendLead";
 
 const empty: ApplicationInput = { name: "", address: "", mobile: "", email: "", qualification: "", dateOfBirth: "", district: "", skills: "" };
 
@@ -21,9 +21,7 @@ export default function ApplicationForm() {
     const r = validateApplication(v);
     setErrors(r.errors);
     if (!r.valid) return setNote("Please fix the highlighted fields.");
-    if (!WHATSAPP_CONFIGURED) return setNote("Contact number is not configured yet. Please email us instead.");
-    window.open(buildWhatsAppUrl(WHATSAPP_NUMBER, buildApplicationMessage(v)), "_blank", "noopener,noreferrer");
-    setNote("Opening WhatsApp with your application...");
+    setNote(sendLead(viaOf(e), `Internship application from ${v.name.trim()}`, buildApplicationMessage(v), "application"));
   }
 
   return (
@@ -40,6 +38,7 @@ export default function ApplicationForm() {
       <TextField id="app-skills" label="Skills you have" multiline value={v.skills} onChange={set("skills")} required error={errors.skills} />
       <div className="form-footer">
         <button type="submit" className="btn btn-primary">Submit application on WhatsApp</button>
+        <button type="submit" className="btn btn-ghost" data-via="email">Send by email</button>
         <p className="note" role="status" aria-live="polite">{note}</p>
       </div>
     </form>

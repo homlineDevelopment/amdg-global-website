@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  buildApplicationMessage, buildEnquiryMessage, buildIssueMessage, buildWhatsAppUrl,
+  buildApplicationMessage, buildEnquiryMessage, buildIssueMessage, buildMailtoUrl, buildWhatsAppUrl,
   isValidWhatsAppNumber, validateApplication, validateEnquiry, validateIssue,
 } from "./leadForm";
 
@@ -71,4 +71,11 @@ test("WhatsApp number must be 8 to 15 digits", () => {
   assert.equal(isValidWhatsAppNumber("919876543210"), true);
   assert.equal(isValidWhatsAppNumber("+91 98765"), false);
   assert.equal(isValidWhatsAppNumber(""), false);
+});
+
+test("mailto URL encodes subject and body", () => {
+  assert.equal(
+    buildMailtoUrl("info@amdggroup.in", "Enquiry from A & B", "Line 1\nLine 2"),
+    "mailto:info@amdggroup.in?subject=Enquiry%20from%20A%20%26%20B&body=Line%201%0ALine%202",
+  );
 });

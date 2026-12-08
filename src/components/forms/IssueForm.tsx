@@ -1,11 +1,11 @@
 /**
- * Footer "Report an Issue" form (name, mobile, issue) with WhatsApp handoff.
- * Validation in "@/lib/leadForm"; the number comes from "@/config".
+ * Footer "Report an Issue" form (name, mobile, issue), sent on WhatsApp or by email
+ * (sendLead). Validation in "@/lib/leadForm".
  */
 import { useState, type FormEvent } from "react";
 import TextField from "@/components/forms/TextField";
-import { buildIssueMessage, buildWhatsAppUrl, validateIssue, type IssueInput } from "@/lib/leadForm";
-import { WHATSAPP_CONFIGURED, WHATSAPP_NUMBER } from "@/config";
+import { buildIssueMessage, validateIssue, type IssueInput } from "@/lib/leadForm";
+import { sendLead, viaOf } from "@/components/forms/sendLead";
 
 const empty: IssueInput = { name: "", mobile: "", issue: "" };
 
@@ -20,9 +20,7 @@ export default function IssueForm() {
     const r = validateIssue(v);
     setErrors(r.errors);
     if (!r.valid) return setNote("Please fix the highlighted fields.");
-    if (!WHATSAPP_CONFIGURED) return setNote("Contact number is not configured yet. Please email us instead.");
-    window.open(buildWhatsAppUrl(WHATSAPP_NUMBER, buildIssueMessage(v)), "_blank", "noopener,noreferrer");
-    setNote("Opening WhatsApp with your report...");
+    setNote(sendLead(viaOf(e), `Website issue report from ${v.name.trim()}`, buildIssueMessage(v), "report"));
   }
 
   return (
@@ -31,7 +29,8 @@ export default function IssueForm() {
       <TextField id="issue-mobile" label="Mobile" type="tel" value={v.mobile} onChange={set("mobile")} required error={errors.mobile} autoComplete="tel" />
       <TextField id="issue-text" label="Your issue / complaint" multiline value={v.issue} onChange={set("issue")} required error={errors.issue} />
       <div className="form-footer">
-        <button type="submit" className="btn btn-primary">Submit report</button>
+        <button type="submit" className="btn btn-primary">Submit on WhatsApp</button>
+        <button type="submit" className="btn btn-ghost" data-via="email">Send by email</button>
         <p className="note" role="status" aria-live="polite">{note}</p>
       </div>
     </form>

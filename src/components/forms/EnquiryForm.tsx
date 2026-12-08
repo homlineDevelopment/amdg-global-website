@@ -1,13 +1,13 @@
 /**
- * General enquiry form with WhatsApp handoff (skill section 4). Validates with
+ * General enquiry form, sent on WhatsApp or by email (sendLead). Validates with
  * "@/lib/leadForm", formats with buildEnquiryMessage, and opens wa.me in a new tab.
  * Accepts a pre-filled enquiry type and message from a venture card.
  */
 import { useEffect, useState, type FormEvent } from "react";
 import TextField, { Row } from "@/components/forms/TextField";
-import { buildEnquiryMessage, buildWhatsAppUrl, validateEnquiry, type EnquiryInput } from "@/lib/leadForm";
+import { buildEnquiryMessage, validateEnquiry, type EnquiryInput } from "@/lib/leadForm";
 import { enquiryTypes } from "@/data/site";
-import { WHATSAPP_CONFIGURED, WHATSAPP_NUMBER } from "@/config";
+import { sendLead, viaOf } from "@/components/forms/sendLead";
 
 export interface Prefill { service: string; message: string; nonce: number }
 const empty: EnquiryInput = { name: "", email: "", phone: "", service: "", message: "" };
@@ -28,9 +28,7 @@ export default function EnquiryForm({ prefill }: { prefill: Prefill | null }) {
     const r = validateEnquiry(v);
     setErrors(r.errors);
     if (!r.valid) return setNote("Please fix the highlighted fields.");
-    if (!WHATSAPP_CONFIGURED) return setNote("Contact number is not configured yet. Please email us instead.");
-    window.open(buildWhatsAppUrl(WHATSAPP_NUMBER, buildEnquiryMessage(v)), "_blank", "noopener,noreferrer");
-    setNote("Opening WhatsApp with your enquiry...");
+    setNote(sendLead(viaOf(e), `Website enquiry from ${v.name.trim()}`, buildEnquiryMessage(v), "enquiry"));
   }
 
   return (
@@ -55,6 +53,7 @@ export default function EnquiryForm({ prefill }: { prefill: Prefill | null }) {
       <TextField id="enq-message" label="Message" multiline value={v.message} onChange={set("message")} required error={errors.message} />
       <div className="form-footer">
         <button type="submit" className="btn btn-primary">Send enquiry on WhatsApp</button>
+        <button type="submit" className="btn btn-ghost" data-via="email">Send by email</button>
         <p className="note" role="status" aria-live="polite">{note}</p>
       </div>
     </form>

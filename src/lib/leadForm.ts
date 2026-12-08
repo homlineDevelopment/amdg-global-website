@@ -116,6 +116,11 @@ export function buildIssueMessage(input: IssueInput): string {
   return ["Issue Report", "------------", `Name: ${input.name.trim()}`, `Mobile: ${input.mobile.trim()}`, `Issue: ${input.issue.trim()}`].join("\n");
 }
 
+/** mailto: link with subject and body filled in (encoded with encodeURIComponent). */
+export function buildMailtoUrl(email: string, subject: string, body: string): string {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 /** Click-to-Chat URL. The message is URL-encoded with encodeURIComponent. */
 export function buildWhatsAppUrl(number: string, message: string): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
