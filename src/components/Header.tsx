@@ -69,7 +69,7 @@ export default function Header({ theme, onToggleTheme, page = "home" }: { theme:
   return (
     <header className={`site-header glass ${open ? "menu-open" : ""}`}>
       <a href={page === "home" ? "#top" : "#/"} className="brand" aria-label={`${company.name} home`} onClick={() => setOpen(false)}>
-        <Logo3D imgClassName="logo" motion="bob" depth={false} />
+        <Logo3D imgClassName="logo" motion="bob" />
       </a>
       <nav id="main-nav" aria-label="Main" className="nav" ref={navRef} style={barStyle}>
         {nav.map((n) => {

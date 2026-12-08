@@ -116,7 +116,7 @@ main, .site-footer { position: relative; z-index: 1; }
   50% { transform: translateY(-14px) rotate(1deg); }
 }
 
-/* ---- 3D logos (Logo3D + useLogoTilt): turn toward the cursor, with a depth layer ---- */
+/* ---- 3D logos (Logo3D + useLogoTilt): turn toward the cursor or with the gyro ---- */
 .logo-3d { display: inline-block; vertical-align: middle; perspective: 700px; }
 .logo-3d.is-float { animation: logo-float 6s ease-in-out infinite; }
 .logo-3d.is-bob { animation: logo-bob 5s ease-in-out infinite; }
@@ -124,9 +124,6 @@ main, .site-footer { position: relative; z-index: 1; }
 .logo-3d-inner img { grid-area: 1 / 1; }
 /* <picture> (AVIF with WebP fallback, see Picture.tsx) adds no box: the <img> lays out as before. */
 .pic { display: contents; }
-.logo-3d-front { transform: translateZ(10px); }
-/* Darkened copy behind the logo: shows as thickness and shadow when it turns. */
-.logo-3d-back { transform: translateZ(-14px) scale(0.98); filter: brightness(0.35) sepia(1) saturate(3) hue-rotate(-12deg) opacity(0.7) !important; }
 .hero-caption { font-size: clamp(1.6rem, 4.5vw, 3.2rem); line-height: 1.15; margin: 0 auto; max-width: 18ch; text-shadow: var(--text-shadow); }
 .about-text { margin: 0; max-width: 760px; }
 .eyebrow { color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.25em; font-size: 0.8rem; font-weight: 700; margin: 0; }

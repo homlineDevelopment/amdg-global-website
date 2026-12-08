@@ -5,22 +5,27 @@
  * centre when the phone is held still. Accounts for landscape screen rotation.
  *
  * iOS 13+ only sends orientation events after DeviceOrientationEvent.requestPermission()
- * is called from a tap: requestGyro() is called from the Get Started button (Intro) and
- * on the first tap anywhere, so it works on deep links too. Elsewhere it starts at once.
+ * is called from a tap. So on iOS: we listen at once anyway (if access was already
+ * granted this session, events flow straight away), and ask on the first touch anywhere
+ * on the page, including the start screen, and on Get Started. touchend is used as well
+ * as click because iOS sends no click for taps on plain, non-interactive areas.
+ * Android and others start at once.
  *
  * Read gyro.x / gyro.y; gyroActive() says whether a reading arrived recently.
  */
 
 type PermissionFn = () => Promise<"granted" | "denied">;
 
-const RANGE = 22; // degrees of tilt for a full -1..1 swing
-const REST_FOLLOW = 0.012; // how fast the rest angle follows the held angle (per event)
+const RANGE = 16; // degrees of tilt for a full -1..1 swing
+const REST_SECONDS = 4; // the rest angle catches up with the held angle over about this long
 const STALE_MS = 1500;
 
 export const gyro = { x: 0, y: 0, last: -1e9 };
 
 let listening = false;
 let rest: { a: number; b: number } | null = null;
+let lastEvent = 0;
+let asked = false;
 
 function clamp(v: number) {
   return Math.max(-1, Math.min(1, v));
@@ -34,12 +39,20 @@ function onOrientation(e: DeviceOrientationEvent) {
   let b = e.beta;
   if (angle === 90) [a, b] = [e.beta, -e.gamma];
   else if (angle === -90 || angle === 270) [a, b] = [-e.beta, e.gamma];
+  const now = performance.now();
+  // Time-based, so it behaves the same whatever rate the sensor fires at.
+  const k = rest ? Math.min(1, (now - lastEvent) / 1000 / REST_SECONDS) : 1;
+  lastEvent = now;
   if (!rest) rest = { a, b };
-  rest.a += (a - rest.a) * REST_FOLLOW;
-  rest.b += (b - rest.b) * REST_FOLLOW;
+  // Wrap front-back tilt across ±180 so flipping past vertical does not jump.
+  let db = b - rest.b;
+  if (db > 180) db -= 360;
+  else if (db < -180) db += 360;
+  rest.a += (a - rest.a) * k;
+  rest.b += db * k;
   gyro.x = clamp((a - rest.a) / RANGE);
-  gyro.y = clamp((b - rest.b) / RANGE);
-  gyro.last = performance.now();
+  gyro.y = clamp((db * (1 - k)) / RANGE);
+  gyro.last = now;
 }
 
 function listen() {
@@ -55,10 +68,16 @@ export function gyroActive(now = performance.now()): boolean {
 
 /** Start listening; on iOS this asks for permission, so call it from a tap. */
 export function requestGyro(): void {
-  if (listening || typeof DeviceOrientationEvent === "undefined") return;
+  if (typeof DeviceOrientationEvent === "undefined") return;
   const ask = (DeviceOrientationEvent as unknown as { requestPermission?: PermissionFn }).requestPermission;
   if (typeof ask === "function") {
-    ask.call(DeviceOrientationEvent).then((r) => r === "granted" && listen(), () => {});
+    if (asked) return;
+    asked = true;
+    listen();
+    ask.call(DeviceOrientationEvent).then(
+      (r) => { if (r !== "granted") asked = false; },
+      () => { asked = false; }, // not called from a tap: try again on the next one
+    );
   } else {
     listen();
   }
@@ -67,14 +86,17 @@ export function requestGyro(): void {
 /** Touch screens only: start now where no permission is needed, else on the first tap. */
 export function initGyro(): void {
   if (typeof DeviceOrientationEvent === "undefined" || !window.matchMedia("(pointer: coarse)").matches) return;
+  listen();
   const needsTap = typeof (DeviceOrientationEvent as unknown as { requestPermission?: PermissionFn }).requestPermission === "function";
-  if (!needsTap) {
-    listen();
-    return;
-  }
+  if (!needsTap) return;
   const onTap = () => {
-    window.removeEventListener("click", onTap, true);
+    if (gyroActive()) {
+      window.removeEventListener("touchend", onTap, true);
+      window.removeEventListener("click", onTap, true);
+      return;
+    }
     requestGyro();
   };
+  window.addEventListener("touchend", onTap, true);
   window.addEventListener("click", onTap, true);
 }

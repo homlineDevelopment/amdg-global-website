@@ -134,7 +134,7 @@ function PostViewer({ portfolio, posts, index, onIndex, onClose, onAction }: {
         </div>
         <div className="ig-post-body">
           <header className="ig-post-head">
-            <span className="ig-avatar-ring sm"><Logo3D imgClassName="ig-avatar" alt="" depth={false} /></span>
+            <span className="ig-avatar-ring sm"><Logo3D imgClassName="ig-avatar" alt="" /></span>
             <span><strong>{portfolio.handle}</strong><span className="ig-post-label">{post.label}</span></span>
             <button type="button" className="ig-close" aria-label="Close post" onClick={onClose}>✕</button>
           </header>
