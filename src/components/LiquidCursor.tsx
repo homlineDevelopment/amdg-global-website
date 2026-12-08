@@ -4,8 +4,11 @@
  * direction of travel and squashes across it (faster = more liquid), wobbles back to
  * round when the mouse stops, and swells over links and buttons. It replaces the mouse
  * pointer (html.liquid-cursor-on hides the system cursor, see styles.css), so it follows
- * closely. Over the nav links it shrinks, as the nav's own glass lens is there. While a
- * dialog is open the system cursor comes back (dialogs sit above the bubble).
+ * closely. Over a nav link it flows into the nav's glass pill: it snaps to the link and
+ * morphs into a pill the link's size (the nav's own pill is hidden while the bubble is
+ * on), drifting a little with the mouse; moving along the nav it slides and stretches
+ * from link to link. Over text boxes it fades out and the normal text cursor shows.
+ * While a dialog is open the system cursor comes back (dialogs sit above the bubble).
  *
  * Mouse only: off on touch screens and under reduced motion. One rAF loop that writes
  * a single transform (and a class on hover changes), and sleeps once the lens settles.
@@ -20,6 +23,11 @@ const DAMP = 0.55; // velocity kept each frame: lower = less wobble
 const STRETCH = 0.012; // stretch per px/frame of speed
 const MAX_STRETCH = 0.75;
 const INTERACTIVE = "a, button, [role='button'], input, select, textarea, label.pill, summary";
+/** Typing fields: the normal text cursor shows there instead of the bubble. */
+const TEXT_FIELD = "textarea, [contenteditable=''], [contenteditable='true'], input:not([type='radio']):not([type='checkbox']):not([type='button']):not([type='submit']):not([type='reset']):not([type='range']):not([type='color']):not([type='file'])";
+const NAV_PILL_H = 37.6; // px, the nav pill's height (2.35rem)
+const NAV_PILL_PAD = 24; // px added to the link's width
+const NAV_PULL = 0.12; // how far the merged pill drifts toward the mouse
 
 export default function LiquidCursor() {
   const ref = useRef<HTMLDivElement>(null);
@@ -31,8 +39,9 @@ export default function LiquidCursor() {
     const target = { x: -200, y: -200 };
     const pos = { x: -200, y: -200, vx: 0, vy: 0 };
     let shown = false;
-    let big = false;
-    let hidden = false;
+    let mode = ""; // "", "big", "text" or "nav"
+    let navLink: Element | null = null;
+    const wideNav = window.matchMedia("(min-width: 961px)");
     let raf = 0;
     let angle = 0;
 
@@ -44,7 +53,8 @@ export default function LiquidCursor() {
       pos.y += pos.vy;
       const speed = Math.hypot(pos.vx, pos.vy);
       if (speed > 0.4) angle = Math.atan2(pos.vy, pos.vx);
-      const s = Math.min(MAX_STRETCH, speed * STRETCH);
+      // Merged into the nav pill: stretch less, so the pill keeps its shape.
+      const s = Math.min(MAX_STRETCH, speed * STRETCH) * (mode === "nav" ? 0.35 : 1);
       // Stretch along travel, squash across it (area stays roughly the same). Built as
       // one matrix (rotate, scale, rotate back) so the highlights stay upright.
       const sx = 1 + s;
@@ -65,8 +75,35 @@ export default function LiquidCursor() {
     }
     function onMove(e: PointerEvent) {
       if (e.pointerType !== "mouse") return;
-      target.x = e.clientX;
-      target.y = e.clientY;
+      const t = e.target as Element | null;
+      const link = wideNav.matches ? t?.closest?.(".site-header .nav a") ?? null : null;
+      const next = link ? "nav" : t?.closest?.(TEXT_FIELD) ? "text" : t?.closest?.(INTERACTIVE) ? "big" : "";
+      if (link) {
+        // Snap to the link, drifting slightly toward the mouse.
+        const r = link.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        target.x = cx + (e.clientX - cx) * NAV_PULL;
+        target.y = cy + (e.clientY - cy) * NAV_PULL;
+        if (link !== navLink) {
+          navLink = link;
+          el!.style.setProperty("--gw", `${(r.width + NAV_PILL_PAD).toFixed(1)}px`);
+          el!.style.setProperty("--gh", `${NAV_PILL_H}px`);
+        }
+      } else {
+        target.x = e.clientX;
+        target.y = e.clientY;
+        if (navLink) {
+          navLink = null;
+          el!.style.removeProperty("--gw");
+          el!.style.removeProperty("--gh");
+        }
+      }
+      if (next !== mode) {
+        el!.classList.remove(`is-${mode || "plain"}`);
+        mode = next;
+        el!.classList.add(`is-${mode || "plain"}`);
+      }
       if (!shown) {
         // Appear where the mouse is, without flying in from the corner.
         pos.x = target.x;
@@ -74,18 +111,6 @@ export default function LiquidCursor() {
         shown = true;
         el!.classList.add("is-on");
         document.documentElement.classList.add("liquid-cursor-on");
-      }
-      const t = e.target as Element | null;
-      // Over the nav links the nav's own glass lens is there, so this one shrinks.
-      const inNav = !!t?.closest?.(".site-header .nav");
-      if (inNav !== hidden) {
-        hidden = inNav;
-        el!.classList.toggle("is-small", hidden);
-      }
-      const over = !!t?.closest?.(INTERACTIVE);
-      if (over !== big) {
-        big = over;
-        el!.classList.toggle("is-big", big);
       }
       kick();
     }
