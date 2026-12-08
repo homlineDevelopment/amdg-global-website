@@ -243,6 +243,12 @@ main, .site-footer { position: relative; z-index: 1; }
   box-shadow: 0 0 0 0 rgba(250, 164, 26, 0.6);
   animation: intro-btn-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both, intro-pulse 2.4s ease-out 1.6s infinite;
 }
+/* Gyro drift (--bx/--by from Intro): the button slides toward the tilt and its glow follows. */
+.intro-btn-gyro {
+  display: inline-block; will-change: transform;
+  transform: translate3d(calc(var(--bx, 0) * 18px), calc(var(--by, 0) * 12px), 0) rotate(calc(var(--bx, 0) * 3deg));
+}
+.intro-btn-gyro .intro-btn { filter: drop-shadow(calc(var(--bx, 0) * -8px) calc(6px + var(--by, 0) * -6px) 14px rgba(250, 164, 26, 0.35)); }
 .btn-arrow { animation: arrow-nudge 1.4s ease-in-out 1.4s infinite; }
 .intro-btn:hover .btn-arrow { animation-duration: 0.7s; }
 @keyframes arrow-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }

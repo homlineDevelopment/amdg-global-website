@@ -8,6 +8,8 @@
  * still (waterBus "calm"), a water drop falls from the button and hits the surface,
  * real ripples spread through the water simulation (waterBus "drop") with a splash
  * ring, and the site rises in as the swell slowly returns.
+ * On phones the Get Started button drifts with the gyro (flat 2D slide, so the label
+ * stays crisp); the logo turns with it via useLogoTilt.
  * Logo path from "@/data/site". Mounted by src/App.tsx.
  */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -17,7 +19,7 @@ import { company } from "@/data/site";
 import type { Theme } from "@/hooks/useTheme";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { waterBus } from "@/three/waterBus";
-import { requestGyro } from "@/motion/gyro";
+import { gyro, gyroActive, requestGyro } from "@/motion/gyro";
 
 /** Timings (ms); keep in step with the .intro.is-leaving animations in styles.css. */
 const FALL_START = 380;
@@ -30,6 +32,7 @@ export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTh
   const [drop, setDrop] = useState<{ x: number; y: number; fall: number } | null>(null);
   const reduced = usePrefersReducedMotion();
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const gyroRef = useRef<HTMLSpanElement>(null);
   const timers = useRef<number[]>([]);
   const prevOverflow = useRef("");
 
@@ -44,6 +47,28 @@ export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTh
       pending.forEach(clearTimeout);
     };
   }, []);
+
+  // Gyro drift of the button: eased toward the phone's tilt, written on the wrapper only.
+  useEffect(() => {
+    if (reduced) return;
+    const cur = { x: 0, y: 0 };
+    let raf = 0;
+    function frame(now: number) {
+      raf = requestAnimationFrame(frame);
+      const el = gyroRef.current;
+      if (!el) return;
+      const on = gyroActive(now);
+      const tx = on ? gyro.x : 0;
+      const ty = on ? gyro.y : 0;
+      if (Math.abs(tx - cur.x) < 0.001 && Math.abs(ty - cur.y) < 0.001) return;
+      cur.x += (tx - cur.x) * 0.1;
+      cur.y += (ty - cur.y) * 0.1;
+      el.style.setProperty("--bx", cur.x.toFixed(3));
+      el.style.setProperty("--by", cur.y.toFixed(3));
+    }
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [reduced]);
 
   function reveal() {
     document.body.style.overflow = prevOverflow.current;
@@ -79,12 +104,14 @@ export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTh
       <ThemeToggle theme={theme} onToggle={onToggleTheme} className="intro-theme" />
       <div className="intro-stage">
         <Logo3D className="intro-logo" imgClassName="intro-logo-img" alt={company.name} />
+        <span ref={gyroRef} className="intro-btn-gyro">
         <button ref={buttonRef} type="button" className="btn btn-primary intro-btn" onClick={start}>
           <span>Get Started</span>
           <svg className="btn-arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </button>
+        </span>
       </div>
       {drop && (
         <>
