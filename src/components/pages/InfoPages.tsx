@@ -14,7 +14,7 @@ import WorkCard from "@/components/WorkCard";
 import EnquiryForm, { type Prefill } from "@/components/forms/EnquiryForm";
 import { About, Ethics, MissionValues, Objectives, Story, Team, WhyUs } from "@/components/sections";
 import { FaqList, PageHero } from "@/components/ui";
-import { company, faqGroups, homline, mediaCentre, mediaWorks, policies, techWorks } from "@/data/site";
+import { faqGroups, homline, mediaCentre, mediaWorks, policies, techWorks } from "@/data/site";
 
 export function AboutPage() {
   return (
@@ -126,7 +126,6 @@ export function ContactPage({ prefill }: { prefill: Prefill | null }) {
           <li className="glass panel">
             <h3>Email</h3>
             <a className="contact-line" href={`mailto:${mediaCentre.email}`}>{mediaCentre.email}</a>
-            <a className="contact-line" href={`mailto:${company.email}`}>{company.email}</a>
             <a className="card-link" href={mediaCentre.website} target="_blank" rel="noopener noreferrer">www.amdgmedia.co.in ↗</a>
           </li>
         </ul>

@@ -12,7 +12,7 @@ export const company = {
   name: "AMDG Group",
   formerName: "IJ Group",
   founded: "April 13, 2013",
-  email: "info@amdggroup.in",
+  email: "amdg.hub@gmail.com", // every "Send by email" button sends here (sendLead)
   phone: "+91 85905 27277", // also the WhatsApp number that receives the forms (src/config.ts)
   address: "Kozhikode, Kerala, India",
   logo: asset("logo-amdg.avif"), // transparent, trimmed, 560px AVIF (~18 KB)
