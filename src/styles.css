@@ -1159,3 +1159,13 @@ html[data-theme="light"] .programme-card .svc-banner::after { background: none; 
 .programme-card .svc-glyph { color: var(--orange); text-shadow: none; }
 html[data-theme="light"] .programme-card .svc-banner { background: linear-gradient(135deg, #f3ead8, #e6d9bd); }
 html[data-theme="light"] .programme-card .svc-glyph { color: #b86a00; }
+
+/* ---- mode2: values, objectives, ethics, why-us, mission/vision, steps and contact cards all scroll sideways ---- */
+.rail-row, .values, .checklist, .steps:not(.steps-sm), .contact-cards {
+  display: flex; flex-wrap: nowrap; gap: 1.1rem; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  margin-inline: -1rem; padding: 0.6rem 1rem 1.2rem; align-items: stretch; scrollbar-width: none; -ms-overflow-style: none;
+}
+.rail-row::-webkit-scrollbar, .values::-webkit-scrollbar, .checklist::-webkit-scrollbar, .steps::-webkit-scrollbar, .contact-cards::-webkit-scrollbar { display: none; }
+.values > li, .checklist > li, .steps:not(.steps-sm) > li, .contact-cards > li { flex: 0 0 min(250px, 78vw); scroll-snap-align: start; }
+.panel-row > article { flex: 0 0 min(420px, 86vw); scroll-snap-align: start; }
+.checklist > li { display: flex; align-items: center; }

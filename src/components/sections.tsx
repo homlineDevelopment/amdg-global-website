@@ -127,7 +127,7 @@ export function Story() {
 export function MissionValues() {
   return (
     <Section id="mission" eyebrow="Who We Are" title="Our Mission, Vision & Values">
-      <div className="grid-2">
+      <div className="rail-row panel-row">
         <article className="glass panel"><h3>Our Mission</h3><ScrollText text={mission.mission} /></article>
         <article className="glass panel"><h3>Our Vision</h3><ScrollText text={mission.vision} /></article>
       </div>
