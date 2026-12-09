@@ -1169,3 +1169,7 @@ html[data-theme="light"] .programme-card .svc-glyph { color: #b86a00; }
 .values > li, .checklist > li, .steps:not(.steps-sm) > li, .contact-cards > li { flex: 0 0 min(250px, 78vw); scroll-snap-align: start; }
 .panel-row > article { flex: 0 0 min(420px, 86vw); scroll-snap-align: start; }
 .checklist > li { display: flex; align-items: center; }
+
+/* ---- mode2: the two submit buttons share one line, even on phones ---- */
+.form-footer { display: flex; flex-wrap: nowrap; gap: 0.6rem; align-items: center; }
+.form-footer .btn { flex: 1 1 0; min-width: 0; white-space: nowrap; text-align: center; padding-inline: 0.8rem; font-size: clamp(0.8rem, 3.6vw, 1rem); }
