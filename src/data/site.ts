@@ -39,13 +39,11 @@ export const ecosystem = [
 
 /** Main navigation. "#/..." opens a page; "#founder" opens the founder overlay. */
 export const nav = [
-  { label: "Services", href: "#/services" },
-  { label: "Portfolio", href: "#/portfolio" },
-  { label: "About", href: "#/about" },
-  { label: "Founder", href: "#founder" },
-  { label: "Internships", href: "#/internships" },
-  { label: "HOMline", href: "#/homline" },
-  { label: "FAQs", href: "#/faqs" },
+  { label: "Home", href: "#/" },
+  { label: "About Us", href: "#about" },
+  { label: "Divisions", href: "#ventures" },
+  { label: "Our Work", href: "#work" },
+  { label: "Internship", href: "#internships" },
   { label: "Contact", href: "#/contact" },
 ];
 

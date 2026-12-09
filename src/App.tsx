@@ -33,7 +33,7 @@ import { useLogoTilt } from "@/hooks/useLogoTilt";
 import { isPostGrid, useRoute, type Route } from "@/hooks/useRoute";
 import { useScrollMotion } from "@/hooks/useScrollMotion";
 import { useTheme } from "@/hooks/useTheme";
-import { About, CallToAction, Contact, Ethics, Founder, Hero, HomlineFeature, Internships, MediaWorks, MissionValues, Objectives, ServicesPreview, Story, Team, TechWorks, Ventures, WhyUs } from "@/components/sections";
+import { About, Contact, Founder, Hero, Internships, MediaWorks, TechWorks, Ventures } from "@/components/sections";
 import { company, ecosystem, portfolios, services, type Portfolio, type Venture, type Work } from "@/data/site";
 import { scrollToId } from "@/lib/scrollTo";
 import type { Prefill } from "@/components/forms/EnquiryForm";
@@ -143,19 +143,12 @@ export default function App() {
             <main id="main">
               <Hero />
               <About preview />
-              <ServicesPreview />
               <Ventures onInquire={inquire} />
-              <MediaWorks />
-              <TechWorks />
-              <Story />
-              <MissionValues />
-              <WhyUs />
-              <Objectives />
-              <Ethics />
+              <div id="work">
+                <MediaWorks />
+                <TechWorks />
+              </div>
               <Internships />
-              <HomlineFeature />
-              <Team />
-              <CallToAction onConnect={toContact} />
               <Contact prefill={prefill} />
             </main>
           ) : grid ? (
