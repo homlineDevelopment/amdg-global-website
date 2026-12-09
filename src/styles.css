@@ -1136,3 +1136,8 @@ html[data-theme="light"] .site-footer { background: rgba(34, 35, 38, 0.96); bord
 .work-card .card-front > :not(.work-thumb):not(.card-glare) { margin-inline: 0; }
 .work-card .card-front .card-title { margin-top: auto; }
 .work-card .card-front .btn { margin-top: 0.4rem; margin-bottom: 0; }
+
+/* ---- mode2: no horizontal scroll bars; rows still scroll by swipe, wheel or the arrows ---- */
+.card-grid, .programme-grid, .service-grid, .work-rail { scrollbar-width: none; -ms-overflow-style: none; }
+.card-grid::-webkit-scrollbar, .programme-grid::-webkit-scrollbar, .service-grid::-webkit-scrollbar, .work-rail::-webkit-scrollbar { display: none; }
+html, body { overflow-x: clip; }
