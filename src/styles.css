@@ -1225,3 +1225,7 @@ section[id], div[id], [id].section { scroll-margin-top: 96px; }
 .rail-arrow-prev { left: -6px; }
 .rail-arrow-next { right: -6px; }
 @media (hover: none) { .rail-arrow { display: none; } }
+
+/* ---- dark mode: a softer, less glaring orange for buttons, arrows, pills and rims ---- */
+html:not([data-theme="light"]) { --orange: #d89232; --orange-soft: #e3ac5c; }
+html:not([data-theme="light"]) .rail-arrow { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
