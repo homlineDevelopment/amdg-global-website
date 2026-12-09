@@ -1249,3 +1249,10 @@ html:not([data-theme="light"]) .rail-arrow { box-shadow: 0 6px 16px rgba(0, 0, 0
 .info-card:not(.programme-card) .svc-glyph { font-size: 5rem; }
 .info-card:not(.programme-card) .svc-banner-label { z-index: 1; left: 1.2rem; top: 1.1rem; bottom: auto; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 215, 140, 0.35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 html[data-theme="light"] .info-card:not(.programme-card) .svc-banner::after { background: none; }
+
+/* ---- every button inside a flash card: one colour, one pill shape ---- */
+.card-face .btn, .card-actions .btn, .card-face a.btn, .card-face button.btn {
+  background: var(--orange); color: var(--ink); border: 1px solid var(--orange); border-radius: 999px;
+  font-weight: 700; padding: 0.5rem 1.1rem; text-decoration: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.card-face .btn:hover, .card-actions .btn:hover { background: var(--orange-soft); border-color: var(--orange-soft); color: var(--ink); }
