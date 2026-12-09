@@ -1207,3 +1207,6 @@ html[data-theme="light"] .programme-card .svc-glyph { color: #b86a00; }
 .form-footer .btn { height: 2.7rem; display: inline-flex; align-items: center; justify-content: center; padding: 0 0.9rem; font-size: 0.88rem; font-weight: 700; line-height: 1; color: var(--ink); }
 .form-footer .btn-ghost { background: var(--orange-soft); border-color: var(--orange-soft); color: var(--ink); }
 .form-footer .btn:hover { color: var(--ink); }
+
+/* ---- mode2: headings are never hidden behind the sticky header after a nav click or in-page link ---- */
+section[id], div[id], [id].section { scroll-margin-top: 96px; }
