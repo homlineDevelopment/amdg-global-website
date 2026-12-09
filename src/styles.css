@@ -2,7 +2,7 @@
  * Global styles: orange accent from the AMDG logo, the liquid-glass system (frosted
  * surface, specular rim, inner highlight), and two themes. Dark is the default;
  * html[data-theme="light"] swaps the variables (see src/hooks/useTheme.ts).
- * Font: Pangram Sans Rounded (public/fonts/fonts.css), falling back to Nunito.
+ * Font: Geist (Google Fonts, OFL), then Luxento / Pangram Sans Rounded if their files exist, then Nunito.
  * Imported once by src/main.tsx.
  */
 :root {
@@ -30,7 +30,7 @@
   --error: #ffb4b4;
   --radius: 24px;
   --lag: 0;
-  --font: "Luxento", "Pangram Sans Rounded", "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font: "Geist", "Luxento", "Pangram Sans Rounded", "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-family: var(--font);
   color-scheme: dark;
 }
