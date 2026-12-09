@@ -24,8 +24,7 @@ export default function WorkCard({ work, viewLabel = "View work", applyHref }: {
             {work.image ? <Picture src={work.image} alt="" loading="lazy" /> : <span>{work.title.slice(0, 1)}</span>}
           </div>
           <div className="card-top">
-            <p className="card-category">{work.label}</p>
-            {work.sample && <span className="badge badge-pending">Sample</span>}
+            {work.label && <p className="card-category">{work.label}</p>}
           </div>
           <h3 className="card-title">{work.title}</h3>
           <ul className="chips" aria-label="Tech stack">
@@ -39,7 +38,7 @@ export default function WorkCard({ work, viewLabel = "View work", applyHref }: {
 
         <article className="glass card-face card-back" aria-hidden={!flipped}>
           <span className="card-glare" aria-hidden="true" />
-          <p className="card-category">{work.label}</p>
+          {work.label && <p className="card-category">{work.label}</p>}
           <h3 className="card-title">{work.title}</h3>
           <p className="card-summary">{work.summary}</p>
           {work.details && (

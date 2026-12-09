@@ -169,18 +169,18 @@ export interface Work {
 
 // SAMPLE work. Replace with real AMDG Media projects (and set sample: false) when available.
 export const mediaWorks: Work[] = [
-  { id: "m-brand", title: "Brand Identity Refresh", label: "Sample client · 2025", summary: "A new logo, colour system, and brand guide for a growing local business.", details: ["Logo and wordmark", "Colour and type system", "Brand guidelines"], tags: ["Branding", "Design"], accent: "#FAA41A", sample: true },
-  { id: "m-illus", title: "Illustration Series", label: "Sample client · 2025", summary: "Hand-drawn illustrations for a seasonal campaign.", details: ["Concept sketches", "Digital painting", "Print-ready files"], tags: ["Art", "Illustration"], accent: "#e85d75", sample: true },
-  { id: "m-video", title: "Promo Video", label: "Sample client · 2024", summary: "A short promotional video with motion graphics for social media.", details: ["Script and storyboard", "Editing and colour", "Motion graphics"], tags: ["Video", "Motion"], accent: "#7b6cf6", sample: true },
-  { id: "m-social", title: "Social Media Campaign", label: "Sample client · 2024", summary: "A month-long content plan and graphics for a product launch.", details: ["Content calendar", "Post and story graphics", "Performance report"], tags: ["Marketing", "Social"], accent: "#2bb3a3", sample: true },
+  { id: "m-brand", title: "Brand Identity Refresh", label: "", summary: "A new logo, colour system, and brand guide for a growing local business.", details: ["Logo and wordmark", "Colour and type system", "Brand guidelines"], tags: ["Branding", "Design"], accent: "#FAA41A", sample: true },
+  { id: "m-illus", title: "Illustration Series", label: "", summary: "Hand-drawn illustrations for a seasonal campaign.", details: ["Concept sketches", "Digital painting", "Print-ready files"], tags: ["Art", "Illustration"], accent: "#e85d75", sample: true },
+  { id: "m-video", title: "Promo Video", label: "", summary: "A short promotional video with motion graphics for social media.", details: ["Script and storyboard", "Editing and colour", "Motion graphics"], tags: ["Video", "Motion"], accent: "#7b6cf6", sample: true },
+  { id: "m-social", title: "Social Media Campaign", label: "", summary: "A month-long content plan and graphics for a product launch.", details: ["Content calendar", "Post and story graphics", "Performance report"], tags: ["Marketing", "Social"], accent: "#2bb3a3", sample: true },
 ];
 
 // AMDG Tech work (from the portfolio at https://sijomonps.github.io/, Works section):
 // only these three are shown. Screenshots are in public/works/tech/.
 export const techWorks: Work[] = [
-  { id: "pope-john-paul", title: "Pope John Paul II Institute", label: "Website", summary: "A modern institutional website built to showcase academic programmes, counselling services and institutional information.", tags: ["Next.js", "Tailwind CSS"], accent: "#3b82f6", image: asset("works/tech/pope-john-paul-institute.avif"), liveUrl: "https://www.popejohnpaulinstitute.com/", sample: false },
-  { id: "gsrt-kerala", title: "GSRT Kerala", label: "Website", summary: "A website developed for a non-profit organization.", tags: ["Next.js", "Tailwind CSS", "Google Drive API"], accent: "#10b981", image: asset("works/tech/gsrt-kerala.avif"), liveUrl: "https://www.gsrtckerala.org/", sample: false },
-  { id: "zelenz", title: "Zelenz", label: "Website", summary: "Modern corporate business website engineered with responsive architecture and clean interface design for a client.", tags: ["Next.js", "Tailwind CSS"], accent: "#FAA41A", image: asset("works/tech/zelenz.avif"), liveUrl: "https://www.zelenz.in/", sample: false },
+  { id: "pope-john-paul", title: "Pope John Paul II Institute", label: "", summary: "A modern institutional website built to showcase academic programmes, counselling services and institutional information.", tags: ["Next.js", "Tailwind CSS"], accent: "#3b82f6", image: asset("works/tech/pope-john-paul-institute.avif"), liveUrl: "https://www.popejohnpaulinstitute.com/", sample: false },
+  { id: "gsrt-kerala", title: "GSRT Kerala", label: "", summary: "A website developed for a non-profit organization.", tags: ["Next.js", "Tailwind CSS", "Google Drive API"], accent: "#10b981", image: asset("works/tech/gsrt-kerala.avif"), liveUrl: "https://www.gsrtckerala.org/", sample: false },
+  { id: "zelenz", title: "Zelenz", label: "", summary: "Modern corporate business website engineered with responsive architecture and clean interface design for a client.", tags: ["Next.js", "Tailwind CSS"], accent: "#FAA41A", image: asset("works/tech/zelenz.avif"), liveUrl: "https://www.zelenz.in/", sample: false },
 ];
 
 export const founder = {
