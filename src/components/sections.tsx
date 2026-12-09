@@ -127,7 +127,7 @@ export function Story() {
 export function MissionValues() {
   return (
     <Section id="mission" eyebrow="Who We Are" title="Our Mission, Vision & Values">
-      <div className="grid-2">
+      <div className="rail-row panel-row">
         <article className="glass panel"><h3>Our Mission</h3><ScrollText text={mission.mission} /></article>
         <article className="glass panel"><h3>Our Vision</h3><ScrollText text={mission.vision} /></article>
       </div>
@@ -188,19 +188,18 @@ function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech
     <Section id={id} eyebrow={eyebrow} title={title} intro={intro} aside={<RailControls railId={`${id}-rail`} label={`${eyebrow} work`} rail={rail} />}>
       <ul id={`${id}-rail`} ref={rail} className="work-rail" data-anim="rail">
         {works.map((w, i) => (
-          <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} index={i} /></li>
+          <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} /></li>
         ))}
       </ul>
       <div className="link-row">
         <a className="btn btn-ghost" href={`#/${id}`}>View all {works.length} posts on {eyebrow} →</a>
-        <a className="btn btn-outline" href="#/portfolio">Full portfolio</a>
       </div>
     </Section>
   );
 }
 
 export function MediaWorks() {
-  return <WorkSection id="media" eyebrow="AMDG Media" title="Media Work" intro="Art, design, branding, and media production. Sample work shown until projects are added." works={mediaWorks} />;
+  return <WorkSection id="media" eyebrow="AMDG Media" title="Media Work" intro="Art, design, branding, and media production." works={mediaWorks} />;
 }
 
 export function TechWorks() {

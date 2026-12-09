@@ -56,7 +56,7 @@ export function PortfolioGallery() {
       </PageHero>
       <section className="section section-tight" aria-label="Projects">
         <ul className="card-grid work-grid" key={cat}>
-          {shown.map((w, i) => <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} index={i} /></li>)}
+          {shown.map((w, i) => <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} /></li>)}
         </ul>
         <div className="link-row">
           <a className="btn btn-outline" href="#/media">AMDG Media posts →</a>

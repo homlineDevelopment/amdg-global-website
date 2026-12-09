@@ -11,3 +11,10 @@
 @font-face { font-family: "Pangram Sans Rounded"; src: url("PangramSansRounded-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Pangram Sans Rounded"; src: url("PangramSansRounded-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Pangram Sans Rounded"; src: url("PangramSansRounded-Extrabold.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+/*
+ * Luxento (Twinletter). Commercial font: buy a licence, then put the web files here as
+ * Luxento-Regular.woff2 / Luxento-Bold.woff2. Until then the site uses Pangram/Nunito.
+ */
+@font-face { font-family: "Luxento"; src: url("Luxento-Regular.woff2") format("woff2"), url("Luxento-Regular.otf") format("opentype"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Luxento"; src: url("Luxento-Bold.woff2") format("woff2"), url("Luxento-Bold.otf") format("opentype"); font-weight: 700 800; font-style: normal; font-display: swap; }
