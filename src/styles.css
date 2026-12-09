@@ -1201,3 +1201,4 @@ html[data-theme="light"] .programme-card .svc-glyph { color: #b86a00; }
 .site-footer .footer-grid::-webkit-scrollbar { display: none; }
 .site-footer .footer-grid > * { flex: 0 0 min(220px, 66vw); scroll-snap-align: start; }
 .site-footer .footer-grid > .footer-issue { flex-basis: min(320px, 84vw); }
+.footer-issue-below { margin-top: 1.25rem; max-width: 720px; text-align: left; }

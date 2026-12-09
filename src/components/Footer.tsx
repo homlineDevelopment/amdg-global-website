@@ -56,10 +56,10 @@ export default function Footer() {
           {mediaCentre.phones.map((p) => <a key={p} href={`tel:${p.replace(/[^\d+]/g, "")}`}>{p}</a>)}
           <a className="accent" href={`mailto:${mediaCentre.email}`}>{mediaCentre.email}</a>
         </div>
-        <div className="footer-issue">
-          <p className="footer-head">Report an Issue</p>
-          <IssueForm />
-        </div>
+      </div>
+      <div className="footer-issue footer-issue-below">
+        <p className="footer-head">Report an Issue</p>
+        <IssueForm />
       </div>
       <hr className="footer-rule" />
       <div className="footer-bottom">
