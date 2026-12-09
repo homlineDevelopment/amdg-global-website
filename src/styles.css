@@ -1263,3 +1263,9 @@ html[data-theme="light"] .info-card:not(.programme-card) .svc-banner::after { ba
 .card-back .card-actions { gap: 0.4rem; }
 .card-back .card-actions .btn { padding: 0.4rem 0.85rem; font-size: 0.82rem; }
 .card-back { overflow: hidden; }
+
+/* Divisions back face: Back sits in the top corner (saves a row), so the card can be shorter. */
+.card-back { position: absolute; }
+.card-back .card-back-btn { position: absolute; top: 0.9rem; right: 0.9rem; padding: 0.3rem 0.8rem; font-size: 0.78rem; }
+.card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card),
+.card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card) .card-flip { min-height: 335px; }
