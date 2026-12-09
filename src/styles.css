@@ -1173,3 +1173,22 @@ html[data-theme="light"] .programme-card .svc-glyph { color: #b86a00; }
 /* ---- mode2: the two submit buttons share one line, even on phones ---- */
 .form-footer { display: flex; flex-wrap: nowrap; gap: 0.6rem; align-items: center; }
 .form-footer .btn { flex: 1 1 0; min-width: 0; white-space: nowrap; text-align: center; padding-inline: 0.8rem; font-size: clamp(0.8rem, 3.6vw, 1rem); }
+
+/* ---- mode2: compact contact block, sized to fit one screen ---- */
+#contact.section { padding-block: 1.5rem; }
+#contact .section-head h2 { font-size: clamp(1.4rem, 3.2vw, 2rem); }
+#contact .section-intro { margin: 0.3rem 0 0.8rem; font-size: 0.92rem; }
+#contact .contact { gap: 1rem; grid-template-columns: minmax(180px, 0.8fr) 2fr; }
+#contact .contact-details { gap: 0.5rem; font-size: 0.9rem; }
+.form { padding: 1rem 1.1rem; gap: 0.7rem; }
+.form .input { padding: 0.5rem 0.75rem; border-radius: 12px; font-size: 0.92rem; }
+.form textarea.input { min-height: 3.6rem; height: 4.2rem; }
+.form .label { font-size: 0.82rem; }
+.form .pills { gap: 0.35rem; }
+.form .pill { padding: 0.28rem 0.7rem; font-size: 0.8rem; }
+.form .btn { padding: 0.55rem 1rem; font-size: 0.9rem; }
+@media (max-width: 760px) {
+  #contact .contact { grid-template-columns: 1fr; }
+  #contact .contact-details { grid-template-columns: 1fr 1fr; display: grid; }
+  #contact .contact-details p:last-child { grid-column: 1 / -1; }
+}
