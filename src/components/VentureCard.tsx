@@ -40,6 +40,7 @@ export default function VentureCard({ venture, onInquire }: { venture: Venture; 
             {venture.tags.map((t) => <li key={t} className="chip">{t}</li>)}
           </ul>
           <div className="card-actions">
+            <button type="button" className="btn btn-ghost" tabIndex={flipped ? 0 : -1} onClick={() => setFlipped(false)}>← Back</button>
             <button type="button" className="btn btn-primary" tabIndex={flipped ? 0 : -1} onClick={() => onInquire(venture)}>
               Inquire about {venture.title}
             </button>
