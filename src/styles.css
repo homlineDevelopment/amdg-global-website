@@ -1210,3 +1210,18 @@ html[data-theme="light"] .programme-card .svc-glyph { color: #b86a00; }
 
 /* ---- mode2: headings are never hidden behind the sticky header after a nav click or in-page link ---- */
 section[id], div[id], [id].section { scroll-margin-top: 96px; }
+
+/* ---- sideways rows: phones can swipe from a card (the tilt wrapper only blocked sideways panning), mice get arrows and drag ---- */
+.card-grid .tilt-wrap, .programme-grid .tilt-wrap, .service-grid .tilt-wrap, .rail-row .tilt-wrap { touch-action: auto; }
+.card-grid, .programme-grid, .service-grid, .rail-row, .values, .checklist, .steps, .contact-cards { -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+.has-rail-arrows { position: relative; }
+.rail-arrow {
+  position: absolute; top: 45%; z-index: 6; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--orange); color: var(--ink); font-size: 1.15rem; font-weight: 800; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+.rail-arrow:hover { transform: scale(1.08); }
+.rail-arrow[hidden] { display: none; }
+.rail-arrow-prev { left: -6px; }
+.rail-arrow-next { right: -6px; }
+@media (hover: none) { .rail-arrow { display: none; } }

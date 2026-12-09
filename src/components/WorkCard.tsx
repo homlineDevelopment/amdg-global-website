@@ -27,10 +27,6 @@ export default function WorkCard({ work, viewLabel = "View work", applyHref }: {
             {work.label && <p className="card-category">{work.label}</p>}
           </div>
           <h3 className="card-title">{work.title}</h3>
-          <ul className="chips" aria-label="Tech stack">
-            {work.tags.slice(0, 3).map((t) => <li key={t} className="chip">{t}</li>)}
-            {work.tags.length > 3 && <li className="chip">+{work.tags.length - 3}</li>}
-          </ul>
           <button type="button" className="btn btn-ghost" aria-expanded={flipped} onClick={() => setFlipped(true)}>
             {viewLabel}
           </button>
