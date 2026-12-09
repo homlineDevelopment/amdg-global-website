@@ -55,7 +55,7 @@ export default function ServiceEnquiryForm({ service = "" }: { service?: string 
       </Row>
       <Honeypot />
       <div className="form-footer">
-        <button type="submit" className="btn btn-primary">Submit enquiry on WhatsApp</button>
+        <button type="submit" className="btn btn-primary">Submit on WhatsApp</button>
         <button type="submit" className="btn btn-outline" data-via="email">Send by email</button>
         <p className="note" role="status" aria-live="polite">{note}</p>
       </div>

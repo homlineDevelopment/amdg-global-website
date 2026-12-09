@@ -54,7 +54,7 @@ export default function EnquiryForm({ prefill }: { prefill: Prefill | null }) {
       <TextField id="enq-message" label="Message" multiline value={v.message} onChange={set("message")} required error={errors.message} />
       <Honeypot />
       <div className="form-footer">
-        <button type="submit" className="btn btn-primary">Send enquiry on WhatsApp</button>
+        <button type="submit" className="btn btn-primary">Send on WhatsApp</button>
         <button type="submit" className="btn btn-ghost" data-via="email">Send by email</button>
         <p className="note" role="status" aria-live="polite">{note}</p>
       </div>
