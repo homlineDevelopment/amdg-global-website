@@ -1256,3 +1256,10 @@ html[data-theme="light"] .info-card:not(.programme-card) .svc-banner::after { ba
   font-weight: 700; padding: 0.5rem 1.1rem; text-decoration: none; -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .card-face .btn:hover, .card-actions .btn:hover { background: var(--orange-soft); border-color: var(--orange-soft); color: var(--ink); }
+
+/* ---- Divisions cards: the back face is taller and its buttons are compact, so every button stays inside the card ---- */
+.card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card),
+.card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card) .card-flip { min-height: 500px; }
+.card-back .card-actions { gap: 0.4rem; }
+.card-back .card-actions .btn { padding: 0.4rem 0.85rem; font-size: 0.82rem; }
+.card-back { overflow: hidden; }
