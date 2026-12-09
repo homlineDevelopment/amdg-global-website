@@ -13,7 +13,6 @@ export default function WorkCard({ work, index, viewLabel = "View work", applyHr
   const [flipped, setFlipped] = useState(false);
   const tilt = usePointerTilt();
   const style = { "--accent": work.accent } as CSSProperties;
-  const num = String(index + 1).padStart(2, "0");
   const tab = flipped ? 0 : -1;
 
   return (
@@ -25,7 +24,7 @@ export default function WorkCard({ work, index, viewLabel = "View work", applyHr
             {work.image ? <Picture src={work.image} alt="" loading="lazy" /> : <span>{work.title.slice(0, 1)}</span>}
           </div>
           <div className="card-top">
-            <p className="card-category">{num} · {work.label}</p>
+            <p className="card-category">{work.label}</p>
             {work.sample && <span className="badge badge-pending">Sample</span>}
           </div>
           <h3 className="card-title">{work.title}</h3>
@@ -40,7 +39,7 @@ export default function WorkCard({ work, index, viewLabel = "View work", applyHr
 
         <article className="glass card-face card-back" aria-hidden={!flipped}>
           <span className="card-glare" aria-hidden="true" />
-          <p className="card-category">{num} · {work.label}</p>
+          <p className="card-category">{work.label}</p>
           <h3 className="card-title">{work.title}</h3>
           <p className="card-summary">{work.summary}</p>
           {work.details && (
