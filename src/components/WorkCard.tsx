@@ -53,7 +53,7 @@ export default function WorkCard({ work, viewLabel = "View work", applyHref }: {
             {work.githubUrl && (
               <a className="btn btn-ghost btn-sm" tabIndex={tab} href={work.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
             )}
-            <button type="button" className="btn btn-ghost btn-sm" tabIndex={tab} onClick={() => setFlipped(false)}>Back</button>
+            <button type="button" className="btn btn-ghost btn-sm" tabIndex={tab} aria-label="Back" onClick={() => setFlipped(false)}>←</button>
           </div>
         </article>
       </div>

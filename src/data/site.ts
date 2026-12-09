@@ -100,6 +100,10 @@ export interface Venture {
   summary: string;
   details: string[];
   tags: string[];
+  /** Line under the category, e.g. "Creative Media & Digital Services". */
+  subtitle?: string;
+  /** Front button text (default "View details"). */
+  exploreLabel?: string;
   url?: string;
   /** Opens this division's portfolio page (#/media or #/tech). */
   portfolio?: "media" | "tech";
@@ -112,11 +116,15 @@ export interface Venture {
 export const ventures: Venture[] = [
   {
     id: "amdg-media",
-    title: "AMDG Media",
+    title: "AMDG MEDIA",
     category: "Media",
-    summary: "Creative, digital, and business solutions.",
-    details: ["Art creation and illustration", "Graphic design and branding", "Media production", "Digital marketing"],
-    tags: ["Art", "Design", "Branding", "Media"],
+    subtitle: "Creative Media & Digital Services",
+    summary: "AMDG MEDIA provides creative, communication and digital services to help businesses and individuals build their identity and reach their audience.",
+    details: [
+      "Brand Identity & Logo Design", "Graphic Design & Creative Content", "Website Design & Development", "Social Media Management", "Digital Marketing",
+      "Photography & Videography", "Printing & Event Branding", "Corporate Profiles & Presentation Design", "Content Creation", "Business Documentation Assistance",
+    ],
+    tags: [],
     url: "https://www.media.amdggroup.in",
     portfolio: "media",
     service: "Services & ventures",
@@ -125,11 +133,15 @@ export const ventures: Venture[] = [
   },
   {
     id: "amdg-tech",
-    title: "AMDG Tech",
+    title: "AMDG Technologies",
     category: "Tech",
-    summary: "Technical solutions for the web and mobile.",
-    details: ["Web design and development", "App development", "Custom software", "Hosting and support"],
-    tags: ["Web", "Apps", "Software"],
+    subtitle: "IT Development & Technology Solutions",
+    summary: "AMDG Technologies focuses on developing digital products and technology solutions that help organizations improve their operations, connect with users and bring ideas to life.",
+    details: [
+      "Website & Web Application Development", "Mobile Application Development", "Custom Software Development", "Business Portals & Management Systems",
+      "E-commerce Solutions", "Database & Backend Development", "API Integration", "Automation & Digital Workflows", "Software Maintenance & Technical Support",
+    ],
+    tags: [],
     portfolio: "tech",
     service: "Services & ventures",
     rating: null,

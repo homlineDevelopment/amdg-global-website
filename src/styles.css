@@ -1258,8 +1258,6 @@ html[data-theme="light"] .info-card:not(.programme-card) .svc-banner::after { ba
 .card-face .btn:hover, .card-actions .btn:hover { background: var(--orange-soft); border-color: var(--orange-soft); color: var(--ink); }
 
 /* ---- Divisions cards: the back face is taller and its buttons are compact, so every button stays inside the card ---- */
-.card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card),
-.card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card) .card-flip { min-height: 390px; }
 .card-back .card-actions { gap: 0.4rem; }
 .card-back .card-actions .btn { padding: 0.4rem 0.85rem; font-size: 0.82rem; }
 .card-back { overflow: hidden; }
@@ -1267,8 +1265,6 @@ html[data-theme="light"] .info-card:not(.programme-card) .svc-banner::after { ba
 /* Divisions back face: Back sits in the top corner (saves a row), so the card can be shorter. */
 .card-back { position: absolute; }
 .card-back .card-back-btn { position: absolute; top: 0.9rem; right: 0.9rem; padding: 0.3rem 0.8rem; font-size: 0.78rem; }
-.card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card),
-.card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card) .card-flip { min-height: 335px; }
 .rail-arrow { display: none !important; }
 
 /* ---- expandable enquiry form ---- */
@@ -1283,3 +1279,55 @@ html[data-theme="light"] .info-card:not(.programme-card) .svc-banner::after { ba
 .enquiry-panel-inner { overflow: hidden; min-height: 0; }
 .enquiry-expand.is-open .enquiry-panel-inner { padding-top: 0.8rem; }
 .enquiry-expand:not(.is-open) .enquiry-panel-inner { visibility: hidden; }
+
+/* ---- footer: blocks stack vertically and each opens with an arrow ---- */
+.footer-acc { display: grid; gap: 0.5rem; text-align: left; }
+.fold { border-bottom: 1px solid var(--rim); }
+.fold summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0.2rem; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary .footer-head { margin: 0; }
+.fold-arrow { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--orange); color: var(--ink); font-size: 1rem; transition: transform 0.3s ease; flex-shrink: 0; }
+.fold[open] .fold-arrow { transform: rotate(180deg); }
+.fold-body { padding: 0.2rem 0.2rem 1rem; animation: faq-open 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.fold-body .footer-links { gap: 0.45rem; }
+
+/* Divisions back face carries the full services list: compact bullets, taller card, scrolls if needed. */
+.card-back .bullets { font-size: 0.85rem; gap: 0.15rem; }
+.card-back { overflow-y: auto; scrollbar-width: none; }
+.card-back::-webkit-scrollbar { display: none; }
+
+/* ---- Divisions cards expand in place: height follows the content, no blank space ---- */
+.venture-wrap { min-height: 0; height: auto; align-self: flex-start; }
+.venture-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.5rem; border-radius: var(--radius); border: 1px solid rgba(250, 164, 26, 0.35); transition: border-color 0.3s ease; }
+.venture-card .card-glare { z-index: 1; }
+.venture-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.venture-card.is-open .venture-more { grid-template-rows: 1fr; }
+.venture-more-inner { overflow: hidden; min-height: 0; display: grid; gap: 0.6rem; }
+.venture-card:not(.is-open) .venture-more-inner { visibility: hidden; }
+.venture-services-head { margin: 0.4rem 0 0; font-weight: 700; color: var(--accent-text); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.venture-card .bullets { font-size: 0.9rem; }
+.venture-toggle { align-self: flex-start; margin-top: 0.4rem; }
+.card-grid:has(.venture-wrap) { align-items: flex-start; }
+.card-grid > li:has(.venture-wrap) { align-self: flex-start; }
+
+/* ---- all service cards share one size; closed Divisions cards match each other too ---- */
+.service-grid > li { flex: 0 0 min(320px, 82vw); display: flex; }
+.service-grid .info-card, .service-grid .info-card .card-flip { min-height: 470px; height: auto; width: 100%; }
+.service-grid > li > .tilt-wrap { flex: 1; }
+.service-grid .info-card .card-face { height: 100%; min-height: 470px; }
+.venture-card:not(.is-open) { min-height: 20.5rem; }
+
+/* ---- one card width everywhere; cards in a row share one height ---- */
+.card-grid > li, .work-rail > li, .job-rail > li, .programme-grid > li, .service-grid > li { flex: 0 0 min(320px, 82vw); }
+.programme-grid > li { display: flex; }
+.programme-grid > li > .tilt-wrap { flex: 1; min-height: 470px; }
+.programme-grid .programme-card .card-flip, .programme-grid .programme-card .card-face { min-height: 470px; height: 100%; }
+.work-card, .work-card .card-flip { min-height: 470px; }
+.venture-card:not(.is-open) { min-height: 23rem; }
+
+/* ---- buttons sit at the same height on every card in a row (pinned to the bottom) ---- */
+.venture-toggle { margin-top: auto; }
+.venture-card { height: 100%; }
+.venture-wrap { height: auto; }
+.service-grid .info-card .card-actions, .programme-grid .info-card .card-actions { margin-top: auto; }
+.work-card .card-front .card-title { margin-top: auto; }

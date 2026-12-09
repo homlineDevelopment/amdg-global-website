@@ -154,7 +154,7 @@ export function WhyUs() {
 
 export function Ventures({ onInquire }: { onInquire: (v: Venture) => void }) {
   return (
-    <Section id="ventures" eyebrow="Our Services & Ventures" title="Discover What We Do" intro="Hover a card to tilt it, then select View details to flip it and see what we deliver.">
+    <Section id="ventures" eyebrow="Divisions" title="What Are Our Services?" intro="Hover a card to tilt it, then select View details to flip it and see what we deliver.">
       <ul className="card-grid">
         {ventures.map((v) => (
           <li key={v.id}><VentureCard venture={v} onInquire={onInquire} /></li>
@@ -186,25 +186,25 @@ function RailControls({ railId, label, rail }: { railId: string; label: string; 
 function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech"; eyebrow: string; title: string; intro: string; works: Work[] }) {
   const rail = useRef<HTMLUListElement>(null);
   return (
-    <Section id={id} eyebrow={eyebrow} title={title} intro={intro} aside={<RailControls railId={`${id}-rail`} label={`${eyebrow} work`} rail={rail} />}>
+    <Section id={id} eyebrow={eyebrow} title={title} intro={intro} aside={<RailControls railId={`${id}-rail`} label={`${title}`} rail={rail} />}>
       <ul id={`${id}-rail`} ref={rail} className="work-rail" data-anim="rail">
         {works.map((w, i) => (
           <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} /></li>
         ))}
       </ul>
       <div className="link-row">
-        <a className="btn btn-ghost" href={`#/${id}`}>View all {works.length} posts on {eyebrow} →</a>
+        <a className="btn btn-ghost" href={`#/${id}`}>View all {works.length} posts →</a>
       </div>
     </Section>
   );
 }
 
 export function MediaWorks() {
-  return <WorkSection id="media" eyebrow="AMDG Media" title="Media Work" intro="Art, design, branding, and media production." works={mediaWorks} />;
+  return <WorkSection id="media" eyebrow="Recent Works" title="AMDG Media Work" intro="Art, design, branding, and media production." works={mediaWorks} />;
 }
 
 export function TechWorks() {
-  return <WorkSection id="tech" eyebrow="AMDG Tech" title="Tech Work" intro="Websites built for an institute, a non-profit, and a business. Tap a card to flip it." works={techWorks} />;
+  return <WorkSection id="tech" eyebrow="Recent Works" title="AMDG Tech Work" intro="Websites built for an institute, a non-profit, and a business. Tap a card to flip it." works={techWorks} />;
 }
 
 /** Founder overlay. Hidden from the scroll; opens only when the nav selects #founder. */
