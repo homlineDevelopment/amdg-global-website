@@ -188,7 +188,7 @@ function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech
     <Section id={id} eyebrow={eyebrow} title={title} intro={intro} aside={<RailControls railId={`${id}-rail`} label={`${eyebrow} work`} rail={rail} />}>
       <ul id={`${id}-rail`} ref={rail} className="work-rail" data-anim="rail">
         {works.map((w, i) => (
-          <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} index={i} /></li>
+          <li key={w.id} style={{ "--i": i } as CSSProperties}><WorkCard work={w} /></li>
         ))}
       </ul>
       <div className="link-row">

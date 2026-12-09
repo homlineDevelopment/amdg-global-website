@@ -9,7 +9,7 @@ import Picture from "@/components/Picture";
 import { usePointerTilt } from "@/hooks/usePointerTilt";
 import type { Work } from "@/data/site";
 
-export default function WorkCard({ work, index, viewLabel = "View work", applyHref }: { work: Work; index: number; viewLabel?: string; applyHref?: string }) {
+export default function WorkCard({ work, viewLabel = "View work", applyHref }: { work: Work; viewLabel?: string; applyHref?: string }) {
   const [flipped, setFlipped] = useState(false);
   const tilt = usePointerTilt();
   const style = { "--accent": work.accent } as CSSProperties;
