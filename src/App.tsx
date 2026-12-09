@@ -42,7 +42,7 @@ import type { Prefill } from "@/components/forms/EnquiryForm";
 /** Page titles for SEO and the browser tab. */
 function titleFor(r: Route): string {
   const titles: Record<string, string> = {
-    services: "Services", portfolio: "Portfolio", about: "About Us", internships: "Internships", homline: "HOMline DiGi Connect",
+    services: "Services", portfolio: "Recent Works", about: "About Us", internships: "Internships", homline: "HOMline DiGi Connect",
     faqs: "FAQs", contact: "Contact Us", privacy: "Privacy Policy", terms: "Terms & Conditions", media: "AMDG Media Posts", tech: "AMDG Tech Posts",
   };
   if (r.page === "home") return `${company.name} | Ideas That Inspire`;

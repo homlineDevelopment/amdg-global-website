@@ -62,7 +62,7 @@ export function ServiceDetailPage({ id, sub }: { id: string; sub: string }) {
       <PageHero eyebrow={`${s.division} · ${s.category}`} title={s.title} intro={s.short}
         crumbs={[{ label: "Services", href: "#/services" }, { label: s.title, href: `#/services/${s.id}` }]}>
         <a className="btn btn-primary" href={`#/services/${s.id}/book`} onClick={(e) => { e.preventDefault(); scrollToId("book", 96, true); }}>Book This Service</a>
-        <a className="btn btn-outline" href="#/services">All services</a>
+        <a className="btn btn-outline" href="#/services">← Back to services</a>
       </PageHero>
 
       <section className="section section-tight">

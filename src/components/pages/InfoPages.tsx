@@ -46,7 +46,7 @@ export function PortfolioGallery() {
   const shown = cat === "All" ? projects : projects.filter((p) => p.cat === cat);
   return (
     <main id="main" className="page">
-      <PageHero eyebrow="Portfolio" title="Our Work" crumbs={[{ label: "Portfolio", href: "#/portfolio" }]}
+      <PageHero eyebrow="Recent Works" title="Our Work" crumbs={[{ label: "Recent Works", href: "#/portfolio" }]}
         intro="Projects from AMDG Media and AMDG Technologies. Tap a card to flip it for details and links to the finished work.">
         <div className="pills filter" role="group" aria-label="Filter by category">
           {projectCats.map((c) => (

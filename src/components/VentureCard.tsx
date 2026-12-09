@@ -44,7 +44,7 @@ export default function VentureCard({ venture, onInquire }: { venture: Venture; 
               Inquire about {venture.title}
             </button>
             {venture.portfolio && (
-              <a className="btn btn-ghost" tabIndex={flipped ? 0 : -1} href={`#/${venture.portfolio}`}>Portfolio</a>
+              <a className="btn btn-ghost" tabIndex={flipped ? 0 : -1} href={`#/${venture.portfolio}`}>Recent works</a>
             )}
             {venture.url && (
               <a className="btn btn-ghost" tabIndex={flipped ? 0 : -1} href={venture.url} target="_blank" rel="noopener noreferrer">
