@@ -1269,3 +1269,4 @@ html[data-theme="light"] .info-card:not(.programme-card) .svc-banner::after { ba
 .card-back .card-back-btn { position: absolute; top: 0.9rem; right: 0.9rem; padding: 0.3rem 0.8rem; font-size: 0.78rem; }
 .card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card),
 .card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card) .card-flip { min-height: 335px; }
+.rail-arrow { display: none !important; }

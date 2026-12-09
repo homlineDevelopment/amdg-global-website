@@ -1,8 +1,8 @@
 /**
  * Makes every sideways card row usable on a mouse as well as a finger: drag the row
- * to scroll it, and previous/next arrow buttons appear over rows that overflow.
+ * to scroll it.
  * Rows are the elements matching RAIL; touch scrolling is native (see styles.css).
- * Re-runs when the page changes (`routeKey`). Buttons are plain DOM nodes added next to the row.
+ * Re-runs when the page changes (`routeKey`).
  */
 import { useEffect } from "react";
 
@@ -41,38 +41,6 @@ export function useSideRails(enabled: boolean, routeKey = ""): void {
         rail.removeEventListener("pointerdown", onDown);
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("pointerup", onUp);
-      });
-
-      // Arrow buttons over rows that overflow (not the footer, not Media/Tech rails that have their own).
-      if (rail.matches(".footer-grid, .work-rail") || !rail.parentElement) continue;
-      const host = rail.parentElement;
-      const mk = (dir: 1 | -1) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = `rail-arrow rail-arrow-${dir === 1 ? "next" : "prev"}`;
-        b.textContent = dir === 1 ? "→" : "←";
-        b.setAttribute("aria-label", dir === 1 ? "Scroll right" : "Scroll left");
-        b.addEventListener("click", () => {
-          const kids = rail.children as HTMLCollectionOf<HTMLElement>;
-          const step = kids.length > 1 ? kids[1].offsetLeft - kids[0].offsetLeft : rail.clientWidth * 0.8;
-          rail.scrollBy({ left: dir * step, behavior: "smooth" });
-        });
-        return b;
-      };
-      const prev = mk(-1), next = mk(1);
-      host.classList.add("has-rail-arrows");
-      rail.after(prev, next);
-      const update = () => {
-        const can = rail.scrollWidth > rail.clientWidth + 4;
-        prev.hidden = !can || rail.scrollLeft < 8;
-        next.hidden = !can || rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
-      };
-      update();
-      rail.addEventListener("scroll", update, { passive: true });
-      window.addEventListener("resize", update);
-      cleanups.push(() => {
-        rail.removeEventListener("scroll", update);
-        window.removeEventListener("resize", update);
-        prev.remove(); next.remove();
       });
     }
     return () => cleanups.forEach((c) => c());
