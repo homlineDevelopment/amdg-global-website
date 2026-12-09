@@ -58,7 +58,6 @@ export default function PortfolioPage({ portfolio, onAction }: { portfolio: Port
                 </span>
               )}
               {p.image && <span className="ig-tile-overlay"><strong>{p.title}</strong><span>{p.label}</span></span>}
-              {p.sample && <span className="ig-tile-badge">Sample</span>}
             </button>
           </li>
         ))}
@@ -143,7 +142,6 @@ function PostViewer({ portfolio, posts, index, onIndex, onClose, onAction }: {
             <p><strong>{portfolio.handle}</strong> {post.summary}</p>
             {post.details && post.details.length > 0 && <ul className="bullets">{post.details.map((d) => <li key={d}>{d}</li>)}</ul>}
             <p className="ig-hashtags">{post.tags.map((t) => `#${t.replace(/[^a-z0-9]/gi, "").toLowerCase()}`).join(" ")}</p>
-            {post.sample && <p className="ig-post-label">Sample: details will be updated.</p>}
           </div>
           <footer className="ig-post-actions">
             {post.liveUrl && <a className="btn btn-primary btn-sm" href={post.liveUrl} target="_blank" rel="noopener noreferrer">Live site</a>}
