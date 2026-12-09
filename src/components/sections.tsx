@@ -193,7 +193,6 @@ function WorkSection({ id, eyebrow, title, intro, works }: { id: "media" | "tech
       </ul>
       <div className="link-row">
         <a className="btn btn-ghost" href={`#/${id}`}>View all {works.length} posts on {eyebrow} →</a>
-        <a className="btn btn-outline" href="#/portfolio">Full portfolio</a>
       </div>
     </Section>
   );
