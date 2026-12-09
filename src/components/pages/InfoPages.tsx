@@ -11,7 +11,8 @@
 import { useState, type CSSProperties } from "react";
 import Section from "@/components/Section";
 import WorkCard from "@/components/WorkCard";
-import EnquiryForm, { type Prefill } from "@/components/forms/EnquiryForm";
+import { type Prefill } from "@/components/forms/EnquiryForm";
+import ExpandableEnquiry from "@/components/forms/ExpandableEnquiry";
 import { About, Ethics, MissionValues, Objectives, Story, Team, WhyUs } from "@/components/sections";
 import { FaqList, PageHero } from "@/components/ui";
 import { faqGroups, homline, mediaCentre, mediaWorks, policies, techWorks } from "@/data/site";
@@ -131,7 +132,7 @@ export function ContactPage({ prefill }: { prefill: Prefill | null }) {
         </ul>
       </section>
       <Section id="enquiry" eyebrow="Enquiry Form" title="Send Us a Message">
-        <EnquiryForm prefill={prefill} />
+        <ExpandableEnquiry prefill={prefill} />
       </Section>
     </main>
   );

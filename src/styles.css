@@ -1270,3 +1270,16 @@ html[data-theme="light"] .info-card:not(.programme-card) .svc-banner::after { ba
 .card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card),
 .card-grid:not(.programme-grid):not(.service-grid):not(.work-grid) .tilt-wrap:not(.work-card):not(.info-card) .card-flip { min-height: 335px; }
 .rail-arrow { display: none !important; }
+
+/* ---- expandable enquiry form ---- */
+.enquiry-toggle {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer;
+  font: inherit; font-weight: 700; color: var(--text); padding: 0.85rem 1.2rem; border-radius: 999px; text-align: left;
+}
+.enquiry-arrow { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--orange); color: var(--ink); font-size: 1.1rem; transition: transform 0.35s ease; }
+.enquiry-expand.is-open .enquiry-arrow { transform: rotate(180deg); }
+.enquiry-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.enquiry-expand.is-open .enquiry-panel { grid-template-rows: 1fr; }
+.enquiry-panel-inner { overflow: hidden; min-height: 0; }
+.enquiry-expand.is-open .enquiry-panel-inner { padding-top: 0.8rem; }
+.enquiry-expand:not(.is-open) .enquiry-panel-inner { visibility: hidden; }

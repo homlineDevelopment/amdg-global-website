@@ -13,7 +13,9 @@ import Section from "@/components/Section";
 import VentureCard from "@/components/VentureCard";
 import WorkCard from "@/components/WorkCard";
 import { useHash } from "@/hooks/useHash";
-import EnquiryForm, { type Prefill } from "@/components/forms/EnquiryForm";
+import ExpandableEnquiry from "@/components/forms/ExpandableEnquiry";
+import { type Prefill } from "@/components/forms/EnquiryForm";
+import ExpandableEnquiry from "@/components/forms/ExpandableEnquiry";
 import { ProgrammeCard, ServiceCard } from "@/components/ui";
 import { company, ctaBand, ethics, founder, hero, homline, internshipsIntro, mediaWorks, mission, objectives, programmes, services, story, techWorks, ventures, whyUs, type Venture, type Work } from "@/data/site";
 
@@ -337,7 +339,7 @@ export function Contact({ prefill }: { prefill: Prefill | null }) {
           )}
           <p><span className="label">Location</span>{company.address}</p>
         </div>
-        <EnquiryForm prefill={prefill} />
+        <ExpandableEnquiry prefill={prefill} />
       </div>
     </Section>
   );
