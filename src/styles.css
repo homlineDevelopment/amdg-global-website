@@ -1153,3 +1153,9 @@ html[data-theme="light"] .work-card .card-front .card-title { text-shadow: none;
 html[data-theme="light"] .work-card .card-front .card-category { color: var(--accent-text); text-shadow: none; }
 html[data-theme="light"] .work-card .card-front .chip { background: rgba(184, 106, 0, 0.1); border-color: rgba(184, 106, 0, 0.35); color: var(--text); }
 html[data-theme="light"] .programme-card .svc-banner::after { background: none; }
+
+/* ---- mode2: internship preview band is neutral (follows the theme), glyph stays orange ---- */
+.programme-card .svc-banner { background: linear-gradient(135deg, #2a2a2c, #111112); }
+.programme-card .svc-glyph { color: var(--orange); text-shadow: none; }
+html[data-theme="light"] .programme-card .svc-banner { background: linear-gradient(135deg, #f3ead8, #e6d9bd); }
+html[data-theme="light"] .programme-card .svc-glyph { color: #b86a00; }
