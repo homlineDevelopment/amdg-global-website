@@ -19,6 +19,7 @@ export default function VentureCard({ venture, onInquire }: { venture: Venture; 
     <div className="tilt-wrap venture-wrap" {...tilt}>
       <article className={`glass venture-card ${open ? "is-open" : ""}`}>
         <span className="card-glare" aria-hidden="true" />
+        {venture.image && <img className="venture-banner" src={venture.image} alt="" loading="lazy" />}
         <div className="card-top">
           <span className="card-icon"><CategoryIcon category={venture.category} /></span>
           <StarBadge rating={venture.rating} verified={venture.verified} />

@@ -19,6 +19,8 @@ type PermissionFn = () => Promise<"granted" | "denied">;
 const RANGE = 16; // degrees of tilt for a full -1..1 swing
 const REST_SECONDS = 4; // the rest angle catches up with the held angle over about this long
 const STALE_MS = 1500;
+/** Gyro motion is switched off site-wide (design choice): nothing listens to the phone's tilt. */
+const GYRO_ENABLED = false;
 
 export const gyro = { x: 0, y: 0, last: -1e9 };
 
@@ -63,11 +65,13 @@ function listen() {
 
 /** True if the gyro sent a reading recently. */
 export function gyroActive(now = performance.now()): boolean {
+  if (!GYRO_ENABLED) return false;
   return now - gyro.last < STALE_MS;
 }
 
 /** Start listening; on iOS this asks for permission, so call it from a tap. */
 export function requestGyro(): void {
+  if (!GYRO_ENABLED) return;
   if (typeof DeviceOrientationEvent === "undefined") return;
   const ask = (DeviceOrientationEvent as unknown as { requestPermission?: PermissionFn }).requestPermission;
   if (typeof ask === "function") {
@@ -85,6 +89,7 @@ export function requestGyro(): void {
 
 /** Touch screens only: start now where no permission is needed, else on the first tap. */
 export function initGyro(): void {
+  if (!GYRO_ENABLED) return;
   if (typeof DeviceOrientationEvent === "undefined" || !window.matchMedia("(pointer: coarse)").matches) return;
   listen();
   const needsTap = typeof (DeviceOrientationEvent as unknown as { requestPermission?: PermissionFn }).requestPermission === "function";

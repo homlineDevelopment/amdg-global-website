@@ -27,9 +27,18 @@ export default function WorkCard({ work, viewLabel = "View work", applyHref }: {
             {work.label && <p className="card-category">{work.label}</p>}
           </div>
           <h3 className="card-title">{work.title}</h3>
-          <button type="button" className="btn btn-ghost" aria-expanded={flipped} onClick={() => setFlipped(true)}>
-            {viewLabel}
-          </button>
+          {work.liveUrl ? (
+            // Website project: text laid out like a project listing (summary, stack line, View Project ↗).
+            <div className="project-text">
+              <p className="project-summary">{work.summary}</p>
+              <p className="project-stack">{work.tags.join(" · ")}</p>
+              <a className="project-link" href={work.liveUrl} target="_blank" rel="noopener noreferrer">View project <span aria-hidden="true">↗</span></a>
+            </div>
+          ) : (
+            <button type="button" className="btn btn-ghost" aria-expanded={flipped} onClick={() => setFlipped(true)}>
+              {viewLabel}
+            </button>
+          )}
         </article>
 
         <article className="glass card-face card-back" aria-hidden={!flipped}>

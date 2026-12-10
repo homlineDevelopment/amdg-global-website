@@ -96,7 +96,9 @@ export const whyUs = {
 export interface Venture {
   id: string;
   title: string;
-  category: "Media" | "Tech" | "Platform";
+  category: "Media" | "Tech" | "Marketing" | "Platform";
+  /** Optional banner picture across the top of the card. */
+  image?: string;
   summary: string;
   details: string[];
   tags: string[];
@@ -148,6 +150,25 @@ export const ventures: Venture[] = [
     verified: false,
   },
   {
+    id: "digital-marketing",
+    title: "Digital Marketing",
+    category: "Marketing",
+    subtitle: "Your Growth Partner in the Digital World",
+    image: asset("works/marketing/digital-marketing.jpg"),
+    summary: "We are the best service in digital marketing: we help your business get found, followed and chosen online.",
+    details: [
+      "Social Media Marketing: content, posting plans and page management for Instagram, Facebook and more",
+      "Website Development: fast, mobile-friendly websites that turn visitors into enquiries",
+      "Google Ads: search and display campaigns set up, tracked and improved for results",
+      "Branding: logo, colours and a consistent look across every channel",
+      "SEO: on-page fixes, keywords and local listings so customers find you on Google",
+    ],
+    tags: ["Social Media", "Google Ads", "SEO", "Branding"],
+    service: "Services & ventures",
+    rating: null,
+    verified: false,
+  },
+  {
     id: "homline",
     title: "HOMline DiGi Connect",
     category: "Platform",
@@ -190,9 +211,9 @@ export const mediaWorks: Work[] = [
 // AMDG Tech work (from the portfolio at https://sijomonps.github.io/, Works section):
 // only these three are shown. Screenshots are in public/works/tech/.
 export const techWorks: Work[] = [
-  { id: "pope-john-paul", title: "Pope John Paul II Institute", label: "", summary: "A modern institutional website built to showcase academic programmes, counselling services and institutional information.", tags: ["Next.js", "Tailwind CSS"], accent: "#3b82f6", image: asset("works/tech/pope-john-paul-institute.avif"), liveUrl: "https://www.popejohnpaulinstitute.com/", sample: false },
-  { id: "gsrt-kerala", title: "GSRT Kerala", label: "", summary: "A website developed for a non-profit organization.", tags: ["Next.js", "Tailwind CSS", "Google Drive API"], accent: "#f6a47e", image: asset("works/tech/gsrt-kerala.avif"), liveUrl: "https://www.gsrtckerala.org/", sample: false },
-  { id: "zelenz", title: "Zelenz", label: "", summary: "Modern corporate business website engineered with responsive architecture and clean interface design for a client.", tags: ["Next.js", "Tailwind CSS"], accent: "#eb5e28", image: asset("works/tech/zelenz.avif"), liveUrl: "https://www.zelenz.in/", sample: false },
+  { id: "pope-john-paul", title: "Pope John Paul II Institute", label: "", summary: "A modern institutional website built to showcase academic programmes, counselling services and institutional information.", tags: ["Next.js", "Tailwind CSS"], accent: "#3b82f6", image: asset("works/tech/pope-john-paul-institute-shot.webp"), liveUrl: "https://www.popejohnpaulinstitute.com/", sample: false },
+  { id: "gsrt-kerala", title: "GSRT Kerala", label: "", summary: "A website developed for a non-profit organization.", tags: ["Next.js", "Tailwind CSS", "Google Drive API"], accent: "#f6a47e", image: asset("works/tech/gsrt-kerala-shot.webp"), liveUrl: "https://www.gsrtckerala.org/", sample: false },
+  { id: "zelenz", title: "Zelenz", label: "", summary: "Modern corporate business website engineered with responsive architecture and clean interface design for a client.", tags: ["Next.js", "Tailwind CSS"], accent: "#eb5e28", image: asset("works/tech/zelenz-shot.webp"), liveUrl: "https://www.zelenz.in/", sample: false },
 ];
 
 export const founder = {
