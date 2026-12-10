@@ -103,7 +103,13 @@ export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTh
     <div className={`intro ${drop ? "is-leaving" : ""} ${ready ? "" : "is-waiting"}`} role="dialog" aria-label={`Welcome to ${company.name}`} style={style}>
       <ThemeToggle theme={theme} onToggle={onToggleTheme} className="intro-theme" />
       <div className="intro-stage">
-        <Logo3D className="intro-logo" imgClassName="intro-logo-img" alt={company.name} />
+        <div className="intro-logo-stage">
+          <span className="intro-ring" aria-hidden="true" />
+          <span className="intro-ring r2" aria-hidden="true" />
+          <span className="intro-ring r3" aria-hidden="true" />
+          <Logo3D className="intro-logo" imgClassName="intro-logo-img" alt={company.name} />
+          <span className="intro-sheen" aria-hidden="true" style={{ WebkitMaskImage: `url(${company.logo})`, maskImage: `url(${company.logo})` } as CSSProperties} />
+        </div>
         <span ref={gyroRef} className="intro-btn-gyro">
         <button ref={buttonRef} type="button" className="btn btn-primary intro-btn" onClick={start}>
           <span>Get Started</span>

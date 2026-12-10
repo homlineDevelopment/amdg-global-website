@@ -36,8 +36,8 @@ const MAX_DROPS_PER_FRAME = 6;
 const LOCAL_PLANE = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 
 const THEMES = {
-  dark: { deep: "#170a04", skyLow: "#ff9a3c", skyHigh: "#3d1d0a", sun: "#ffe2b0", glow: "#ff7a10", embers: "#FAA41A", opacity: 0.95 },
-  light: { deep: "#e9d4b6", skyLow: "#ffc56e", skyHigh: "#fff8ee", sun: "#ffffff", glow: "#ffb347", embers: "#e08a00", opacity: 0.8 },
+  dark: { deep: "#0a0f0a", skyLow: "#5f7d4b", skyHigh: "#142010", sun: "#e9eed9", glow: "#8fae6a", embers: "#c9d6a8", opacity: 0.95 },
+  light: { deep: "#cdd5bf", skyLow: "#a8bb8b", skyHigh: "#f4f2ea", sun: "#ffffff", glow: "#9cb47b", embers: "#5f7a45", opacity: 0.8 },
 } as const;
 
 export class RiverScene {
