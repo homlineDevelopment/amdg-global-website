@@ -14,14 +14,12 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Logo3D from "@/components/Logo3D";
-import ThemeToggle from "@/components/ThemeToggle";
 import { company, nav } from "@/data/site";
-import type { Theme } from "@/hooks/useTheme";
 
 /** Section ids the scrollspy tracks (nav links that point at a home-page section). */
 const SPY = nav.map((n) => n.href.slice(1)).filter((id) => id !== "founder" && !id.startsWith("/"));
 
-export default function Header({ theme, onToggleTheme, page = "home" }: { theme: Theme; onToggleTheme: () => void; page?: string }) {
+export default function Header({ page = "home" }: { page?: string }) {
   const [spy, setSpy] = useState<string | null>(null);
   const active = page === "home" ? spy : `/${page}`;
   const [open, setOpen] = useState(false);
@@ -109,7 +107,6 @@ export default function Header({ theme, onToggleTheme, page = "home" }: { theme:
         <span className={`nav-bar ${bar ? "is-on" : ""}`} aria-hidden="true" />
       </nav>
       <div className="header-actions">
-        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         <button
           type="button"
           className="menu-btn"

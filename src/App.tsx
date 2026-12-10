@@ -13,8 +13,8 @@
  *   #/media, #/tech — post pages: only the nav and a post grid that fills the screen.
  * Every logo turns toward the cursor in 3D (Logo3D + useLogoTilt); a liquid glass lens
  * follows the mouse everywhere (LiquidCursor).
- * Founder is an overlay opened from the nav. The dark/light theme (useTheme) is shared
- * by the toggles and the water. Venture and portfolio "Enquire" buttons pre-fill the
+ * Founder is an overlay opened from the nav. The site has one light theme (useTheme); the old dark/light toggle is gone.
+ * Venture and portfolio "Enquire" buttons pre-fill the
  * enquiry form. There is no backend: forms open WhatsApp or the mail app.
  * Components live in "@/components"; text in "@/data/site".
  */
@@ -73,7 +73,7 @@ export default function App() {
   // Entry animation (fluid veil) once per session; the intro waits until it is half open.
   const [veilOn, setVeilOn] = useState(shouldPlayEntry);
   const [introReady, setIntroReady] = useState(() => !veilOn);
-  const [theme, toggleTheme] = useTheme();
+  const theme = useTheme();
   const route = useRoute();
   const page = route.page;
   const grid = isPostGrid(page);
@@ -130,7 +130,7 @@ export default function App() {
     <>
       <FlowBackground />
       <LiquidCursor />
-      {!introDone && <Intro ready={introReady} onEnter={enter} onDone={() => setIntroDone(true)} theme={theme} onToggleTheme={toggleTheme} />}
+      {!introDone && <Intro ready={introReady} onEnter={enter} onDone={() => setIntroDone(true)} />}
       {entered && (
         <>
           <a href="#main" className="skip-link">Skip to content</a>
@@ -140,7 +140,7 @@ export default function App() {
               {ecosystem.map((e) => <a key={e.label} href={e.href}>{e.label}</a>)}
             </nav>
           )}
-          <Header theme={theme} onToggleTheme={toggleTheme} page={page} />
+          <Header page={page} />
           {page === "home" ? (
             <main id="main">
               <Hero />

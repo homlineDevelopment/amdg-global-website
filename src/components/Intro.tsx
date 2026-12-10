@@ -14,9 +14,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Logo3D from "@/components/Logo3D";
-import ThemeToggle from "@/components/ThemeToggle";
 import { company } from "@/data/site";
-import type { Theme } from "@/hooks/useTheme";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { waterBus } from "@/three/waterBus";
 import { gyro, gyroActive, requestGyro } from "@/motion/gyro";
@@ -28,7 +26,7 @@ const ENTER_MS = 1350;
 /** The overlay (splash rings) stays a little longer, over the arriving site. */
 const DONE_MS = 2300;
 
-export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTheme }: { ready?: boolean; onEnter: () => void; onDone: () => void; theme: Theme; onToggleTheme: () => void }) {
+export default function Intro({ ready = true, onEnter, onDone }: { ready?: boolean; onEnter: () => void; onDone: () => void }) {
   const [drop, setDrop] = useState<{ x: number; y: number; fall: number } | null>(null);
   const reduced = usePrefersReducedMotion();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -101,7 +99,6 @@ export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTh
 
   return (
     <div className={`intro ${drop ? "is-leaving" : ""} ${ready ? "" : "is-waiting"}`} role="dialog" aria-label={`Welcome to ${company.name}`} style={style}>
-      <ThemeToggle theme={theme} onToggle={onToggleTheme} className="intro-theme" />
       <div className="intro-stage">
         <div className="intro-logo-stage">
           <Logo3D className="intro-logo" imgClassName="intro-logo-img" alt={company.name} />

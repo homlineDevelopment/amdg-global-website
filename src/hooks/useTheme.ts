@@ -1,43 +1,21 @@
 /**
- * Dark/light theme. Starts from the saved choice (localStorage "amdg-theme"), else the
- * OS setting, and writes it to <html data-theme>. index.html sets the same attribute
- * before React loads so the page never flashes the wrong theme. Used by App.tsx,
- * which passes the theme to RiverBackground and the toggle to ThemeToggle.
+ * The site has a single light theme (dark mode was removed). Kept as a hook so the
+ * components that read the theme (EntryVeil, Intro) need no change; it always
+ * returns "light" and writes it to <html data-theme>.
  */
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export type Theme = "dark" | "light";
-const KEY = "amdg-theme";
 
-function initialTheme(): Theme {
-  const attr = document.documentElement.dataset.theme;
-  if (attr === "light" || attr === "dark") return attr;
-  try {
-    const saved = localStorage.getItem(KEY);
-    if (saved === "light" || saved === "dark") return saved;
-  } catch {
-    // Storage unavailable: fall through to the OS setting.
-  }
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-}
-
-export function useTheme(): [Theme, () => void] {
-  const [theme, setTheme] = useState<Theme>(initialTheme);
-
+export function useTheme(): Theme {
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f6f1e8" : "#0a0a0a");
-  }, [theme]);
-
-  function toggle() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = "light";
     try {
-      localStorage.setItem(KEY, next);
+      localStorage.removeItem("amdg-theme");
     } catch {
-      // Not saved; the choice still applies for this visit.
+      // Storage unavailable: nothing to clear.
     }
-    setTheme(next);
-  }
-
-  return [theme, toggle];
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#efece3");
+  }, []);
+  return "light";
 }
