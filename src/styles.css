@@ -1531,3 +1531,8 @@ p, li, .card-summary, .project-summary, .section-intro, .hero-intro, .lead-text,
 
 /* ---- internship (and marketing) cards: no "MCA / BCA" / "All streams" tag on the preview; eligibility is in Programme details ---- */
 .programme-card .svc-banner-label { display: none !important; }
+
+/* ---- flash card rows run edge to edge: the first card starts near the screen edge with a small margin ---- */
+.work-rail, .card-grid, .programme-grid, .service-grid, .job-rail, .rail-row {
+  margin-inline: calc(50% - 50vw); padding-inline: 0.75rem; scroll-padding-inline: 0.75rem;
+}
