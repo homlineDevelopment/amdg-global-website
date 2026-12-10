@@ -1,11 +1,12 @@
 /**
- * Liquid glass lens with the same look as the nav's glass pill, on every device.
+ * Liquid glass lens with the same look as the nav's glass pill, shown only over the nav bar
+ * (header and its mobile menu); elsewhere it hides and the normal pointer shows.
  *
  * Mouse: it replaces the pointer (html.liquid-cursor-on hides the system cursor, see
  * styles.css). It trails the mouse on a spring, stretches along the direction of travel
  * and squashes across it (faster = more liquid), wobbles back to round when the mouse
- * stops, and presses in on click. Over anything clickable (buttons, links, choice pills,
- * icon buttons) it flows into that element's shape: it snaps to it and morphs to its
+ * stops, and presses in on click. Over the nav bar's controls it flows into that element's shape
+ * (other buttons are left without glass): it snaps to it and morphs to its
  * size and corner radius, drifting a little with the mouse. Over a nav link it becomes
  * the nav's glass pill (the nav's own pill stands down). Over
  * text boxes it fades out and the normal text cursor shows. While a dialog is open the
@@ -128,6 +129,19 @@ export default function LiquidCursor() {
       last.x = x;
       last.y = y;
       last.touch = touch;
+      // The bubble lives only in the nav bar (and the open mobile menu, which is inside it);
+      // everywhere else it hides and the normal system pointer shows.
+      if (!t?.closest?.(".site-header")) {
+        document.documentElement.classList.remove("liquid-cursor-on");
+        if (shown) {
+          shown = false;
+          el!.classList.remove("is-on");
+        }
+        setShape(null);
+        setMode("");
+        return;
+      }
+      if (!touch) document.documentElement.classList.add("liquid-cursor-on");
       const typing = !!t?.closest?.(TEXT_FIELD);
       // Nav: the desktop nav, or the open mobile menu.
       const navA = t?.closest?.(".site-header .nav a") ?? null;
@@ -141,7 +155,8 @@ export default function LiquidCursor() {
         const c = t?.closest?.(CLICKABLE) ?? null;
         // A wrapped checkbox/radio: take the shape of its visible label instead.
         const owner = c?.matches("input") ? c.closest("label") ?? c : c;
-        if (owner) {
+        // Only the nav bar's own controls take the glass shape; other buttons stay glass-free.
+        if (owner && owner.closest(".site-header")) {
           const b = owner.getBoundingClientRect();
           if (b.width > 0 && b.width <= SHAPE_MAX_W && b.height <= SHAPE_MAX_H) {
             shape = owner;
@@ -181,7 +196,6 @@ export default function LiquidCursor() {
     function onMove(e: PointerEvent) {
       if (e.pointerType !== "mouse") return;
       el!.classList.remove("is-touch");
-      document.documentElement.classList.add("liquid-cursor-on");
       moveTo(e.clientX, e.clientY, e.target as Element | null, false);
     }
     function onLeave() {

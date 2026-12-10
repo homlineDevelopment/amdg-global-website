@@ -17,8 +17,8 @@ type RGB = [number, number, number];
 interface Palette { veil: RGB; accentA: RGB; accentB: RGB }
 
 const PALETTES: Record<VeilTheme, Palette> = {
-  dark: { veil: [11, 15, 11], accentA: [197, 209, 165], accentB: [143, 174, 106] },
-  light: { veil: [242, 240, 232], accentA: [61, 85, 49], accentB: [156, 180, 123] },
+  dark: { veil: [44, 35, 36], accentA: [235, 94, 40], accentB: [118, 103, 84] },
+  light: { veil: [239, 236, 227], accentA: [235, 94, 40], accentB: [118, 103, 84] },
 };
 
 const MOTION: Record<VeilPreset, { damping: number; vorticity: number }> = {

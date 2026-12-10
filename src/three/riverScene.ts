@@ -36,8 +36,8 @@ const MAX_DROPS_PER_FRAME = 6;
 const LOCAL_PLANE = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 
 const THEMES = {
-  dark: { deep: "#0a0f0a", skyLow: "#5f7d4b", skyHigh: "#142010", sun: "#e9eed9", glow: "#8fae6a", embers: "#c9d6a8", opacity: 0.95 },
-  light: { deep: "#cdd5bf", skyLow: "#a8bb8b", skyHigh: "#f4f2ea", sun: "#ffffff", glow: "#9cb47b", embers: "#5f7a45", opacity: 0.8 },
+  dark: { deep: "#1d1617", skyLow: "#f28500", skyHigh: "#2c2324", sun: "#ffd9a8", glow: "#f28500", embers: "#efece3", opacity: 0.95 },
+  light: { deep: "#e9d8bf", skyLow: "#f8b45c", skyHigh: "#efece3", sun: "#ffffff", glow: "#f28500", embers: "#766754", opacity: 0.8 },
 } as const;
 
 export class RiverScene {
@@ -175,6 +175,8 @@ export class RiverScene {
     this.particleGeo.setAttribute("position", new THREE.BufferAttribute(this.particlePos, 3));
     this.particles = new THREE.Points(this.particleGeo, new THREE.PointsMaterial({ size: 0.06, transparent: true, opacity: 0.75, depthWrite: false }));
     this.scene.add(this.particles);
+    // Rising particles are switched off (design choice); the water itself still moves.
+    this.particles.visible = false;
 
     this.setTheme("dark");
     this.resize(true);

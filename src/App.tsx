@@ -19,7 +19,7 @@
  * Components live in "@/components"; text in "@/data/site".
  */
 import { useEffect, useState } from "react";
-import RiverBackground from "@/components/RiverBackground";
+import FlowBackground from "@/components/FlowBackground";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import EntryVeil, { shouldPlayEntry } from "@/components/EntryVeil";
@@ -128,7 +128,7 @@ export default function App() {
 
   return (
     <>
-      <RiverBackground theme={theme} />
+      <FlowBackground />
       <LiquidCursor />
       {!introDone && <Intro ready={introReady} onEnter={enter} onDone={() => setIntroDone(true)} theme={theme} onToggleTheme={toggleTheme} />}
       {entered && (

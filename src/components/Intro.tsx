@@ -104,9 +104,6 @@ export default function Intro({ ready = true, onEnter, onDone, theme, onToggleTh
       <ThemeToggle theme={theme} onToggle={onToggleTheme} className="intro-theme" />
       <div className="intro-stage">
         <div className="intro-logo-stage">
-          <span className="intro-ring" aria-hidden="true" />
-          <span className="intro-ring r2" aria-hidden="true" />
-          <span className="intro-ring r3" aria-hidden="true" />
           <Logo3D className="intro-logo" imgClassName="intro-logo-img" alt={company.name} />
           <span className="intro-sheen" aria-hidden="true" style={{ WebkitMaskImage: `url(${company.logo})`, maskImage: `url(${company.logo})` } as CSSProperties} />
         </div>
