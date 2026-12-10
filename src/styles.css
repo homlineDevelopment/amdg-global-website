@@ -1499,3 +1499,8 @@ html[data-theme="light"] .site-footer .footer-name, html[data-theme="light"] .si
 /* ---- logos: no shadow or glow ---- */
 .logo, .logo-footer, .hero-logo, .site-header .logo, .intro-logo-img, .intro-logo-stage .intro-logo-img { filter: none !important; }
 .intro-logo-stage .intro-logo-img { animation: intro-logo-draw 2.8s cubic-bezier(0.45, 0, 0.25, 1) 0.2s both; }
+
+/* ---- flash cards: no shadow underneath ---- */
+.card-face, .card-front, .card-back, .venture-card, .info-card .card-face, .work-card .card-front, .programme-card .card-face,
+.glass.card-face, .tilt-wrap, .card-flip, .value, .check, .panel, .steps > li, .contact-cards > li, .ig-tile { box-shadow: none !important; }
+.tilt-wrap, .card-flip { filter: none !important; }
