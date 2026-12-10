@@ -92,7 +92,7 @@ export default function Header({ page = "home" }: { page?: string }) {
   return (
     <header className={`site-header glass ${open ? "menu-open" : ""}`}>
       <a href={page === "home" ? "#top" : "#/"} className="brand" aria-label={`${company.name} home`} onClick={() => setOpen(false)}>
-        <Logo3D imgClassName="logo" motion="bob" />
+        <Logo3D imgClassName="logo" />
       </a>
       <nav id="main-nav" aria-label="Main" className="nav" ref={navRef} style={navStyle} onPointerLeave={() => setPillOn(false)}>
         <span className={`nav-pill ${pillOn ? "is-on" : ""} ${moving ? `is-moving to-${moving}` : ""}`} aria-hidden="true" />

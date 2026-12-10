@@ -1504,3 +1504,30 @@ html[data-theme="light"] .site-footer .footer-name, html[data-theme="light"] .si
 .card-face, .card-front, .card-back, .venture-card, .info-card .card-face, .work-card .card-front, .programme-card .card-face,
 .glass.card-face, .tilt-wrap, .card-flip, .value, .check, .panel, .steps > li, .contact-cards > li, .ig-tile { box-shadow: none !important; }
 .tilt-wrap, .card-flip { filter: none !important; }
+
+/* ---- nav bar logo stays still: no bob, no turning toward the cursor ---- */
+.site-header .logo-3d { animation: none !important; }
+.site-header .logo-3d-inner { transform: none !important; will-change: auto; }
+
+/* ---- every card in a section is the same size: rows stretch, each card fills its slot ---- */
+.card-grid, .programme-grid, .service-grid, .work-rail, .card-grid:has(.venture-wrap) { align-items: stretch !important; }
+.card-grid > li, .programme-grid > li, .service-grid > li, .work-rail > li { display: flex; align-self: stretch !important; }
+.card-grid > li > *, .work-rail > li > * { flex: 1 1 auto; width: 100%; }
+.venture-wrap { align-self: stretch; height: auto; display: flex; }
+.venture-card { flex: 1; height: auto; }
+.info-card, .info-card .card-flip { height: 100%; }
+.info-card .card-face { height: 100%; }
+
+/* ---- no orange text inside flash cards: category lines, "See our work", price tags and the "Services" label are hidden ---- */
+.card-face .card-category, .venture-card .card-category, .card-face .card-link, .venture-card .card-link,
+.card-face .price-tag, .venture-services-head { display: none !important; }
+/* "Programme details" / "Full details" stay (they open the details) but are no longer orange. */
+.card-face .more summary { color: var(--text); }
+
+/* ---- every paragraph: same font (Inter Tight), thicker weight ---- */
+p, li, .card-summary, .project-summary, .section-intro, .hero-intro, .lead-text, .scroll-text, .prose, .bullets, address, dd {
+  font-family: var(--font) !important; font-weight: 600;
+}
+
+/* ---- internship (and marketing) cards: no "MCA / BCA" / "All streams" tag on the preview; eligibility is in Programme details ---- */
+.programme-card .svc-banner-label { display: none !important; }
