@@ -182,6 +182,21 @@ export const ventures: Venture[] = [
   },
 ];
 
+/** Home page Digital Marketing section: one card per service (short line outside, full detail inside). */
+export interface MarketingService { id: string; title: string; glyph: string; short: string; points: string[] }
+export const marketingServices: MarketingService[] = [
+  { id: "social", title: "Social Media Marketing", glyph: "♥", short: "Grow a loyal following on Instagram, Facebook and more.",
+    points: ["Monthly content calendar and post designs", "Reels, stories and captions written for your brand", "Page setup, management and community replies", "Monthly report on reach, followers and enquiries"] },
+  { id: "web", title: "Website Development", glyph: "</>", short: "Fast, mobile-friendly websites that bring in enquiries.",
+    points: ["Responsive design for phones, tablets and desktops", "WhatsApp, call and enquiry buttons built in", "Speed, security and Google-ready structure", "Hosting, domain and updates handled for you"] },
+  { id: "ads", title: "Google Ads", glyph: "AD", short: "Search and display campaigns that reach ready-to-buy customers.",
+    points: ["Keyword research and campaign setup", "Ad copy and banners that get clicks", "Conversion tracking for calls and enquiries", "Weekly tuning of bids and budget"] },
+  { id: "branding", title: "Branding", glyph: "✦", short: "A look and voice people remember across every channel.",
+    points: ["Logo, colours and typography", "Brand guide for consistent use", "Social media templates and profile kits", "Print-ready business cards and stationery"] },
+  { id: "seo", title: "SEO", glyph: "SEO", short: "Get found on Google when customers search for what you offer.",
+    points: ["Website audit and on-page fixes", "Keyword plan for your services and area", "Google Business Profile and local listings", "Monthly ranking and traffic report"] },
+];
+
 export interface Work {
   id: string;
   title: string;

@@ -1495,3 +1495,7 @@ html[data-theme="light"] .site-footer .footer-name, html[data-theme="light"] .si
 
 /* Venture card banner picture (e.g. Digital Marketing): runs edge to edge across the top. */
 .venture-banner { display: block; width: calc(100% + 3rem); margin: -1.5rem -1.5rem 0.4rem; aspect-ratio: 16 / 7; object-fit: cover; object-position: left center; }
+
+/* ---- logos: no shadow or glow ---- */
+.logo, .logo-footer, .hero-logo, .site-header .logo, .intro-logo-img, .intro-logo-stage .intro-logo-img { filter: none !important; }
+.intro-logo-stage .intro-logo-img { animation: intro-logo-draw 2.8s cubic-bezier(0.45, 0, 0.25, 1) 0.2s both; }

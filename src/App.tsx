@@ -34,7 +34,7 @@ import { isPostGrid, useRoute, type Route } from "@/hooks/useRoute";
 import { useScrollMotion } from "@/hooks/useScrollMotion";
 import { useSideRails } from "@/hooks/useSideRails";
 import { useTheme } from "@/hooks/useTheme";
-import { About, Contact, Founder, Hero, Internships, MediaWorks, TechWorks, Ventures } from "@/components/sections";
+import { About, Contact, DigitalMarketing, Founder, Hero, Internships, MediaWorks, TechWorks, Ventures } from "@/components/sections";
 import { company, ecosystem, portfolios, services, type Portfolio, type Venture, type Work } from "@/data/site";
 import { scrollToId } from "@/lib/scrollTo";
 import type { Prefill } from "@/components/forms/EnquiryForm";
@@ -150,6 +150,7 @@ export default function App() {
                 <MediaWorks />
                 <TechWorks />
               </div>
+              <DigitalMarketing onInquire={inquire} />
               <Internships />
               <Contact prefill={prefill} />
             </main>

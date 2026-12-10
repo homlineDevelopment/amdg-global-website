@@ -15,8 +15,9 @@ import WorkCard from "@/components/WorkCard";
 import { useHash } from "@/hooks/useHash";
 import { type Prefill } from "@/components/forms/EnquiryForm";
 import ExpandableEnquiry from "@/components/forms/ExpandableEnquiry";
-import { ProgrammeCard, ServiceCard } from "@/components/ui";
-import { company, ctaBand, ethics, founder, hero, homline, internshipsIntro, mediaWorks, mission, objectives, programmes, services, story, techWorks, ventures, whyUs, type Venture, type Work } from "@/data/site";
+import { Banner, ProgrammeCard, ServiceCard } from "@/components/ui";
+import { usePointerTilt } from "@/hooks/usePointerTilt";
+import { company, ctaBand, ethics, founder, hero, homline, internshipsIntro, marketingServices, mediaWorks, mission, objectives, programmes, services, story, techWorks, ventures, whyUs, type MarketingService, type Venture, type Work } from "@/data/site";
 
 export function Hero() {
   return (
@@ -301,6 +302,61 @@ export function Internships() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/**
+ * Home: Digital Marketing band, laid out like the Internships band (heading, intro, main
+ * button, then a row of cards). Each card shows a short line; "Full details" opens the rest.
+ * Enquire buttons pre-fill the enquiry form through `onInquire`.
+ */
+export function DigitalMarketing({ onInquire }: { onInquire: (v: Venture) => void }) {
+  const venture = ventures.find((v) => v.id === "digital-marketing");
+  const enquire = () => venture && onInquire(venture);
+  return (
+    <section id="marketing" className="intern-band marketing-band">
+      <div className="section">
+        <div className="section-head">
+          <div>
+            <Reveal variant="head">
+              <p className="eyebrow">Digital Marketing</p>
+              <h2>Your Growth Partner in the Digital World</h2>
+            </Reveal>
+            <Reveal variant="sub"><p className="section-intro">Social media, websites, Google Ads, branding and SEO from one team, so your business gets found, followed and chosen online.</p></Reveal>
+          </div>
+          <Reveal variant="sub" className="section-aside"><button type="button" className="btn btn-primary" onClick={enquire}>Get a Marketing Quote</button></Reveal>
+        </div>
+        <ul className="card-grid programme-grid">
+          {marketingServices.map((m, i) => (
+            <li key={m.id} style={{ "--i": i } as CSSProperties}><MarketingCard item={m} onEnquire={enquire} /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function MarketingCard({ item, onEnquire }: { item: MarketingService; onEnquire: () => void }) {
+  const tilt = usePointerTilt();
+  return (
+    <div className="tilt-wrap info-card programme-card" {...tilt}>
+      <div className="card-flip">
+        <article className="glass card-face card-front">
+          <span className="card-glare" aria-hidden="true" />
+          <Banner accent="#eb5e28" glyph={item.glyph} label="Digital Marketing" />
+          <p className="card-category">Service</p>
+          <h3 className="card-title">{item.title}</h3>
+          <p className="card-summary">{item.short}</p>
+          <details className="more">
+            <summary>Full details</summary>
+            <ul className="bullets">{item.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          </details>
+          <div className="card-actions">
+            <button type="button" className="btn btn-primary btn-sm" onClick={onEnquire}>Enquire Now</button>
+          </div>
+        </article>
+      </div>
+    </div>
   );
 }
 
